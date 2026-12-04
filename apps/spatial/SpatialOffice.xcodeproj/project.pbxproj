@@ -1,0 +1,384 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5B6B680974D2CCDB4AA6E2BA /* AvatarRoomPlacement.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF949F63AFD3AE3082854A0 /* AvatarRoomPlacement.swift */; };
+		65DAAE95ADB9D38B1D2F6089 /* OfficeRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24EDE37162867A02B6FED51F /* OfficeRoom.swift */; };
+		7B956B272BAE4977B4C325B5 /* AvatarAttention.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27702674C4EC7A43180BED22 /* AvatarAttention.swift */; };
+		AD275BBD7588C6596223A313 /* Office.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5928866A1BC6E17F3516B836 /* Office.swift */; };
+		AF7A2DC1E2EFED7DDB3BDC6C /* SpatialOfficeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0D487C653242E1A3ABD1CF0 /* SpatialOfficeApp.swift */; };
+		C3BA9C0F0480502258AA4557 /* RoomDictation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BE29788CA0FF2E66C8AA611 /* RoomDictation.swift */; };
+		9108AA2A51282F00288301E1 /* BundledClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9108AA2A51282F00288301E0 /* BundledClient.swift */; };
+		9108AA2A51282F00288301E3 /* PairingAddress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9108AA2A51282F00288301E2 /* PairingAddress.swift */; };
+		9108AA2A51282F00288301E5 /* WebClient in Resources */ = {isa = PBXBuildFile; fileRef = 9108AA2A51282F00288301E4 /* WebClient */; };
+		9108AA2A51282F00288301E7 /* OfficeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9108AA2A51282F00288301E6 /* OfficeSettingsView.swift */; };
+		9108AA2A51282F00288301E9 /* AvatarProfileSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9108AA2A51282F00288301E8 /* AvatarProfileSync.swift */; };
+		9108AA2A51282F00288301EB /* AvatarLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9108AA2A51282F00288301EA /* AvatarLibrary.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0701092DA64EAB7E6B2B64F7 /* SpatialOffice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SpatialOffice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0BE29788CA0FF2E66C8AA611 /* RoomDictation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoomDictation.swift; sourceTree = "<group>"; };
+		24EDE37162867A02B6FED51F /* OfficeRoom.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OfficeRoom.swift; sourceTree = "<group>"; };
+		27702674C4EC7A43180BED22 /* AvatarAttention.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AvatarAttention.swift; sourceTree = "<group>"; };
+		5928866A1BC6E17F3516B836 /* Office.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Office.swift; sourceTree = "<group>"; };
+		BEF949F63AFD3AE3082854A0 /* AvatarRoomPlacement.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AvatarRoomPlacement.swift; sourceTree = "<group>"; };
+		C0D487C653242E1A3ABD1CF0 /* SpatialOfficeApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpatialOfficeApp.swift; sourceTree = "<group>"; };
+		9108AA2A51282F00288301E0 /* BundledClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledClient.swift; sourceTree = "<group>"; };
+		9108AA2A51282F00288301E2 /* PairingAddress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingAddress.swift; sourceTree = "<group>"; };
+		9108AA2A51282F00288301E4 /* WebClient */ = {isa = PBXFileReference; lastKnownFileType = folder; path = WebClient; sourceTree = "<group>"; };
+		9108AA2A51282F00288301E6 /* OfficeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfficeSettingsView.swift; sourceTree = "<group>"; };
+		9108AA2A51282F00288301E8 /* AvatarProfileSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarProfileSync.swift; sourceTree = "<group>"; };
+		9108AA2A51282F00288301EA /* AvatarLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AvatarLibrary.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		918AC2075A63A43F9EFB9F1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		41F9CE24E0A6F18D238B09A5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0701092DA64EAB7E6B2B64F7 /* SpatialOffice.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		820573A16948ECFE12296841 = {
+			isa = PBXGroup;
+			children = (
+				41F9CE24E0A6F18D238B09A5 /* Products */,
+				A67F3A0871F36325304005D5 /* Frameworks */,
+				AAD68CCB653BD24725F006F7 /* Sources */,
+				9108AA2A51282F00288301E4 /* WebClient */,
+			);
+			sourceTree = "<group>";
+		};
+		99DE5B8BF7EF81C5E5EDAD22 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		A67F3A0871F36325304005D5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				99DE5B8BF7EF81C5E5EDAD22 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AAD68CCB653BD24725F006F7 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				27702674C4EC7A43180BED22 /* AvatarAttention.swift */,
+				9108AA2A51282F00288301EA /* AvatarLibrary.swift */,
+				9108AA2A51282F00288301E8 /* AvatarProfileSync.swift */,
+				9108AA2A51282F00288301E2 /* PairingAddress.swift */,
+				9108AA2A51282F00288301E0 /* BundledClient.swift */,
+				BEF949F63AFD3AE3082854A0 /* AvatarRoomPlacement.swift */,
+				5928866A1BC6E17F3516B836 /* Office.swift */,
+				9108AA2A51282F00288301E6 /* OfficeSettingsView.swift */,
+				24EDE37162867A02B6FED51F /* OfficeRoom.swift */,
+				0BE29788CA0FF2E66C8AA611 /* RoomDictation.swift */,
+				C0D487C653242E1A3ABD1CF0 /* SpatialOfficeApp.swift */,
+			);
+			name = Sources;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		538D5FB68A421084D9AE967F /* SpatialOffice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97351DEB3CF131E8AD8015FD /* Build configuration list for PBXNativeTarget "SpatialOffice" */;
+			buildPhases = (
+				EFC62ACFBBA88D2C63C80DC0 /* Sources */,
+				918AC2075A63A43F9EFB9F1D /* Frameworks */,
+				A0188A2433D5158E2B38386D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SpatialOffice;
+			productName = SpatialOffice;
+			productReference = 0701092DA64EAB7E6B2B64F7 /* SpatialOffice.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6143BE19135AB0B7D010CEB6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 1F489085003C48E6807131BB /* Build configuration list for PBXProject "SpatialOffice" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 820573A16948ECFE12296841;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 41F9CE24E0A6F18D238B09A5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				538D5FB68A421084D9AE967F /* SpatialOffice */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A0188A2433D5158E2B38386D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9108AA2A51282F00288301E5 /* WebClient in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EFC62ACFBBA88D2C63C80DC0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9108AA2A51282F00288301E3 /* PairingAddress.swift in Sources */,
+				9108AA2A51282F00288301E1 /* BundledClient.swift in Sources */,
+				7B956B272BAE4977B4C325B5 /* AvatarAttention.swift in Sources */,
+				9108AA2A51282F00288301EB /* AvatarLibrary.swift in Sources */,
+				9108AA2A51282F00288301E9 /* AvatarProfileSync.swift in Sources */,
+				5B6B680974D2CCDB4AA6E2BA /* AvatarRoomPlacement.swift in Sources */,
+				AD275BBD7588C6596223A313 /* Office.swift in Sources */,
+				9108AA2A51282F00288301E7 /* OfficeSettingsView.swift in Sources */,
+				65DAAE95ADB9D38B1D2F6089 /* OfficeRoom.swift in Sources */,
+				C3BA9C0F0480502258AA4557 /* RoomDictation.swift in Sources */,
+				AF7A2DC1E2EFED7DDB3BDC6C /* SpatialOfficeApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1C9B488F2A870CDEA75D61F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5F4B2029F13B55171A30925B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spatial Office";
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Spatial Office connects to your T3 server on the local network.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Spatial Office uses the microphone for look-to-talk dictation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Spatial Office transcribes speech into messages for the selected lane.";
+				INFOPLIST_KEY_NSWorldSensingUsageDescription = "Spatial Office detects nearby tables and floors so you can place avatars.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=xr*]" = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mathieutozer.spatialoffice;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx xros xrsimulator";
+				SWIFT_VERSION = 6.0;
+				"TARGETED_DEVICE_FAMILY[sdk=xr*]" = 7;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		84D0AAD27E636DE9EC860667 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DA6E0041032D4A997945E5DE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Spatial Office";
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Spatial Office connects to your T3 server on the local network.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Spatial Office uses the microphone for look-to-talk dictation.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Spatial Office transcribes speech into messages for the selected lane.";
+				INFOPLIST_KEY_NSWorldSensingUsageDescription = "Spatial Office detects nearby tables and floors so you can place avatars.";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=xr*]" = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.mathieutozer.spatialoffice;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx xros xrsimulator";
+				SWIFT_VERSION = 6.0;
+				"TARGETED_DEVICE_FAMILY[sdk=xr*]" = 7;
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F489085003C48E6807131BB /* Build configuration list for PBXProject "SpatialOffice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84D0AAD27E636DE9EC860667 /* Debug */,
+				1C9B488F2A870CDEA75D61F8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97351DEB3CF131E8AD8015FD /* Build configuration list for PBXNativeTarget "SpatialOffice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA6E0041032D4A997945E5DE /* Release */,
+				5F4B2029F13B55171A30925B /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6143BE19135AB0B7D010CEB6 /* Project object */;
+}
