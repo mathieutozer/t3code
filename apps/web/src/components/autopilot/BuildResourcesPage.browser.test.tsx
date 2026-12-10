@@ -1,7 +1,7 @@
 import { AutopilotActionError, type AutopilotSnapshot } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
+import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { makeAutopilotFixture } from "@t3tools/client-runtime/autopilot/testing";
@@ -47,8 +47,16 @@ vi.mock(
 
 const text = (element: Element) => (element.textContent ?? "").replace(/\s+/g, " ").trim();
 
+/** Resizes the test page, and puts it back when the test ends. */
+async function useViewport(width: number, height: number) {
+  const previous = { width: window.innerWidth, height: window.innerHeight };
+  await page.viewport(width, height);
+  return { [Symbol.asyncDispose]: () => page.viewport(previous.width, previous.height) };
+}
+
 describe("BuildResourcesPage", () => {
   it("tiles show 9 of 12", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     await using screen = await render(<BuildResourcesPage />);
@@ -67,6 +75,7 @@ describe("BuildResourcesPage", () => {
   });
 
   it("chart marks the 05:36 alert", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     await using screen = await render(<BuildResourcesPage />);
@@ -91,6 +100,7 @@ describe("BuildResourcesPage", () => {
   });
 
   it("empty log shows placeholder", async () => {
+    await using _viewport = await useViewport(1280, 800);
     const base = makeAutopilotFixture();
     state.snapshot = { ...base, host: { ...base.host, diskHistory: [] } };
     state.canAct = true;
@@ -100,6 +110,7 @@ describe("BuildResourcesPage", () => {
   });
 
   it("Release shown only for studio-client leases", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     mocks.releaseLease.mockClear();
@@ -129,6 +140,7 @@ describe("BuildResourcesPage", () => {
   });
 
   it("failed release toasts the server's detail", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     toastAdd.mockClear();
@@ -149,6 +161,7 @@ describe("BuildResourcesPage", () => {
   });
 
   it("Release disabled without full access", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = false;
     await using screen = await render(<BuildResourcesPage />);
@@ -156,11 +169,44 @@ describe("BuildResourcesPage", () => {
   });
 
   it("stale pool shows notice", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture({ poolStale: true });
     state.canAct = true;
     await using screen = await render(<BuildResourcesPage />);
     const notice = screen.getByRole("alert");
     await expect.element(notice).toBeVisible();
     expect(text(notice.element())).toContain("status --json timed out");
+  });
+});
+
+describe("BuildResourcesPage on a phone", () => {
+  it("stacks resources so the page fits without a sideways scroll", async () => {
+    await using _viewport = await useViewport(390, 844);
+    state.snapshot = makeAutopilotFixture();
+    state.canAct = true;
+    await using screen = await render(<BuildResourcesPage />);
+    const list = screen.getByRole("list", { name: "Resources" });
+    await expect.element(list).toBeVisible();
+    expect(screen.getByRole("table", { name: "Resources" }).query()).toBeNull();
+    expect(list.element().querySelectorAll(":scope > li")).toHaveLength(12);
+
+    const root = document.documentElement;
+    expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+    const width = root.clientWidth;
+    const scroller = list.element().closest(".overflow-y-auto")!;
+    expect(scroller.scrollWidth).toBeLessThanOrEqual(scroller.clientWidth);
+    const overflowing = [scroller, ...scroller.querySelectorAll("*")].filter(
+      (element) => element.getBoundingClientRect().right > width + 0.5,
+    );
+    expect(overflowing).toEqual([]);
+
+    // The lease, its Release and the other lease's owner are all still there.
+    const release = screen.getByRole("button", { name: "Release" });
+    await expect.element(release).toBeVisible();
+    const studio = screen.getByRole("listitem", { name: "studio-macos" });
+    expect(studio.element().contains(release.element())).toBe(true);
+    expect(text(screen.getByRole("listitem", { name: "studio-buck-linux-2" }).element())).toContain(
+      "air-client",
+    );
   });
 });
