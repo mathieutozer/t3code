@@ -70,6 +70,10 @@ vi.mock("./ProjectFavicon", async (original) => ({
   ...(await original<typeof import("./ProjectFavicon")>()),
   ProjectFavicon: () => null,
 }));
+vi.mock("../state/autopilot", async (original) => ({
+  ...(await original<typeof import("../state/autopilot")>()),
+  useAutopilotEnvironment: () => ({ environmentId: null, snapshot: null, canAct: false }),
+}));
 vi.mock("../hooks/useTheme", () => ({
   useRenderedAppearance: () => "light",
   useTheme: () => ({ theme: "t3-chat", resolvedTheme: "light", appearanceMode: "light" }),

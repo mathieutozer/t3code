@@ -1,0 +1,406 @@
+{
+  "resources": [
+    {
+      "resource": {
+        "id": "air-apple-tools",
+        "node": "air",
+        "capabilities": ["prepare.apple-resources", "xcode.27"],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "Asset catalogs and Metal shaders only; independent of the app/test runner slot"
+      },
+      "state": "offline",
+      "online": false,
+      "healthy": true,
+      "detail": "19 GiB free; native ready",
+      "heartbeat": 1796851549.945004,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "air-macos",
+        "node": "air",
+        "capabilities": ["run.macos.arm64", "test.xctest", "test.swift-testing", "xcode.27"],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "Foreground Apple commands; no host GUI automation"
+      },
+      "state": "offline",
+      "online": false,
+      "healthy": true,
+      "detail": "19 GiB free; native ready",
+      "heartbeat": 1796851549.791949,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "cirrus-buck-linux",
+        "node": "cirrus",
+        "capabilities": [
+          "build.buck2",
+          "host.linux.x86_64",
+          "target.macos.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-buck-v2",
+          "toolchain.storyforge-buck-53fb32838fe761787458aadf5945ada7d57766f651f7b0df6f7f9484f740f602",
+          "recipe.storyforge-wasm-v1"
+        ],
+        "transport": ["ssh", "-T", "-o", "BatchMode=yes", "user@host"],
+        "worker_command": "wsl -d StoryForgeBuilder -u root -- python3 /opt/resource-pool/worker.py --config /opt/resource-pool/node.json exec",
+        "priority": 45,
+        "notes": "Verified Buck macOS Debug app/package-test compilation with a 48-GiB D-backed Buildbarn cache; native Apple tests passed. One 6-CPU/18-GiB slot replaces the drained legacy Cirrus builder. iOS/simulator/Release remain on Studio."
+      },
+      "state": "available",
+      "online": true,
+      "healthy": true,
+      "detail": "185 GiB free; docker ready; {\"cache_growth_reserve_gib\": 3, \"cpu_limit\": 6, \"free_gib\": 186.0, \"memory_gib\": 18, \"ready\": true, \"registration_ready\": true, \"required_free_gib\": 63, \"resource\": \"cirrus-buck-linux\", \"worker_running\": false}",
+      "heartbeat": 1796851667.379759,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "cirrus-linux",
+        "node": "cirrus",
+        "capabilities": [
+          "build.linux",
+          "host.linux.x86_64",
+          "target.macos.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-cross-v1",
+          "recipe.storyforge-workers-v1",
+          "target.ios.arm64",
+          "target.ios-simulator.arm64",
+          "recipe.storyforge-ios-v1",
+          "recipe.storyforge-simulator-v1"
+        ],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "wsl -d StoryForgeBuilder -u root -- python3 /opt/resource-pool/worker.py --config /opt/resource-pool/node.json exec",
+        "notes": "Verified exact-worktree macOS app/package tests and iOS device/simulator Debug app builds; Apple execution and device provisioning are separate.",
+        "priority": 20
+      },
+      "state": "drained",
+      "online": false,
+      "healthy": true,
+      "detail": "148 GiB free; docker ready",
+      "heartbeat": 1793745949.281944,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "imac-linux",
+        "node": "imac",
+        "capabilities": [
+          "build.linux",
+          "host.linux.x86_64",
+          "target.macos.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-cross-v1",
+          "recipe.storyforge-workers-v1"
+        ],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "Verified exact-worktree macOS app/package-test compilation through named-volume transport; Apple test execution is separate. Mobile builds are not yet verified on this node.",
+        "priority": 30
+      },
+      "state": "available",
+      "online": true,
+      "healthy": true,
+      "detail": "267 GiB free; docker ready; ready: Linux disk 141 GiB free",
+      "heartbeat": 1796851666.430135,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-apple-tools",
+        "node": "studio",
+        "capabilities": ["prepare.apple-resources", "xcode.27"],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "Asset catalogs and Metal shaders only; independent of the app/test runner slot"
+      },
+      "state": "available",
+      "online": true,
+      "healthy": true,
+      "detail": "94 GiB free; native ready",
+      "heartbeat": 1796851672.677603,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-buck-linux",
+        "node": "studio",
+        "capabilities": [
+          "build.buck2",
+          "host.linux.arm64",
+          "target.macos.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-buck-v1",
+          "toolchain.storyforge-buck-3073d968c6eb686e7d35d9dc51a1981adda17bf9dc961aa6ba37c87e39701758",
+          "target.ios.arm64",
+          "target.ios-simulator.arm64",
+          "recipe.storyforge-buck-ios-v1",
+          "recipe.storyforge-buck-simulator-v1",
+          "recipe.storyforge-buck-v2",
+          "recipe.storyforge-buck-ios-v2",
+          "recipe.storyforge-buck-simulator-v2",
+          "recipe.storyforge-wasm-v1"
+        ],
+        "transport": ["ssh", "-T", "-o", "BatchMode=yes", "user@host"],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "priority": 40,
+        "notes": "Verified Buck macOS Debug app/package-test and iOS device/simulator Debug app compilation; Apple execution and provisioning are separate."
+      },
+      "state": "available",
+      "online": true,
+      "healthy": true,
+      "detail": "94 GiB free; docker ready; {\"cache_growth_reserve_gib\": 3, \"cpu_limit\": 8, \"free_gib\": 94.8, \"memory_gib\": 32, \"ready\": true, \"registration_ready\": true, \"required_free_gib\": 43, \"resource\": \"studio-buck-linux\", \"worker_running\": false}",
+      "heartbeat": 1796851666.162158,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-buck-linux-2",
+        "node": "studio",
+        "capabilities": [
+          "build.buck2",
+          "host.linux.arm64",
+          "target.macos.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-buck-v1",
+          "toolchain.storyforge-buck-3073d968c6eb686e7d35d9dc51a1981adda17bf9dc961aa6ba37c87e39701758",
+          "target.ios.arm64",
+          "target.ios-simulator.arm64",
+          "recipe.storyforge-buck-ios-v1",
+          "recipe.storyforge-buck-simulator-v1",
+          "recipe.storyforge-buck-v2",
+          "recipe.storyforge-buck-ios-v2",
+          "recipe.storyforge-buck-simulator-v2",
+          "recipe.storyforge-wasm-v1"
+        ],
+        "transport": ["ssh", "-T", "-o", "BatchMode=yes", "user@host"],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "priority": 40,
+        "notes": "Verified Buck macOS Debug app/package-test and iOS device/simulator Debug app compilation; Apple execution and provisioning are separate."
+      },
+      "state": "available",
+      "online": true,
+      "healthy": true,
+      "detail": "94 GiB free; docker ready; {\"cache_growth_reserve_gib\": 3, \"cpu_limit\": 8, \"free_gib\": 94.8, \"memory_gib\": 32, \"ready\": true, \"registration_ready\": true, \"required_free_gib\": 43, \"resource\": \"studio-buck-linux-2\", \"worker_running\": false}",
+      "heartbeat": 1796851666.478415,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-buck-linux-3",
+        "node": "studio",
+        "capabilities": [
+          "build.buck2",
+          "host.linux.arm64",
+          "target.macos.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-buck-v2",
+          "target.ios.arm64",
+          "target.ios-simulator.arm64",
+          "recipe.storyforge-buck-ios-v2",
+          "recipe.storyforge-buck-simulator-v2",
+          "toolchain.storyforge-buck-3073d968c6eb686e7d35d9dc51a1981adda17bf9dc961aa6ba37c87e39701758",
+          "recipe.storyforge-wasm-v1"
+        ],
+        "transport": ["ssh", "-T", "-o", "BatchMode=yes", "user@host"],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "priority": 40,
+        "notes": "Verified macOS app/tests and iOS device/simulator Debug apps on the shared Buildbarn cache; Apple execution and provisioning remain separate."
+      },
+      "state": "available",
+      "online": true,
+      "healthy": true,
+      "detail": "94 GiB free; docker ready; {\"cache_growth_reserve_gib\": 3, \"cpu_limit\": 8, \"free_gib\": 94.8, \"memory_gib\": 32, \"ready\": true, \"registration_ready\": true, \"required_free_gib\": 43, \"resource\": \"studio-buck-linux-3\", \"worker_running\": false}",
+      "heartbeat": 1796851666.8071969,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-linux",
+        "node": "studio",
+        "capabilities": [
+          "build.linux",
+          "host.linux.arm64",
+          "target.macos.arm64",
+          "target.ios.arm64",
+          "target.ios-simulator.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-cross-v1",
+          "recipe.storyforge-workers-v1",
+          "recipe.storyforge-ios-v1",
+          "recipe.storyforge-simulator-v1"
+        ],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "Verified exact-worktree macOS app/package tests and iOS device/simulator Debug app builds; Apple execution and device provisioning are separate.",
+        "priority": 10
+      },
+      "state": "drained",
+      "online": true,
+      "healthy": false,
+      "detail": "CalledProcessError: health probe failed",
+      "heartbeat": 1796851672.227875,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-linux-2",
+        "node": "studio",
+        "capabilities": [
+          "build.linux",
+          "host.linux.arm64",
+          "target.macos.arm64",
+          "target.ios.arm64",
+          "target.ios-simulator.arm64",
+          "swift.6.4",
+          "apple-sdk.27",
+          "recipe.storyforge-cross-v1",
+          "recipe.storyforge-workers-v1",
+          "recipe.storyforge-ios-v1",
+          "recipe.storyforge-simulator-v1"
+        ],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "A second container on the Studio, identical to studio-linux (same image, 8 CPUs, 48 GiB), with its own workspace.",
+        "priority": 15
+      },
+      "state": "drained",
+      "online": true,
+      "healthy": false,
+      "detail": "CalledProcessError: health probe failed",
+      "heartbeat": 1796851672.367672,
+      "lease": null
+    },
+    {
+      "resource": {
+        "id": "studio-macos",
+        "node": "studio",
+        "priority": 50,
+        "capabilities": ["run.macos.arm64", "test.xctest", "test.swift-testing", "xcode.27"],
+        "transport": [
+          "ssh",
+          "-T",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "ServerAliveInterval=15",
+          "-o",
+          "ServerAliveCountMax=4",
+          "user@host"
+        ],
+        "worker_command": "/usr/bin/python3 /Users/user/.local/share/resource-pool/worker.py --config /Users/user/.config/resource-pool/node.json exec",
+        "notes": "Foreground Apple commands; no host GUI automation"
+      },
+      "state": "active",
+      "online": true,
+      "healthy": true,
+      "detail": "94 GiB free; native ready",
+      "heartbeat": 1796851672.563659,
+      "lease": {
+        "id": "4f5d675e449045e595067ba4c34e59d9",
+        "owner": "studio-client",
+        "fence": 4291,
+        "expires": 1796851780.194496,
+        "state": "active",
+        "created": 1796851297.399703,
+        "purpose": "autopilot test \u00b7 sf-fb1529-border-corner-overshoot \u00b7 test"
+      }
+    }
+  ],
+  "queue": [
+    {
+      "id": "7280bc65567940c1979463c082c6648a",
+      "owner": "studio-client",
+      "purpose": "autopilot build/test \u00b7 t3/image-tab-composer",
+      "resource": "studio-macos",
+      "created": 1796851507.645141,
+      "expires": 1796858737.645141,
+      "priority": 100,
+      "prefer": null,
+      "capabilities": []
+    }
+  ],
+  "generated_at": 1796851672.7345989,
+  "version": 1
+}

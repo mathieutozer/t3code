@@ -122,6 +122,9 @@ import { ToolSearchToolkit } from "./toolkits/toolSearch/tools.ts";
 import { PullRequestsToolkit } from "./toolkits/pullRequests/tools.ts";
 import * as IssuesHandlers from "./toolkits/issues/handlers.ts";
 import { IssuesToolkit } from "./toolkits/issues/tools.ts";
+import * as AutopilotHandlers from "./toolkits/autopilot/handlers.ts";
+import { AutopilotToolkit } from "./toolkits/autopilot/tools.ts";
+import * as AutopilotSource from "../autopilot/AutopilotSource.ts";
 import * as DeviceHandlers from "./toolkits/device/handlers.ts";
 import {
   DeviceScreenshotTool,
@@ -354,6 +357,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
   const pullRequests = yield* Effect.serviceOption(PullRequestService.PullRequestService);
   const projections = yield* Effect.serviceOption(ProjectionStore.ProjectionStoreV2);
   const sessions = yield* Effect.serviceOption(SessionStore.SessionStore);
+  const autopilotSource = yield* Effect.serviceOption(AutopilotSource.AutopilotSource);
   // Auth runs once per request, so a response that streams on ends when the outside client's
   // session is revoked or expires. `events/stream` ends itself first with
   // `notifications/events/terminated`, which cutting the body here would lose.
@@ -480,6 +484,10 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
     const origin = Option.getOrUndefined(Option.map(requestUrl(request), (url) => url.origin));
     const forge =
       limited.thread === undefined ? undefined : yield* lookupForge(limited.thread.threadId);
+    // A Ref read: the snapshot is `unavailable` until `storyforge-autopilot` is found.
+    const autopilot = Option.isSome(autopilotSource)
+      ? (yield* autopilotSource.value.current).availability === "available"
+      : false;
     const toolExposure = parseMcpToolExposureMode(request.headers[MCP_TOOL_EXPOSURE_HEADER]);
     return {
       ...limited,
@@ -493,6 +501,7 @@ const makeMcpAuthMiddleware = Effect.gen(function* () {
       threadGroups,
       origin,
       ...(forge === undefined ? {} : { forge }),
+      autopilot,
       ...(toolExposure === undefined ? {} : { toolExposure }),
     };
   });
@@ -1725,6 +1734,9 @@ export const layerPullRequestsToolkit = servedToolkitRegistration(
 
 const layerIssuesToolkit = servedToolkitRegistration(IssuesToolkit, IssuesHandlers.layer);
 
+// Listed per request only where `storyforge-autopilot` exists (`hiddenWithoutAutopilot`).
+const layerAutopilotToolkit = toolkitRegistration(AutopilotToolkit, AutopilotHandlers.layer);
+
 const layerDeviceStandardToolkitRegistration = servedToolkitRegistration(
   DeviceStandardToolkit,
   DeviceHandlers.layerStandard,
@@ -1785,6 +1797,7 @@ export const layerTools = Layer.mergeAll(
   layerWorktreeToolkitRegistration,
   layerPullRequestsToolkit,
   layerIssuesToolkit,
+  layerAutopilotToolkit,
   layerDeviceToolkit,
   layerHtmlToolkit,
   layerMessageToolkit,

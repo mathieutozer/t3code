@@ -18,6 +18,8 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientResponse from "effect/http/HttpClientResponse";
 
 import * as AssetSigner from "../assets/AssetSigner.ts";
+import * as AutopilotActions from "../autopilot/AutopilotActions.ts";
+import * as AutopilotSource from "../autopilot/AutopilotSource.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as BackgroundPolicy from "../background/BackgroundPolicy.ts";
 import * as HostPowerMonitor from "../background/HostPowerMonitor.ts";
@@ -182,6 +184,8 @@ const layerRoot = Layer.mergeAll(
   NativeTelemetryClient.layerTest(),
   layerCloudManagedEndpointRuntime,
   Layer.succeed(WorkflowForge.WorkflowForge, WorkflowForge.unavailable),
+  Layer.mock(AutopilotSource.AutopilotSource)({}),
+  Layer.mock(AutopilotActions.AutopilotActions)({}),
 );
 
 const layerBase = Layer.mergeAll(

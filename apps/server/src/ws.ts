@@ -337,6 +337,8 @@ import * as HostResources from "./resourceTelemetry/HostResources.ts";
 import * as AnalyticsService from "./telemetry/AnalyticsService.ts";
 import { commandFeatureUsage, featureUsage } from "./telemetry/FeatureUsage.ts";
 import type { TelemetryOwner } from "./telemetry/Identify.ts";
+import * as AutopilotActions from "./autopilot/AutopilotActions.ts";
+import * as AutopilotSource from "./autopilot/AutopilotSource.ts";
 import * as UsageService from "./usage/UsageService.ts";
 import * as WrappedService from "./wrapped/WrappedService.ts";
 import * as TraceDiagnostics from "./diagnostics/TraceDiagnostics.ts";
@@ -3491,6 +3493,8 @@ const layerWsRpc = (
               );
         const usage = yield* UsageService.UsageService;
         const wrapped = yield* WrappedService.WrappedService;
+        const autopilotSource = yield* AutopilotSource.AutopilotSource;
+        const autopilotActions = yield* AutopilotActions.AutopilotActions;
         const worktreeSetupTracker = yield* WorktreeSetupTracker.WorktreeSetupTracker;
         const projectCloneTracker = yield* ProjectCloneTracker.ProjectCloneTracker;
         const repositoryIdentityResolver =
@@ -5116,6 +5120,18 @@ const layerWsRpc = (
                 );
               }),
             ),
+        // `snapshot` already starts with the current value.
+        [WS_METHODS.subscribeAutopilot]: () => autopilotSource.snapshot,
+        [WS_METHODS.autopilotSetPaused]: ({ paused }) =>
+          autopilotActions.setPaused(paused).pipe(Effect.as({})),
+        [WS_METHODS.autopilotPostComment]: ({ fb, body }) =>
+          autopilotActions.postComment(fb, body).pipe(Effect.as({})),
+        [WS_METHODS.autopilotLaunchBuild]: ({ buildId }) =>
+          autopilotActions.launchBuild(buildId).pipe(Effect.as({})),
+        [WS_METHODS.autopilotReleaseLease]: ({ leaseId }) =>
+          autopilotActions.releaseLease(leaseId).pipe(Effect.as({})),
+        [WS_METHODS.autopilotReleaseLane]: ({ worker }) =>
+          autopilotActions.releaseLane(worker).pipe(Effect.as({})),
         });
         const splitHandlers: Pick<typeof handlers, SplitWsRpc["_tag"]> = handlers;
         const otherHandlers: Pick<typeof handlers, Exclude<RemainingWsRpc, SplitWsRpc>["_tag"]> =

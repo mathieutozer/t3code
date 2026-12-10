@@ -437,6 +437,7 @@ class T3WorkspaceNavigationView(
     "issues" -> "Issues"
     "workflows" -> "Workflows"
     "usage" -> "Usage"
+    "autopilot" -> "Autopilot"
     else -> "Settings"
   }
 
@@ -451,6 +452,7 @@ class T3WorkspaceNavigationView(
       "issues" -> R.drawable.t3_issues
       "workflows" -> R.drawable.t3_workflows
       "usage" -> R.drawable.t3_usage
+      "autopilot" -> R.drawable.t3_autopilot
       else -> R.drawable.t3_settings
     }
   )
