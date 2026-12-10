@@ -1,6 +1,6 @@
 import type { AutopilotSnapshot } from "@t3tools/contracts";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
+import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { makeAutopilotFixture } from "@t3tools/client-runtime/autopilot/testing";
@@ -64,8 +64,26 @@ function renderPage(tab: "work" | "builds" | "checks" = "work") {
   return render(<AutopilotPage tab={tab} onTabChange={() => undefined} />);
 }
 
+/** Resizes the test page, and puts it back when the test ends. */
+async function useViewport(width: number, height: number) {
+  const previous = { width: window.innerWidth, height: window.innerHeight };
+  await page.viewport(width, height);
+  return { [Symbol.asyncDispose]: () => page.viewport(previous.width, previous.height) };
+}
+
+/** Elements whose box reaches past the right edge of the viewport, or that scroll sideways. */
+function overflowingElements(root: Element): ReadonlyArray<Element> {
+  const width = document.documentElement.clientWidth;
+  return [root, ...root.querySelectorAll("*")].filter(
+    (element) =>
+      element.getBoundingClientRect().right > width + 0.5 ||
+      element.scrollWidth > element.clientWidth + 0.5,
+  );
+}
+
 describe("AutopilotPage", () => {
   it("renders lanes table with 9 rows", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     await using screen = await renderPage();
@@ -76,6 +94,7 @@ describe("AutopilotPage", () => {
   });
 
   it("Release lane shows on the held lane only and asks first", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     mocks.releaseLane.mockClear();
@@ -103,6 +122,7 @@ describe("AutopilotPage", () => {
   });
 
   it('Mark works calls postComment(1529, "works") once on double click', async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = true;
     mocks.postComment.mockClear();
@@ -121,6 +141,7 @@ describe("AutopilotPage", () => {
   });
 
   it("Pause hidden without full access", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture();
     state.canAct = false;
     await using screen = await renderPage();
@@ -135,6 +156,7 @@ describe("AutopilotPage", () => {
   });
 
   it("stale autopilot shows notice with error", async () => {
+    await using _viewport = await useViewport(1280, 800);
     state.snapshot = makeAutopilotFixture({ autopilotStale: true });
     state.canAct = true;
     await using screen = await renderPage();
@@ -142,5 +164,55 @@ describe("AutopilotPage", () => {
     await expect.element(notice).toBeVisible();
     expect(notice.element().textContent).toContain("status --json timed out");
     expect(notice.element().textContent).toMatch(/Last updated .*\d{1,2}:\d{2}/);
+  });
+});
+
+describe("AutopilotPage on a phone", () => {
+  it("stacks lanes so the Work tab fits without a sideways scroll", async () => {
+    await using _viewport = await useViewport(390, 844);
+    state.snapshot = makeAutopilotFixture();
+    state.canAct = true;
+    await using screen = await renderPage();
+    const lanes = screen.getByRole("list", { name: "Lanes" });
+    await expect.element(lanes).toBeVisible();
+    expect(screen.getByRole("table", { name: "Lanes" }).query()).toBeNull();
+
+    const root = document.documentElement;
+    expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+    const panel = screen.getByRole("tabpanel").element();
+    expect(panel.scrollWidth).toBeLessThanOrEqual(panel.clientWidth);
+    expect(overflowingElements(panel)).toEqual([]);
+
+    const items = lanes.element().querySelectorAll(":scope > li");
+    expect(items).toHaveLength(9);
+    for (const item of items) {
+      const session = item.querySelector("[data-slot='lane-session']");
+      expect(session, item.getAttribute("aria-label") ?? "").not.toBeNull();
+      await expect.element(session as HTMLElement).toBeVisible();
+      expect(session!.getBoundingClientRect().right).toBeLessThanOrEqual(root.clientWidth);
+    }
+  });
+
+  it("keeps Release lane on the held lane", async () => {
+    await using _viewport = await useViewport(390, 844);
+    state.snapshot = makeAutopilotFixture();
+    state.canAct = true;
+    mocks.releaseLane.mockClear();
+    confirm.request.mockClear();
+    confirm.request.mockResolvedValueOnce(true);
+    await using screen = await renderPage();
+    const held = screen.getByRole("listitem", { name: "w1" });
+    const button = screen.getByRole("button", { name: "Release lane w1" });
+    await expect.element(button).toBeVisible();
+    expect(held.element().contains(button.element())).toBe(true);
+    expect(screen.getByRole("button", { name: /^Release lane / }).all()).toHaveLength(1);
+    await userEvent.click(button);
+    await vi.waitFor(() =>
+      expect(mocks.releaseLane).toHaveBeenCalledWith({
+        environmentId: "studio",
+        input: { worker: "w1" },
+      }),
+    );
+    pending.settle.splice(0).forEach((settle) => settle());
   });
 });
