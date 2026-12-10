@@ -15751,7 +15751,16 @@
   "e05df18a60c4310e": "Shared policy",
   "1a242d5421628927": "Controls whether background work may run after a subscribed interval fires.",
   "77fdf9a4e5c0285d": "Refresh remote branch status in the background.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "second", "other": "seconds" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "second",
+        "other": "seconds"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Provider health interval",
   "bae66b38e31db722": "Refresh provider availability, versions, and auth state. Model catalog updates follow Provider update checks.",
   "4105164e21ea3baf": "Host power monitor",
@@ -23121,5 +23130,253 @@
   "020d18c320e5dd3f": "Move down",
   "f706aecb14cff5d5": ["Input: ", ["tokens"], ", ", ["cached"], " cached"],
   "4dfea773d58f15a8": ["Input: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Output: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Output: ", ["tokens"]],
+  "d7739f3d60186452": "Builds",
+  "e548919404fbd8d8": "Studio swap used",
+  "c3e6534ab400ec36": "Lands after you mark it works.",
+  "587d8a05cc344fc9": "Autopilot views",
+  "a4cb01b3249cc484": "Working",
+  "b9f4660efde94449": "Build resources are not available",
+  "c4d1f3d243f3e58f": "Actions",
+  "aae7eb6256992a1a": "Time",
+  "1f52a12bba3a4653": ["Alert ", ["at"], " · ", ["free"], " GiB free"],
+  "ed58bcea0d671872": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "of ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "27a749b919367e68": "Drained",
+  "218c08271a9f779f": "The autopilot did not answer.",
+  "3d559250c89d5a08": "Open ticket",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "ba80c37a8bca35e2": "Held · waiting for your test",
+  "e14cde5bd85547c1": "Resume",
+  "a68bad3de5bfe6b7": "web",
+  "841cad15ee2276fc": "Resources",
+  "a426b7061233c54c": [
+    "Last updated ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3e6b6f5edda3c866": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "of ",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        " GiB"
+      ]
+    }
+  ],
+  "472167352d61273b": "Studio free disk readings",
+  "5d43dbd3c3bc4903": "Lanes",
+  "81f07ae313737c8f": "Free disk",
+  "f0a3bc693dbca80b": "Blocked on a prompt",
+  "6f12d3342806ce84": [["at"], " · ", ["free"], " GiB free"],
+  "1e98b00fd53e3ee4": "PR · build",
+  "181db2278e0286b1": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        {
+          "t": "Plural",
+          "i": 3,
+          "d": {
+            "b": {
+              "one": "lease",
+              "other": "leases"
+            },
+            "t": "p"
+          }
+        },
+        " ",
+        "· ",
+        {
+          "i": 4,
+          "v": "v"
+        },
+        " queued"
+      ]
+    }
+  ],
+  "d06c720da12d0aa6": "Idle",
+  "c5301ff7f3188305": "Yes",
+  "490cb86f422df68e": "Autopilot",
+  "c1a59fc757dd5246": [
+    "built ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "741f8068be2e77b5": "Checks",
+  "575bb8d72aa2939f": "Ticket",
+  "4256eab4e8a71480": "State",
+  "882d077e4f78b850": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " steps today · ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " total"
+  ],
+  "40afb47e0dbc94b2": "Autopilot",
+  "6dd3dd853415b45f": "The autopilot is not available",
+  "1b7c524fccf06537": "Needs you",
+  "0778509f917fc636": "The autopilot needs a decision from you.",
+  "6866431aa9ccfa45": "Unknown",
+  "c78298ee5a8dbfce": "Session blocked on a prompt",
+  "85a40146784ee63a": "Offline",
+  "c75422a6ba8f8cf2": "Builds",
+  "f2a0a8923d874526": "Build resources",
+  "fee2d5be1e67ef99": [
+    "Resource pool · updated ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4f07ae4766be052e": "Resource",
+  "52d7b42b8d4becbe": "Session",
+  "81e71a8cac2ae180": "Available",
+  "a6e1d478878588a5": "Up next",
+  "3db92e98a9a94a4e": "The agent asked a question and is waiting for an answer.",
+  "ecacfbcaf8fba485": "Detail",
+  "4854d3b038f74a2b": "Autopilot breadcrumb",
+  "4d74dc313121f998": "Launch on Mac Studio",
+  "dd266643796b74db": [
+    "Buck floor ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " GiB"
+  ],
+  "e1fcd5a9f88ab322": [["busy"], " busy · ", ["free"], " free"],
+  "70d4b8cdd59ad94c": "Mark works",
+  "71e11c6f5ce38477": [
+    "lane ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d662faa7b5875e1a": [
+    "Failed at ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2581cb2ecc835040": [
+    "None of your connected environments runs ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "56dbf1290f0a88ae": "Failed",
+  "8e964182d89fdc1a": "Launch build on Studio",
+  "f4404026c2ab57c9": "Autopilot action failed",
+  "ca23bb7708d3f0e0": "Passed",
+  "9f6c3e2df8b96b79": "No PR yet",
+  "0eeaac44e26862fc": "Studio disk free",
+  "4aae8a6b0d45699c": "Build resources",
+  "b843be726bf4a434": "Release",
+  "9477884b6aa0729e": "Available",
+  "d35a2fb488bf2a8b": "Work",
+  "623c3db8aa3b3412": "Build resources breadcrumb",
+  "e2a60aa64f393016": "New",
+  "537f433584d49e64": "Lanes",
+  "d90ced39613393c2": "In use",
+  "649ae71a167b27d1": [["hours"], " h ", ["minutes"], " min left"],
+  "aa274544f2dbf37b": "Paused",
+  "a035507b1e9cf74c": "Used by",
+  "ae8f4467eff58f6f": "Release",
+  "598d848f5af238d4": "Held",
+  "0734006b55b8f9bb": "Alert",
+  "3f7ee1daec137e8f": "In use",
+  "33fab3ef90fd279f": "Studio free disk · last 24 h",
+  "ad5d0ff0c5b4309a": "Nothing needs you right now.",
+  "b9f9815ae7c5a329": "This may be out of date",
+  "551fe7e0419770ed": "from the overnight disk watch",
+  "7140ccff57400a5c": [
+    ["count"],
+    " readings from ",
+    ["from"],
+    " to ",
+    ["to"],
+    ". Lowest ",
+    ["min"],
+    " GiB free at ",
+    ["minAt"],
+    "."
+  ],
+  "b6aded7076d30790": "Resource pool",
+  "704f9a5e88590711": "Pause",
+  "b9697f9cee9e9d79": "Unhealthy",
+  "2beab66395567c85": "Free",
+  "5449126252b5140a": [
+    "Release lane ",
+    ["worker"],
+    "?\nThis stops the lane's agent sessions and unassigns its ticket, so the autopilot can start new work there."
+  ],
+  "fa9c4fc3506bab15": [["minutes"], " min left"],
+  "36cbf00288e98349": "Waiting for your input",
+  "3f10dbd387a13b96": "Free disk readings",
+  "2970a35957cbe32b": ["Release lane ", ["worker"]],
+  "b712312cef81ded5": "No builds yet.",
+  "b9d6733cf907cc78": "Resources",
+  "d325984004c71ae3": "Nothing queued.",
+  "231998d431167a3b": "Mac",
+  "55d99e07ca10c0b9": "No checks yet.",
+  "8859fbd8e1d1a35f": "Status",
+  "e363c3b6e61fff8b": ["Pull request ", ["number"]],
+  "222ae05736f66021": "Running",
+  "d9d769a4de291df8": "Lane",
+  "01cbe965da420581": "Working",
+  "144c35694dbb4481": "No readings yet",
+  "ca039927684c79ba": [
+    "last tick ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ]
 }

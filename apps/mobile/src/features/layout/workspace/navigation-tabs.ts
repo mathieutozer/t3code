@@ -9,6 +9,7 @@ import {
   type NavigationTab,
 } from "./navigation-tab-order";
 import type { AppSymbolName } from "../../../components/ui/AppSymbol";
+import { useAutopilotEnvironmentId } from "../../../state/autopilot";
 import { mobilePreferencesAtom } from "../../../state/preferences";
 import { PullRequestGlyph } from "../../pull-requests/pullRequestGlyphs";
 import { useWorkspaceTabsSelector } from "./WorkspaceTabsContext";
@@ -30,6 +31,7 @@ export const NAVIGATION_TAB_ICONS = {
   issues: "git.issue",
   workflows: "point.3.connected.trianglepath.dotted",
   usage: "chart.bar.xaxis",
+  autopilot: "gauge.with.dots.needle.33percent",
 } as const satisfies Readonly<Record<NavigationTab, AppSymbolName>>;
 
 export function useNavigationTabOrder() {
@@ -44,7 +46,12 @@ export function useHiddenNavigationTabs() {
   const preferences = useAtomValue(mobilePreferencesAtom);
   const selected = useWorkspaceTabsSelector((state) => state.selectedTab) ?? "threads";
   const saved = AsyncResult.isSuccess(preferences) ? preferences.value : undefined;
-  return effectiveHiddenNavigationTabs(saved?.hiddenNavigationTabs, selected, saved?.sharedSlotTab);
+  // Only a connected environment running the autopilot gives the tab anything to show.
+  const autopilotAvailable = useAutopilotEnvironmentId() !== null;
+  return [
+    ...(autopilotAvailable ? [] : (["autopilot"] as const)),
+    ...effectiveHiddenNavigationTabs(saved?.hiddenNavigationTabs, selected, saved?.sharedSlotTab),
+  ];
 }
 
 export function useEnabledNavigationTabs() {

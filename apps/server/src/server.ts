@@ -136,6 +136,8 @@ import * as PreviewAgentActivity from "./preview/PreviewAgentActivity.ts";
 import * as DesktopBrowserChannel from "./preview/DesktopBrowserChannel.ts";
 import * as ServerBrowserStream from "./preview/ServerBrowserStream.ts";
 import * as PreviewBrowser from "./preview/PreviewBrowser.ts";
+import * as AutopilotActions from "./autopilot/AutopilotActions.ts";
+import * as AutopilotSource from "./autopilot/AutopilotSource.ts";
 import * as ProcessRunner from "./processRunner.ts";
 import * as GitManager from "./git/GitManager.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
@@ -348,6 +350,11 @@ const layerDesktopAppUpdate = DesktopAppUpdate.layer.pipe(
 const layerBackground = BackgroundPolicy.layer.pipe(
   Layer.provide(layerHostPowerMonitor),
   Layer.provideMerge(layerServerSettings),
+);
+
+const layerAutopilot = AutopilotActions.layer.pipe(
+  Layer.provideMerge(AutopilotSource.layer),
+  Layer.provide(ProcessRunner.layer),
 );
 
 const layerUsage = UsageService.layer.pipe(
@@ -916,6 +923,7 @@ const layerRuntimeCoreDependencies = layerRuntimeCoreDependenciesBase.pipe(
 
 const layerRuntimeDependencies = layerRuntimeCoreDependencies.pipe(
   Layer.provideMerge(layerUsage),
+  Layer.provideMerge(layerAutopilot),
   Layer.provideMerge(layerBackground),
   // The same layer the event sink uses; memoized, subscriptions and batch ranking share it.
   Layer.provideMerge(ThreadViewers.layer),

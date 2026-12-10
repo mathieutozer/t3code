@@ -17295,7 +17295,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -25067,5 +25072,255 @@
   "020d18c320e5dd3f": "Przenieś niżej",
   "f706aecb14cff5d5": ["Wejście: ", ["tokens"], ", ", ["cached"], " z pamięci podręcznej"],
   "4dfea773d58f15a8": ["Wejście: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]],
+  "d7739f3d60186452": "Buildy",
+  "e548919404fbd8d8": "Użyty swap Studio",
+  "c3e6534ab400ec36": "Zostanie scalone po oznaczeniu jako działa.",
+  "587d8a05cc344fc9": "Widoki Autopilot",
+  "a4cb01b3249cc484": "Pracuje",
+  "b9f4660efde94449": "Zasoby buildów są niedostępne",
+  "c4d1f3d243f3e58f": "Akcje",
+  "aae7eb6256992a1a": "Godzina",
+  "1f52a12bba3a4653": ["Alert ", ["at"], " · ", ["free"], " GiB wolne"],
+  "ed58bcea0d671872": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "z ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "27a749b919367e68": "Opróżnione",
+  "218c08271a9f779f": "Autopilot nie odpowiedział.",
+  "3d559250c89d5a08": "Otwórz ticket",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "ba80c37a8bca35e2": "Zatrzymane · czeka na twój test",
+  "e14cde5bd85547c1": "Wznów",
+  "a68bad3de5bfe6b7": "web",
+  "841cad15ee2276fc": "Zasoby",
+  "a426b7061233c54c": [
+    "Ostatnia aktualizacja ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3e6b6f5edda3c866": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "z ",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        " GiB"
+      ]
+    }
+  ],
+  "472167352d61273b": "Odczyty wolnego miejsca na dysku Studio",
+  "5d43dbd3c3bc4903": "Tory",
+  "81f07ae313737c8f": "Wolny dysk",
+  "f0a3bc693dbca80b": "Zablokowane na zapytaniu",
+  "6f12d3342806ce84": [["at"], " · ", ["free"], " GiB wolne"],
+  "1e98b00fd53e3ee4": "PR · build",
+  "181db2278e0286b1": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        {
+          "t": "Plural",
+          "i": 3,
+          "d": {
+            "b": {
+              "one": "dzierżawa",
+              "few": "dzierżawy",
+              "many": "dzierżaw",
+              "other": "dzierżaw"
+            },
+            "t": "p"
+          }
+        },
+        " ",
+        "· ",
+        {
+          "i": 4,
+          "v": "v"
+        },
+        " w kolejce"
+      ]
+    }
+  ],
+  "d06c720da12d0aa6": "Bezczynne",
+  "c5301ff7f3188305": "Tak",
+  "490cb86f422df68e": "Autopilot",
+  "c1a59fc757dd5246": [
+    "zbudowano ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "741f8068be2e77b5": "Sprawdzenia",
+  "575bb8d72aa2939f": "Ticket",
+  "4256eab4e8a71480": "Stan",
+  "882d077e4f78b850": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " etapów dzisiaj · ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " łącznie"
+  ],
+  "40afb47e0dbc94b2": "Autopilot",
+  "6dd3dd853415b45f": "Autopilot jest niedostępny",
+  "1b7c524fccf06537": "Wymaga ciebie",
+  "0778509f917fc636": "Autopilot potrzebuje twojej decyzji.",
+  "6866431aa9ccfa45": "Nieznane",
+  "c78298ee5a8dbfce": "Sesja zablokowana na zapytaniu",
+  "85a40146784ee63a": "Offline",
+  "c75422a6ba8f8cf2": "Buildy",
+  "f2a0a8923d874526": "Zasoby kompilacji",
+  "fee2d5be1e67ef99": [
+    "Pula zasobów · zaktualizowano ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4f07ae4766be052e": "Zasób",
+  "52d7b42b8d4becbe": "Sesja",
+  "81e71a8cac2ae180": "Dostępne",
+  "a6e1d478878588a5": "Następne",
+  "3db92e98a9a94a4e": "Agent zadał pytanie i czeka na odpowiedź.",
+  "ecacfbcaf8fba485": "Szczegóły",
+  "4854d3b038f74a2b": "Ścieżka nawigacji Autopilot",
+  "4d74dc313121f998": "Uruchom na Mac Studio",
+  "dd266643796b74db": [
+    "Próg Buck ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " GiB"
+  ],
+  "e1fcd5a9f88ab322": [["busy"], " zajęte · ", ["free"], " wolne"],
+  "70d4b8cdd59ad94c": "Oznacz jako działa",
+  "71e11c6f5ce38477": [
+    "tor ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d662faa7b5875e1a": [
+    "Niepowodzenie w: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2581cb2ecc835040": [
+    "Żadne z połączonych środowisk nie uruchamia ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "56dbf1290f0a88ae": "Niepowodzenie",
+  "8e964182d89fdc1a": "Uruchom build na Studio",
+  "f4404026c2ab57c9": "Akcja Autopilot nie powiodła się",
+  "ca23bb7708d3f0e0": "Zakończone powodzeniem",
+  "9f6c3e2df8b96b79": "Brak PR",
+  "0eeaac44e26862fc": "Wolny dysk Studio",
+  "4aae8a6b0d45699c": "Zasoby kompilacji",
+  "b843be726bf4a434": "Zwolnij",
+  "9477884b6aa0729e": "Dostępne",
+  "d35a2fb488bf2a8b": "Praca",
+  "623c3db8aa3b3412": "Ścieżka nawigacji zasobów buildów",
+  "e2a60aa64f393016": "Nowy",
+  "537f433584d49e64": "Tory",
+  "d90ced39613393c2": "W użyciu",
+  "649ae71a167b27d1": ["zostało ", ["hours"], " godz. ", ["minutes"], " min"],
+  "aa274544f2dbf37b": "Wstrzymane",
+  "a035507b1e9cf74c": "Używane przez",
+  "ae8f4467eff58f6f": "Zwolnij",
+  "598d848f5af238d4": "Zatrzymane",
+  "0734006b55b8f9bb": "Alarm",
+  "3f7ee1daec137e8f": "W użyciu",
+  "33fab3ef90fd279f": "Wolne miejsce na dysku Studio · ostatnie 24 godz.",
+  "ad5d0ff0c5b4309a": "Nic teraz nie wymaga twojej uwagi.",
+  "b9f9815ae7c5a329": "Dane mogą być nieaktualne",
+  "551fe7e0419770ed": "z nocnego monitorowania dysku",
+  "7140ccff57400a5c": [
+    ["count"],
+    " odczytów od ",
+    ["from"],
+    " do ",
+    ["to"],
+    ". Najniżej: ",
+    ["min"],
+    " GiB wolne o ",
+    ["minAt"],
+    "."
+  ],
+  "b6aded7076d30790": "Pula zasobów",
+  "704f9a5e88590711": "Wstrzymaj",
+  "b9697f9cee9e9d79": "Niesprawne",
+  "2beab66395567c85": "Wolna",
+  "5449126252b5140a": [
+    "Zwolnij tor ",
+    ["worker"],
+    "?\nTo zatrzyma sesje agenta na tym torze i odepnie jego zgłoszenie, aby Autopilot mógł zacząć tam nową pracę."
+  ],
+  "fa9c4fc3506bab15": ["zostało ", ["minutes"], " min"],
+  "36cbf00288e98349": "Czeka na twoją odpowiedź",
+  "3f10dbd387a13b96": "Odczyty wolnego miejsca na dysku",
+  "2970a35957cbe32b": ["Zwolnij tor ", ["worker"]],
+  "b712312cef81ded5": "Brak buildów.",
+  "b9d6733cf907cc78": "Zasoby",
+  "d325984004c71ae3": "Nic w kolejce.",
+  "231998d431167a3b": "Mac",
+  "55d99e07ca10c0b9": "Brak sprawdzeń.",
+  "8859fbd8e1d1a35f": "Status",
+  "e363c3b6e61fff8b": ["Pull request ", ["number"]],
+  "222ae05736f66021": "Uruchomione",
+  "d9d769a4de291df8": "Tor",
+  "01cbe965da420581": "Pracuje",
+  "144c35694dbb4481": "Brak odczytów",
+  "ca039927684c79ba": [
+    "ostatni cykl ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ]
 }

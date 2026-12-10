@@ -15232,5 +15232,157 @@
     ")"
   ],
   "c868b348e6b2f4b0": "Usuń z kolejki",
-  "a8edc9a3b31cf829": "Usuń z kolejki?"
+  "a8edc9a3b31cf829": "Usuń z kolejki?",
+  "1f430cbadaf75cdc": [["steps"], " etapów dzisiaj"],
+  "a6e1d478878588a5": "Następne",
+  "e548919404fbd8d8": "Użyty swap Studio",
+  "5e1601742ce5ab8e": "Web",
+  "a4cb01b3249cc484": "Pracuje",
+  "70d5b515af016048": ["Zwolnij tor ", ["worker"], "?"],
+  "cf759a959ef38a86": "To zatrzyma sesje agenta na tym torze i odepnie jego zgłoszenie, aby Autopilot mógł zacząć tam nową pracę.",
+  "d662faa7b5875e1a": [
+    "Niepowodzenie w: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4731a33f2f75be7a": [
+    "To opublikuje „works” w ",
+    ["ticket"],
+    ", a Autopilot scali PR #",
+    ["number"],
+    "."
+  ],
+  "425da0fea89e3705": "Systemowy",
+  "56dbf1290f0a88ae": "Niepowodzenie",
+  "ecb840de2fc249ba": "Pull request",
+  "232990fd85829562": [["used"], " z ", ["total"], " GiB"],
+  "27a749b919367e68": "Opróżnione",
+  "bacc262aab3a3a67": ["Dysk Studio: ", ["free"], " GiB wolne"],
+  "820cb0188a86b948": "Brak odczytów.",
+  "ede4951f13891216": "Pracuje",
+  "0d2114120807a803": "Buduj",
+  "218c08271a9f779f": "Autopilot nie odpowiedział.",
+  "bacf002e324c1fd3": "Sprawdzenia",
+  "f4404026c2ab57c9": "Akcja Autopilot nie powiodła się",
+  "3c1d125565bf7eb2": [
+    "Mac · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ca23bb7708d3f0e0": "Zakończone powodzeniem",
+  "709da4a8bba94244": "Brak builda",
+  "a58d73bc38b5188d": "Brak przeglądu",
+  "9f6c3e2df8b96b79": "Brak PR",
+  "0eeaac44e26862fc": "Wolny dysk Studio",
+  "209dcfc6731042bf": "Tego ticketu nie ma na liście Autopilot",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "5cc59751bd87d452": "Otwórz ticket",
+  "3b85a1a1c2e118b2": "Odpowiedz w tickecie",
+  "4aae8a6b0d45699c": "Zasoby kompilacji",
+  "758553fccbf2ffd0": "Zwolnij",
+  "cdc985abaebed2a4": "Buildy",
+  "9258941dc5344dd6": "System buildów",
+  "ba80c37a8bca35e2": "Zatrzymane · czeka na twój test",
+  "04b111a7486d3966": "Scal",
+  "5b4f5754382a7b04": "Przegląd",
+  "656ef88c41714196": "Działa, scal",
+  "9477884b6aa0729e": "Dostępne",
+  "130bd34015cc508a": ["Scalić ", ["ticket"], "?"],
+  "9a726dafca1759f6": "Odpowiedz",
+  "a426b7061233c54c": [
+    "Ostatnia aktualizacja ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "381652976fdbf4be": "Zwolnij",
+  "4ee6e0b697b9e64d": "Sesja",
+  "6a8bc957a3c14cb5": "Uruchomione",
+  "bdbb61e55b2226d1": "Mogło zostać scalone lub zamknięte.",
+  "e2a60aa64f393016": "Nowy",
+  "537f433584d49e64": "Tory",
+  "801845edf7dfc428": [["online"], " z ", ["total"], " dostępnych"],
+  "f0a3bc693dbca80b": "Zablokowane na zapytaniu",
+  "f527e8fdae6e3c5f": "Autopilot pyta",
+  "d90ced39613393c2": "W użyciu",
+  "649ae71a167b27d1": ["zostało ", ["hours"], " godz. ", ["minutes"], " min"],
+  "c7d3a7a36048d651": ["Odpowiedz w ", ["ticket"]],
+  "d06c720da12d0aa6": "Bezczynne",
+  "69ff11308725aa0a": "Wznów Autopilot",
+  "47fab0fce7ef82f8": "Uruchom na Mac Studio",
+  "b9c199f33de8adf9": "build gotowy",
+  "598d848f5af238d4": "Zatrzymane",
+  "73e02d047c7bef70": [
+    ["online"],
+    " z ",
+    ["total"],
+    " dostępnych, ",
+    ["unhealthy"],
+    " niesprawnych"
+  ],
+  "8d639bfbb3f7422b": [["busy"], " zajęte, ", ["free"], " wolne"],
+  "857f429c051b8c7a": [["leases"], " · ", ["queued"], " w kolejce"],
+  "7bf8ff67680c84a2": "Wstrzymane",
+  "0b2306118245323b": "Wyślij",
+  "3f7ee1daec137e8f": "W użyciu",
+  "ad5d0ff0c5b4309a": "Nic teraz nie wymaga twojej uwagi.",
+  "b9f9815ae7c5a329": "Dane mogą być nieaktualne",
+  "67f5ed607b8f6517": "Wstrzymaj Autopilot",
+  "33e67b99d69368b1": "Autopilot jest niedostępny",
+  "8c974e1fc37a58b0": ["ostatni cykl ", ["time"]],
+  "8d3b0448ac839219": "Praca",
+  "2edf92fe39aaca88": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "971fa896bd901336": ["To opublikuje „works” w ", ["ticket"], ", a Autopilot to scali."],
+  "b9697f9cee9e9d79": "Niesprawne",
+  "10341f538c324db4": "Brak sesji",
+  "1b7c524fccf06537": "Potrzebuje Ciebie",
+  "2beab66395567c85": "Wolna",
+  "6866431aa9ccfa45": "Nieznane",
+  "c78298ee5a8dbfce": "Sesja zablokowana na zapytaniu",
+  "10ed23dd0e56ffaf": "Mac",
+  "1684abac7454fd71": ["Wolne teraz ", ["now"], " GiB, najniżej ", ["low"], " GiB"],
+  "85a40146784ee63a": "Offline",
+  "4420bc2c754f599c": ["Żadne z połączonych środowisk nie uruchamia ", ["cli"], "."],
+  "4b329927d64ace68": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " bezczynne"
+  ],
+  "624ff42c25cda9e7": "Scalone",
+  "367fd06da0b56250": "Napisz komentarz do ticketu",
+  "fa9c4fc3506bab15": ["zostało ", ["minutes"], " min"],
+  "66a173bfca23fe9a": ["Tor ", ["lane"], " · ", ["branch"]],
+  "36cbf00288e98349": "Czeka na twoją odpowiedź",
+  "2970a35957cbe32b": ["Zwolnij tor ", ["worker"]],
+  "2a120e3b560b84b3": "Zatrzymane · czeka na twój test",
+  "b712312cef81ded5": "Brak buildów.",
+  "532d1578a6cf31e1": ["Tor ", ["lane"]],
+  "d325984004c71ae3": "Nic w kolejce.",
+  "1a6e2e2b168f0cc4": [["value"], " z ", ["total"]],
+  "55d99e07ca10c0b9": "Brak sprawdzeń.",
+  "f09ad0fc121306de": "Autopilot",
+  "81e71a8cac2ae180": "Dostępne",
+  "1bd01ca25c7b2c84": "Dysk Studio, ostatnie 24 godz.",
+  "e363c3b6e61fff8b": ["Pull request ", ["number"]],
+  "f9ee8be14a3ebcd7": "Autopilot",
+  "01cbe965da420581": "Pracuje",
+  "4253b6d6d828cbd2": "Uruchom build na Mac Studio"
 }

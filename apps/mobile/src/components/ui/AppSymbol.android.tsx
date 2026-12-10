@@ -120,6 +120,7 @@ import IconRobot from "@tabler/icons-react-native/IconRobot";
 import IconSearch from "@tabler/icons-react-native/IconSearch";
 import IconShare from "@tabler/icons-react-native/IconShare";
 import IconServer from "@tabler/icons-react-native/IconServer";
+import IconGauge from "@tabler/icons-react-native/IconGauge";
 import IconSettings from "@tabler/icons-react-native/IconSettings";
 import IconStack2 from "@tabler/icons-react-native/IconStack2";
 import IconStar from "@tabler/icons-react-native/IconStar";
@@ -203,6 +204,7 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   clock: IconClock,
   timer: IconClock,
   "face.smiling": IconMoodPlus,
+  "gauge.with.dots.needle.33percent": IconGauge,
   tag: IconTag,
   ticket: IconTicket,
   cloud: IconCloud,

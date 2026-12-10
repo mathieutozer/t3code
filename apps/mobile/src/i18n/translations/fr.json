@@ -14184,5 +14184,157 @@
     ")"
   ],
   "c868b348e6b2f4b0": "Retirer de la file d’attente",
-  "a8edc9a3b31cf829": "Retirer de la file d’attente ?"
+  "a8edc9a3b31cf829": "Retirer de la file d’attente ?",
+  "1f430cbadaf75cdc": [["steps"], " étapes aujourd’hui"],
+  "a6e1d478878588a5": "À suivre",
+  "e548919404fbd8d8": "Swap utilisé du Studio",
+  "5e1601742ce5ab8e": "Web",
+  "a4cb01b3249cc484": "En cours",
+  "70d5b515af016048": ["Libérer la voie ", ["worker"], " ?"],
+  "cf759a959ef38a86": "Cela arrête les sessions d'agent de la voie et désassigne son ticket, pour qu'Autopilot puisse y lancer un nouveau travail.",
+  "d662faa7b5875e1a": [
+    "Échec à ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4731a33f2f75be7a": [
+    "Cela publie « works » sur ",
+    ["ticket"],
+    ", puis Autopilot fusionne PR #",
+    ["number"],
+    "."
+  ],
+  "425da0fea89e3705": "Système",
+  "56dbf1290f0a88ae": "Échec",
+  "ecb840de2fc249ba": "Pull request",
+  "232990fd85829562": [["used"], " sur ", ["total"], " GiB"],
+  "27a749b919367e68": "Drainé",
+  "bacc262aab3a3a67": ["Disque du Studio : ", ["free"], " GiB libres"],
+  "820cb0188a86b948": "Aucun relevé pour l’instant.",
+  "ede4951f13891216": "En cours",
+  "0d2114120807a803": "Compiler",
+  "218c08271a9f779f": "Autopilot n’a pas répondu.",
+  "bacf002e324c1fd3": "Vérifications",
+  "f4404026c2ab57c9": "L’action d’Autopilot a échoué",
+  "3c1d125565bf7eb2": [
+    "Mac · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ca23bb7708d3f0e0": "Réussie",
+  "709da4a8bba94244": "Pas encore de build",
+  "a58d73bc38b5188d": "Pas encore de revue",
+  "9f6c3e2df8b96b79": "Pas encore de PR",
+  "0eeaac44e26862fc": "Disque libre du Studio",
+  "209dcfc6731042bf": "Ce ticket n’est pas dans la liste d’Autopilot",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "5cc59751bd87d452": "Ouvrir le ticket",
+  "3b85a1a1c2e118b2": "Répondre sur le ticket",
+  "4aae8a6b0d45699c": "Ressources de build",
+  "758553fccbf2ffd0": "Libérer",
+  "cdc985abaebed2a4": "Builds",
+  "9258941dc5344dd6": "Système de build",
+  "ba80c37a8bca35e2": "En attente · attend votre test",
+  "04b111a7486d3966": "Fusionner",
+  "5b4f5754382a7b04": "Revue",
+  "656ef88c41714196": "Ça marche, fusionner",
+  "9477884b6aa0729e": "Disponible",
+  "130bd34015cc508a": ["Fusionner ", ["ticket"], " ?"],
+  "9a726dafca1759f6": "Répondre",
+  "a426b7061233c54c": [
+    "Dernière mise à jour ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "381652976fdbf4be": "Libérer",
+  "4ee6e0b697b9e64d": "Session",
+  "6a8bc957a3c14cb5": "En cours",
+  "bdbb61e55b2226d1": "Il a peut-être été fusionné ou fermé.",
+  "e2a60aa64f393016": "Nouveau",
+  "537f433584d49e64": "Voies",
+  "801845edf7dfc428": [["online"], " sur ", ["total"], " disponibles"],
+  "f0a3bc693dbca80b": "Bloqué sur une invite",
+  "f527e8fdae6e3c5f": "Autopilot pose une question",
+  "d90ced39613393c2": "Utilisée",
+  "649ae71a167b27d1": [["hours"], " h ", ["minutes"], " min restantes"],
+  "c7d3a7a36048d651": ["Répondre sur ", ["ticket"]],
+  "d06c720da12d0aa6": "Inactif",
+  "69ff11308725aa0a": "Reprendre Autopilot",
+  "47fab0fce7ef82f8": "Lancer sur Mac Studio",
+  "b9c199f33de8adf9": "build prêt",
+  "598d848f5af238d4": "En attente",
+  "73e02d047c7bef70": [
+    ["online"],
+    " sur ",
+    ["total"],
+    " disponibles, ",
+    ["unhealthy"],
+    " défaillants"
+  ],
+  "8d639bfbb3f7422b": [["busy"], " occupés, ", ["free"], " libres"],
+  "857f429c051b8c7a": [["leases"], " · ", ["queued"], " en file"],
+  "7bf8ff67680c84a2": "En pause",
+  "0b2306118245323b": "Envoyer",
+  "3f7ee1daec137e8f": "Utilisée",
+  "ad5d0ff0c5b4309a": "Rien n’attend votre intervention pour le moment.",
+  "b9f9815ae7c5a329": "Ces données sont peut-être périmées",
+  "67f5ed607b8f6517": "Mettre Autopilot en pause",
+  "33e67b99d69368b1": "Autopilot n’est pas disponible",
+  "8c974e1fc37a58b0": ["dernier cycle ", ["time"]],
+  "8d3b0448ac839219": "Travail",
+  "2edf92fe39aaca88": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "971fa896bd901336": ["Cela publie « works » sur ", ["ticket"], ", puis Autopilot le fusionne."],
+  "b9697f9cee9e9d79": "Défaillant",
+  "10341f538c324db4": "Aucune session",
+  "1b7c524fccf06537": "Vous attendent",
+  "2beab66395567c85": "Libre",
+  "6866431aa9ccfa45": "Inconnu",
+  "c78298ee5a8dbfce": "Session bloquée sur une invite",
+  "10ed23dd0e56ffaf": "Mac",
+  "1684abac7454fd71": ["Disque libre actuellement ", ["now"], " GiB, minimum ", ["low"], " GiB"],
+  "85a40146784ee63a": "Hors ligne",
+  "4420bc2c754f599c": ["Aucun de vos environnements connectés n’exécute ", ["cli"], "."],
+  "4b329927d64ace68": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " inactifs"
+  ],
+  "624ff42c25cda9e7": "Fusionné",
+  "367fd06da0b56250": "Écrivez un commentaire pour le ticket",
+  "fa9c4fc3506bab15": [["minutes"], " min restantes"],
+  "66a173bfca23fe9a": ["Voie ", ["lane"], " · ", ["branch"]],
+  "36cbf00288e98349": "En attente de votre réponse",
+  "2970a35957cbe32b": ["Libérer la voie ", ["worker"]],
+  "2a120e3b560b84b3": "En attente · attend votre test",
+  "b712312cef81ded5": "Aucun build pour l’instant.",
+  "532d1578a6cf31e1": ["Voie ", ["lane"]],
+  "d325984004c71ae3": "Rien en file d’attente.",
+  "1a6e2e2b168f0cc4": [["value"], " sur ", ["total"]],
+  "55d99e07ca10c0b9": "Aucune vérification pour l’instant.",
+  "f09ad0fc121306de": "Autopilot",
+  "81e71a8cac2ae180": "Disponible",
+  "1bd01ca25c7b2c84": "Disque du Studio, dernières 24 h",
+  "e363c3b6e61fff8b": ["Pull request ", ["number"]],
+  "f9ee8be14a3ebcd7": "Autopilot",
+  "01cbe965da420581": "En cours",
+  "4253b6d6d828cbd2": "Lancer le build sur le Mac Studio"
 }

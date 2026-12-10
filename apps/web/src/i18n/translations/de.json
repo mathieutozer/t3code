@@ -16011,7 +16011,16 @@
   "e05df18a60c4310e": "Gemeinsame Richtlinie",
   "1a242d5421628927": "Steuert, ob Hintergrundarbeit laufen darf, nachdem ein abonniertes Intervall ausgelöst wurde.",
   "77fdf9a4e5c0285d": "Status der Remote-Branches im Hintergrund aktualisieren.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "Sekunde", "other": "Sekunden" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "Sekunde",
+        "other": "Sekunden"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervall für Anbieterzustand",
   "bae66b38e31db722": "Verfügbarkeit, Versionen und Anmeldestatus der Anbieter aktualisieren. Aktualisierungen des Modellkatalogs folgen den Update-Prüfungen der Anbieter.",
   "4105164e21ea3baf": "Energiemonitor des Hosts",
@@ -23491,5 +23500,253 @@
   "020d18c320e5dd3f": "Nach unten",
   "f706aecb14cff5d5": ["Eingabe: ", ["tokens"], ", ", ["cached"], " im Cache"],
   "4dfea773d58f15a8": ["Eingabe: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Ausgabe: ", ["tokens"]],
+  "d7739f3d60186452": "Builds",
+  "e548919404fbd8d8": "Swap-Nutzung auf dem Studio",
+  "c3e6534ab400ec36": "Wird gemergt, sobald du es als funktionierend markierst.",
+  "587d8a05cc344fc9": "Autopilot-Ansichten",
+  "a4cb01b3249cc484": "Arbeitet",
+  "b9f4660efde94449": "Build-Ressourcen sind nicht verfügbar",
+  "c4d1f3d243f3e58f": "Aktionen",
+  "aae7eb6256992a1a": "Uhrzeit",
+  "1f52a12bba3a4653": ["Warnung ", ["at"], " · ", ["free"], " GiB frei"],
+  "ed58bcea0d671872": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "von ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "27a749b919367e68": "Entleert",
+  "218c08271a9f779f": "Autopilot hat nicht geantwortet.",
+  "3d559250c89d5a08": "Ticket öffnen",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "ba80c37a8bca35e2": "Zurückgehalten · wartet auf deinen Test",
+  "e14cde5bd85547c1": "Fortsetzen",
+  "a68bad3de5bfe6b7": "web",
+  "841cad15ee2276fc": "Ressourcen",
+  "a426b7061233c54c": [
+    "Zuletzt aktualisiert ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3e6b6f5edda3c866": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "von ",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        " GiB"
+      ]
+    }
+  ],
+  "472167352d61273b": "Messwerte des freien Speichers auf dem Studio",
+  "5d43dbd3c3bc4903": "Spuren",
+  "81f07ae313737c8f": "Freier Speicher",
+  "f0a3bc693dbca80b": "Wartet auf eine Eingabe",
+  "6f12d3342806ce84": [["at"], " · ", ["free"], " GiB frei"],
+  "1e98b00fd53e3ee4": "PR · Build",
+  "181db2278e0286b1": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        {
+          "t": "Plural",
+          "i": 3,
+          "d": {
+            "b": {
+              "one": "Lease",
+              "other": "Leases"
+            },
+            "t": "p"
+          }
+        },
+        " ",
+        "· ",
+        {
+          "i": 4,
+          "v": "v"
+        },
+        " in Warteschlange"
+      ]
+    }
+  ],
+  "d06c720da12d0aa6": "Inaktiv",
+  "c5301ff7f3188305": "Ja",
+  "490cb86f422df68e": "Autopilot",
+  "c1a59fc757dd5246": [
+    "gebaut ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "741f8068be2e77b5": "Checks",
+  "575bb8d72aa2939f": "Ticket",
+  "4256eab4e8a71480": "Zustand",
+  "882d077e4f78b850": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " Schritte heute · ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " gesamt"
+  ],
+  "40afb47e0dbc94b2": "Autopilot",
+  "6dd3dd853415b45f": "Autopilot ist nicht verfügbar",
+  "1b7c524fccf06537": "Braucht dich",
+  "0778509f917fc636": "Autopilot braucht eine Entscheidung von dir.",
+  "6866431aa9ccfa45": "Unbekannt",
+  "c78298ee5a8dbfce": "Sitzung wartet auf eine Eingabe",
+  "85a40146784ee63a": "Offline",
+  "c75422a6ba8f8cf2": "Builds",
+  "f2a0a8923d874526": "Build-Ressourcen",
+  "fee2d5be1e67ef99": [
+    "Ressourcenpool · aktualisiert ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4f07ae4766be052e": "Ressource",
+  "52d7b42b8d4becbe": "Sitzung",
+  "81e71a8cac2ae180": "Verfügbar",
+  "a6e1d478878588a5": "Als Nächstes",
+  "3db92e98a9a94a4e": "Der Agent hat eine Frage gestellt und wartet auf eine Antwort.",
+  "ecacfbcaf8fba485": "Detail",
+  "4854d3b038f74a2b": "Autopilot-Brotkrümelnavigation",
+  "4d74dc313121f998": "Auf Mac Studio starten",
+  "dd266643796b74db": [
+    "Buck-Untergrenze ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " GiB"
+  ],
+  "e1fcd5a9f88ab322": [["busy"], " belegt · ", ["free"], " frei"],
+  "70d4b8cdd59ad94c": "Als funktionierend markieren",
+  "71e11c6f5ce38477": [
+    "spur ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d662faa7b5875e1a": [
+    "Fehlgeschlagen bei ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2581cb2ecc835040": [
+    "In keiner deiner verbundenen Umgebungen läuft ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "56dbf1290f0a88ae": "Fehlgeschlagen",
+  "8e964182d89fdc1a": "Build auf dem Studio starten",
+  "f4404026c2ab57c9": "Autopilot-Aktion fehlgeschlagen",
+  "ca23bb7708d3f0e0": "Bestanden",
+  "9f6c3e2df8b96b79": "Noch kein PR",
+  "0eeaac44e26862fc": "Freier Speicher auf dem Studio",
+  "4aae8a6b0d45699c": "Build-Ressourcen",
+  "b843be726bf4a434": "Freigeben",
+  "9477884b6aa0729e": "Verfügbar",
+  "d35a2fb488bf2a8b": "Arbeit",
+  "623c3db8aa3b3412": "Build-Ressourcen-Brotkrümelnavigation",
+  "e2a60aa64f393016": "Neu",
+  "537f433584d49e64": "Spuren",
+  "d90ced39613393c2": "In Verwendung",
+  "649ae71a167b27d1": ["noch ", ["hours"], " Std. ", ["minutes"], " Min."],
+  "aa274544f2dbf37b": "Pausiert",
+  "a035507b1e9cf74c": "Verwendet von",
+  "ae8f4467eff58f6f": "Freigeben",
+  "598d848f5af238d4": "Zurückgehalten",
+  "0734006b55b8f9bb": "Warnung",
+  "3f7ee1daec137e8f": "In Verwendung",
+  "33fab3ef90fd279f": "Freier Speicher auf dem Studio · letzte 24 Std.",
+  "ad5d0ff0c5b4309a": "Im Moment braucht dich nichts.",
+  "b9f9815ae7c5a329": "Das ist möglicherweise veraltet",
+  "551fe7e0419770ed": "vom nächtlichen Datenträger-Monitor",
+  "7140ccff57400a5c": [
+    ["count"],
+    " Messwerte von ",
+    ["from"],
+    " bis ",
+    ["to"],
+    ". Niedrigster Wert: ",
+    ["min"],
+    " GiB frei um ",
+    ["minAt"],
+    "."
+  ],
+  "b6aded7076d30790": "Ressourcenpool",
+  "704f9a5e88590711": "Pause",
+  "b9697f9cee9e9d79": "Beeinträchtigt",
+  "2beab66395567c85": "Frei",
+  "5449126252b5140a": [
+    "Spur ",
+    ["worker"],
+    " freigeben?\nDadurch werden die Agent-Sitzungen der Spur beendet und ihr Ticket wird freigegeben, sodass Autopilot dort neue Arbeit beginnen kann."
+  ],
+  "fa9c4fc3506bab15": ["noch ", ["minutes"], " Min."],
+  "36cbf00288e98349": "Wartet auf deine Eingabe",
+  "3f10dbd387a13b96": "Messwerte des freien Speichers",
+  "2970a35957cbe32b": ["Spur ", ["worker"], " freigeben"],
+  "b712312cef81ded5": "Noch keine Builds.",
+  "b9d6733cf907cc78": "Ressourcen",
+  "d325984004c71ae3": "Nichts in der Warteschlange.",
+  "231998d431167a3b": "Mac",
+  "55d99e07ca10c0b9": "Noch keine Checks.",
+  "8859fbd8e1d1a35f": "Status",
+  "e363c3b6e61fff8b": ["Pull Request ", ["number"]],
+  "222ae05736f66021": "Läuft",
+  "d9d769a4de291df8": "Spur",
+  "01cbe965da420581": "Arbeitet",
+  "144c35694dbb4481": "Noch keine Messwerte",
+  "ca039927684c79ba": [
+    "letzter Takt ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ]
 }

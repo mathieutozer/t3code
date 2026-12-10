@@ -393,6 +393,18 @@
       "types": "./src/state/providerInstanceDisplay.ts",
       "default": "./src/state/providerInstanceDisplay.ts"
     },
+    "./autopilot/testing": {
+      "types": "./src/autopilot/__fixtures__.ts",
+      "default": "./src/autopilot/__fixtures__.ts"
+    },
+    "./autopilot/viewModel": {
+      "types": "./src/autopilot/viewModel.ts",
+      "default": "./src/autopilot/viewModel.ts"
+    },
+    "./state/autopilot": {
+      "types": "./src/state/autopilot.ts",
+      "default": "./src/state/autopilot.ts"
+    },
     "./state/issues": {
       "types": "./src/state/issues.ts",
       "default": "./src/state/issues.ts"

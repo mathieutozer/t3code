@@ -1,0 +1,47 @@
+2026-12-08 04:11:20 46 GiB free -> 46; kickstarted buck-disk-guard
+2026-12-09 05:36:41 18 GiB free -> 17; kickstarted buck-disk-guard; no idle lane .build to clear; ALERT: 17 GiB free after the safe levers
+2026-12-09 05:46:54 23 GiB free -> 23; kickstarted buck-disk-guard; no idle lane .build to clear; ALERT: 23 GiB free after the safe levers
+2026-12-09 05:57:07 17 GiB free -> 17; kickstarted buck-disk-guard; no idle lane .build to clear; ALERT: 17 GiB free after the safe levers
+2026-12-09 06:07:19 14 GiB free -> 13; kickstarted buck-disk-guard; no idle lane .build to clear; ALERT: 13 GiB free after the safe levers
+2026-12-09 09:48:31 102 GiB free
+2026-12-09 09:58:31 102 GiB free
+2026-12-09 10:08:31 102 GiB free
+2026-12-09 10:18:31 102 GiB free
+2026-12-09 10:28:31 102 GiB free
+2026-12-09 10:38:31 102 GiB free
+2026-12-09 10:48:31 102 GiB free
+2026-12-09 10:58:31 102 GiB free
+2026-12-09 11:08:32 102 GiB free
+2026-12-09 11:18:32 102 GiB free
+2026-12-09 11:28:32 102 GiB free
+2026-12-09 11:38:32 102 GiB free
+2026-12-09 11:48:32 102 GiB free
+2026-12-09 11:58:32 102 GiB free
+2026-12-09 12:08:32 102 GiB free
+2026-12-09 12:18:32 102 GiB free
+2026-12-09 12:28:32 102 GiB free
+2026-12-09 12:38:33 102 GiB free
+2026-12-09 12:48:33 102 GiB free
+2026-12-09 12:58:33 102 GiB free
+2026-12-09 13:08:33 102 GiB free
+2026-12-09 13:18:33 101 GiB free
+2026-12-09 13:28:33 102 GiB free
+2026-12-09 13:38:33 102 GiB free
+2026-12-09 13:48:33 102 GiB free
+2026-12-09 13:58:33 102 GiB free
+2026-12-09 14:08:34 102 GiB free
+2026-12-09 14:18:34 101 GiB free
+2026-12-09 14:28:34 104 GiB free
+2026-12-09 14:38:34 105 GiB free
+2026-12-09 14:48:34 104 GiB free
+2026-12-09 14:58:34 104 GiB free
+2026-12-09 15:08:34 104 GiB free
+2026-12-09 15:18:35 102 GiB free
+2026-12-09 15:28:35 100 GiB free
+2026-12-09 15:38:35 99 GiB free
+2026-12-09 15:48:35 99 GiB free
+2026-12-09 15:58:35 99 GiB free
+2026-12-09 16:08:35 99 GiB free
+2026-12-09 16:18:35 99 GiB free
+2026-12-09 16:28:3
+garbage ~~ not a log line

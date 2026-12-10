@@ -113,6 +113,12 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.threadHandoffAdopt]: AuthOrchestrationOperateScope,
   // Send stores and sends a report from a thread's turn: the bar of running that thread.
   [WS_METHODS.agentFeedbackAnswerRequest]: AuthOrchestrationOperateScope,
+  // Autopilot actions change what the StoryForge pipeline does next: the bar of running agents.
+  [WS_METHODS.autopilotSetPaused]: AuthOrchestrationOperateScope,
+  [WS_METHODS.autopilotPostComment]: AuthOrchestrationOperateScope,
+  [WS_METHODS.autopilotLaunchBuild]: AuthOrchestrationOperateScope,
+  [WS_METHODS.autopilotReleaseLease]: AuthOrchestrationOperateScope,
+  [WS_METHODS.autopilotReleaseLane]: AuthOrchestrationOperateScope,
 } as const;
 export type ClientGuardedRpcTag = keyof typeof CLIENT_GUARDED_RPC_SCOPES;
 

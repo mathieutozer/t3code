@@ -16022,7 +16022,16 @@
   "e05df18a60c4310e": "Politique partagée",
   "1a242d5421628927": "Détermine si le travail en arrière-plan peut s’exécuter après le déclenchement d’un intervalle abonné.",
   "77fdf9a4e5c0285d": "Actualiser l’état des branches distantes en arrière-plan.",
-  "f611fca39aa67e8f": [["count", "plural", { "one": "seconde", "other": "secondes" }]],
+  "f611fca39aa67e8f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": "seconde",
+        "other": "secondes"
+      }
+    ]
+  ],
   "ec045fc4902f8611": "Intervalle de santé des fournisseurs",
   "bae66b38e31db722": "Actualise la disponibilité, les versions et l’état d’authentification des fournisseurs. Les mises à jour du catalogue de modèles suivent les vérifications de mise à jour des fournisseurs.",
   "4105164e21ea3baf": "Moniteur d’alimentation de l’hôte",
@@ -23528,5 +23537,253 @@
   "020d18c320e5dd3f": "Descendre",
   "f706aecb14cff5d5": ["Entrée : ", ["tokens"], ", ", ["cached"], " en cache"],
   "4dfea773d58f15a8": ["Entrée : ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Sortie : ", ["tokens"]],
+  "d7739f3d60186452": "Builds",
+  "e548919404fbd8d8": "Swap utilisé du Studio",
+  "c3e6534ab400ec36": "Sera fusionnée une fois que vous l’aurez marquée comme fonctionnelle.",
+  "587d8a05cc344fc9": "Vues d’Autopilot",
+  "a4cb01b3249cc484": "En cours",
+  "b9f4660efde94449": "Les ressources de build ne sont pas disponibles",
+  "c4d1f3d243f3e58f": "Actions",
+  "aae7eb6256992a1a": "Heure",
+  "1f52a12bba3a4653": ["Alerte ", ["at"], " · ", ["free"], " GiB libres"],
+  "ed58bcea0d671872": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "sur ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
+  ],
+  "27a749b919367e68": "Drainé",
+  "218c08271a9f779f": "Autopilot n’a pas répondu.",
+  "3d559250c89d5a08": "Ouvrir le ticket",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "ba80c37a8bca35e2": "En attente · attend votre test",
+  "e14cde5bd85547c1": "Reprendre",
+  "a68bad3de5bfe6b7": "web",
+  "841cad15ee2276fc": "Ressources",
+  "a426b7061233c54c": [
+    "Dernière mise à jour ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "3e6b6f5edda3c866": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        "sur ",
+        {
+          "i": 3,
+          "v": "v"
+        },
+        " GiB"
+      ]
+    }
+  ],
+  "472167352d61273b": "Relevés d’espace disque libre du Studio",
+  "5d43dbd3c3bc4903": "Voies",
+  "81f07ae313737c8f": "Disque libre",
+  "f0a3bc693dbca80b": "Bloqué sur une invite",
+  "6f12d3342806ce84": [["at"], " · ", ["free"], " GiB libres"],
+  "1e98b00fd53e3ee4": "PR · build",
+  "181db2278e0286b1": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Muted",
+      "i": 2,
+      "c": [
+        {
+          "t": "Plural",
+          "i": 3,
+          "d": {
+            "b": {
+              "one": "réservation",
+              "other": "réservations"
+            },
+            "t": "p"
+          }
+        },
+        " ",
+        "· ",
+        {
+          "i": 4,
+          "v": "v"
+        },
+        " en file"
+      ]
+    }
+  ],
+  "d06c720da12d0aa6": "Inactif",
+  "c5301ff7f3188305": "Oui",
+  "490cb86f422df68e": "Autopilot",
+  "c1a59fc757dd5246": [
+    "buildé ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "741f8068be2e77b5": "Vérifications",
+  "575bb8d72aa2939f": "Ticket",
+  "4256eab4e8a71480": "État",
+  "882d077e4f78b850": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " étapes aujourd’hui · ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    " au total"
+  ],
+  "40afb47e0dbc94b2": "Autopilot",
+  "6dd3dd853415b45f": "Autopilot n’est pas disponible",
+  "1b7c524fccf06537": "Vous attend",
+  "0778509f917fc636": "Autopilot a besoin d’une décision de votre part.",
+  "6866431aa9ccfa45": "Inconnu",
+  "c78298ee5a8dbfce": "Session bloquée sur une invite",
+  "85a40146784ee63a": "Hors ligne",
+  "c75422a6ba8f8cf2": "Builds",
+  "f2a0a8923d874526": "Ressources de build",
+  "fee2d5be1e67ef99": [
+    "Pool de ressources · mis à jour ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4f07ae4766be052e": "Ressource",
+  "52d7b42b8d4becbe": "Session",
+  "81e71a8cac2ae180": "Disponible",
+  "a6e1d478878588a5": "À suivre",
+  "3db92e98a9a94a4e": "L’agent a posé une question et attend une réponse.",
+  "ecacfbcaf8fba485": "Détail",
+  "4854d3b038f74a2b": "Fil d’Ariane d’Autopilot",
+  "4d74dc313121f998": "Lancer sur Mac Studio",
+  "dd266643796b74db": [
+    "Plancher Buck ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " GiB"
+  ],
+  "e1fcd5a9f88ab322": [["busy"], " occupés · ", ["free"], " libres"],
+  "70d4b8cdd59ad94c": "Marquer comme fonctionnel",
+  "71e11c6f5ce38477": [
+    "voie ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "d662faa7b5875e1a": [
+    "Échec à ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "2581cb2ecc835040": [
+    "Aucun de vos environnements connectés n’exécute ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "56dbf1290f0a88ae": "Échec",
+  "8e964182d89fdc1a": "Lancer le build sur le Studio",
+  "f4404026c2ab57c9": "L’action d’Autopilot a échoué",
+  "ca23bb7708d3f0e0": "Réussie",
+  "9f6c3e2df8b96b79": "Pas encore de PR",
+  "0eeaac44e26862fc": "Disque libre du Studio",
+  "4aae8a6b0d45699c": "Ressources de build",
+  "b843be726bf4a434": "Libérer",
+  "9477884b6aa0729e": "Disponible",
+  "d35a2fb488bf2a8b": "Travail",
+  "623c3db8aa3b3412": "Fil d’Ariane des ressources de build",
+  "e2a60aa64f393016": "Nouveau",
+  "537f433584d49e64": "Voies",
+  "d90ced39613393c2": "En cours d’utilisation",
+  "649ae71a167b27d1": [["hours"], " h ", ["minutes"], " min restantes"],
+  "aa274544f2dbf37b": "En pause",
+  "a035507b1e9cf74c": "Utilisé par",
+  "ae8f4467eff58f6f": "Libérer",
+  "598d848f5af238d4": "En attente",
+  "0734006b55b8f9bb": "Alerte",
+  "3f7ee1daec137e8f": "En cours d’utilisation",
+  "33fab3ef90fd279f": "Disque libre du Studio · dernières 24 h",
+  "ad5d0ff0c5b4309a": "Rien n’attend votre intervention pour le moment.",
+  "b9f9815ae7c5a329": "Ces données sont peut-être périmées",
+  "551fe7e0419770ed": "de la surveillance nocturne du disque",
+  "7140ccff57400a5c": [
+    ["count"],
+    " relevés de ",
+    ["from"],
+    " à ",
+    ["to"],
+    ". Minimum : ",
+    ["min"],
+    " GiB libres à ",
+    ["minAt"],
+    "."
+  ],
+  "b6aded7076d30790": "Pool de ressources",
+  "704f9a5e88590711": "Pause",
+  "b9697f9cee9e9d79": "Défaillant",
+  "2beab66395567c85": "Libre",
+  "5449126252b5140a": [
+    "Libérer la voie ",
+    ["worker"],
+    " ?\nCela arrête les sessions d'agent de la voie et désassigne son ticket, pour qu'Autopilot puisse y lancer un nouveau travail."
+  ],
+  "fa9c4fc3506bab15": [["minutes"], " min restantes"],
+  "36cbf00288e98349": "En attente de votre réponse",
+  "3f10dbd387a13b96": "Relevés d’espace disque libre",
+  "2970a35957cbe32b": ["Libérer la voie ", ["worker"]],
+  "b712312cef81ded5": "Aucun build pour l’instant.",
+  "b9d6733cf907cc78": "Ressources",
+  "d325984004c71ae3": "Rien en file d’attente.",
+  "231998d431167a3b": "Mac",
+  "55d99e07ca10c0b9": "Aucune vérification pour l’instant.",
+  "8859fbd8e1d1a35f": "Statut",
+  "e363c3b6e61fff8b": ["Pull request ", ["number"]],
+  "222ae05736f66021": "En cours",
+  "d9d769a4de291df8": "Voie",
+  "01cbe965da420581": "En cours",
+  "144c35694dbb4481": "Aucun relevé pour l’instant",
+  "ca039927684c79ba": [
+    "dernier cycle ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ]
 }

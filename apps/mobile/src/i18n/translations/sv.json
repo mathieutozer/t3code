@@ -13997,5 +13997,157 @@
     ")"
   ],
   "c868b348e6b2f4b0": "Ta bort från kön",
-  "a8edc9a3b31cf829": "Ta bort från kön?"
+  "a8edc9a3b31cf829": "Ta bort från kön?",
+  "1f430cbadaf75cdc": [["steps"], " steg idag"],
+  "a6e1d478878588a5": "Näst på tur",
+  "e548919404fbd8d8": "Använd swap på Studio",
+  "5e1601742ce5ab8e": "Webb",
+  "a4cb01b3249cc484": "Arbetar",
+  "70d5b515af016048": ["Frigör spår ", ["worker"], "?"],
+  "cf759a959ef38a86": "Detta stoppar spårets agentsessioner och tar bort dess ärende, så att Autopilot kan börja nytt arbete där.",
+  "d662faa7b5875e1a": [
+    "Misslyckades vid ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "4731a33f2f75be7a": [
+    "Detta postar ”works” på ",
+    ["ticket"],
+    ", och Autopilot mergar PR #",
+    ["number"],
+    "."
+  ],
+  "425da0fea89e3705": "System",
+  "56dbf1290f0a88ae": "Misslyckades",
+  "ecb840de2fc249ba": "Pull request",
+  "232990fd85829562": [["used"], " av ", ["total"], " GiB"],
+  "27a749b919367e68": "Dränerad",
+  "bacc262aab3a3a67": ["Studio-disk: ", ["free"], " GiB ledigt"],
+  "820cb0188a86b948": "Inga mätvärden än.",
+  "ede4951f13891216": "Arbetar",
+  "0d2114120807a803": "Bygg",
+  "218c08271a9f779f": "Autopilot svarade inte.",
+  "bacf002e324c1fd3": "Kontroller",
+  "f4404026c2ab57c9": "Autopilot-åtgärden misslyckades",
+  "3c1d125565bf7eb2": [
+    "Mac · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "ca23bb7708d3f0e0": "Godkänd",
+  "709da4a8bba94244": "Inget bygge än",
+  "a58d73bc38b5188d": "Ingen granskning än",
+  "9f6c3e2df8b96b79": "Ingen PR än",
+  "0eeaac44e26862fc": "Ledigt diskutrymme på Studio",
+  "209dcfc6731042bf": "Detta ticket finns inte i Autopilots lista",
+  "6c633c9a0c7dd661": [["free"], " GiB"],
+  "5cc59751bd87d452": "Öppna ticket",
+  "3b85a1a1c2e118b2": "Svara på ticket",
+  "4aae8a6b0d45699c": "Byggresurser",
+  "758553fccbf2ffd0": "Frigör",
+  "cdc985abaebed2a4": "Byggen",
+  "9258941dc5344dd6": "Byggsystem",
+  "ba80c37a8bca35e2": "Avvaktar · väntar på ditt test",
+  "04b111a7486d3966": "Merga",
+  "5b4f5754382a7b04": "Granskning",
+  "656ef88c41714196": "Fungerar, merga",
+  "9477884b6aa0729e": "Tillgänglig",
+  "130bd34015cc508a": ["Merga ", ["ticket"], "?"],
+  "9a726dafca1759f6": "Svar",
+  "a426b7061233c54c": [
+    "Senast uppdaterad ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "381652976fdbf4be": "Frigör",
+  "4ee6e0b697b9e64d": "Session",
+  "6a8bc957a3c14cb5": "Körs",
+  "bdbb61e55b2226d1": "Det kan ha mergats eller stängts.",
+  "e2a60aa64f393016": "Ny",
+  "537f433584d49e64": "Spår",
+  "801845edf7dfc428": [["online"], " av ", ["total"], " tillgängliga"],
+  "f0a3bc693dbca80b": "Blockerad av en fråga",
+  "f527e8fdae6e3c5f": "Autopilot frågar",
+  "d90ced39613393c2": "Används",
+  "649ae71a167b27d1": [["hours"], " tim ", ["minutes"], " min kvar"],
+  "c7d3a7a36048d651": ["Svara på ", ["ticket"]],
+  "d06c720da12d0aa6": "Inaktiv",
+  "69ff11308725aa0a": "Återuppta Autopilot",
+  "47fab0fce7ef82f8": "Starta på Mac Studio",
+  "b9c199f33de8adf9": "bygge klart",
+  "598d848f5af238d4": "Avvaktar",
+  "73e02d047c7bef70": [
+    ["online"],
+    " av ",
+    ["total"],
+    " tillgängliga, ",
+    ["unhealthy"],
+    " med problem"
+  ],
+  "8d639bfbb3f7422b": [["busy"], " upptagna, ", ["free"], " lediga"],
+  "857f429c051b8c7a": [["leases"], " · ", ["queued"], " i kö"],
+  "7bf8ff67680c84a2": "Pausad",
+  "0b2306118245323b": "Skicka",
+  "3f7ee1daec137e8f": "Används",
+  "ad5d0ff0c5b4309a": "Inget behöver dig just nu.",
+  "b9f9815ae7c5a329": "Detta kan vara inaktuellt",
+  "67f5ed607b8f6517": "Pausa Autopilot",
+  "33e67b99d69368b1": "Autopilot är inte tillgänglig",
+  "8c974e1fc37a58b0": ["senaste cykel ", ["time"]],
+  "8d3b0448ac839219": "Arbete",
+  "2edf92fe39aaca88": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "971fa896bd901336": ["Detta postar ”works” på ", ["ticket"], ", och Autopilot mergar det."],
+  "b9697f9cee9e9d79": "Problem",
+  "10341f538c324db4": "Ingen session",
+  "1b7c524fccf06537": "Behöver dig",
+  "2beab66395567c85": "Ledig",
+  "6866431aa9ccfa45": "Okänd",
+  "c78298ee5a8dbfce": "Sessionen är blockerad av en fråga",
+  "10ed23dd0e56ffaf": "Mac",
+  "1684abac7454fd71": ["Ledigt nu ", ["now"], " GiB, lägst ", ["low"], " GiB"],
+  "85a40146784ee63a": "Offline",
+  "4420bc2c754f599c": ["Ingen av dina anslutna miljöer kör ", ["cli"], "."],
+  "4b329927d64ace68": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " inaktiva"
+  ],
+  "624ff42c25cda9e7": "Mergad",
+  "367fd06da0b56250": "Skriv en kommentar till ticket",
+  "fa9c4fc3506bab15": [["minutes"], " min kvar"],
+  "66a173bfca23fe9a": ["Spår ", ["lane"], " · ", ["branch"]],
+  "36cbf00288e98349": "Väntar på ditt svar",
+  "2970a35957cbe32b": ["Frigör spår ", ["worker"]],
+  "2a120e3b560b84b3": "Avvaktar · väntar på ditt test",
+  "b712312cef81ded5": "Inga byggen än.",
+  "532d1578a6cf31e1": ["Spår ", ["lane"]],
+  "d325984004c71ae3": "Inget i kö.",
+  "1a6e2e2b168f0cc4": [["value"], " av ", ["total"]],
+  "55d99e07ca10c0b9": "Inga kontroller än.",
+  "f09ad0fc121306de": "Autopilot",
+  "81e71a8cac2ae180": "Tillgänglig",
+  "1bd01ca25c7b2c84": "Studio-disk, senaste 24 tim",
+  "e363c3b6e61fff8b": ["Pull request ", ["number"]],
+  "f9ee8be14a3ebcd7": "Autopilot",
+  "01cbe965da420581": "Arbetar",
+  "4253b6d6d828cbd2": "Starta bygget på Mac Studio"
 }
