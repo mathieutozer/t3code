@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "host": "Studio",
+  "id": "sf-fb1529-border-corner-overshoot--20261209T121238",
+  "branch": "sf-fb1529-border-corner-overshoot",
+  "sha": "5fe382b692f44a880822675a13125b8d00c03306",
+  "dirty": false,
+  "worktree": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w1",
+  "pr": 2410,
+  "prURL": "https://github.com/example/app/pull/2410",
+  "summary": "Example change",
+  "tickets": [
+    {
+      "id": "FB-1529",
+      "notionID": "00000000000000000000000000000000",
+      "url": "https://example.invalid/notion-page"
+    }
+  ],
+  "includes": [
+    {
+      "sha": "5fe382b692f44a880822675a13125b8d00c03306",
+      "subject": "Example commit (FB-1529)"
+    }
+  ],
+  "manualTest": "## Manual test (FB-1529)\n\n1. Example step.",
+  "status": "held",
+  "configuration": "Debug",
+  "builtAt": "2026-12-09T12:12:38+00:00",
+  "bundleID": "com.example.App",
+  "app": "/Users/user/Library/Application Support/StoryForgeBuilds/sf-fb1529-border-corner-overshoot--20261209T121238/Merrimo.app",
+  "compiledOn": "linux"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "FB-1110--20261106T035909Z",
+  "ticket": "FB-1110",
+  "pr": 1750,
+  "prURL": "https://github.com/example/app/pull/1750",
+  "branch": "sf-fb1110-mobile-flow-touches",
+  "host": "Studio",
+  "createdAt": "2026-11-06T03:59:09Z",
+  "status": "failed",
+  "runs": [
+    {
+      "platform": "iPhone",
+      "status": "failed",
+      "flows": [
+        {
+          "id": "agent_canvas_gestures",
+          "title": "Example flow",
+          "status": "failed",
+          "steps": [
+            {
+              "index": 10,
+              "instruction": "Example step 10",
+              "status": "passed",
+              "error": null,
+              "shots": []
+            },
+            {
+              "index": 11,
+              "instruction": "Example step 11",
+              "status": "failed",
+              "error": "failed(\"State passed but agentListening is not on screen\")",
+              "shots": []
+            },
+            {
+              "index": 12,
+              "instruction": "Example step 12",
+              "status": "failed",
+              "error": "Device run failed or incomplete: failed",
+              "shots": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

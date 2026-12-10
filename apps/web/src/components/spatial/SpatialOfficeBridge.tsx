@@ -20,11 +20,9 @@ import {
 import { threadEnvironment } from "../../state/threads";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { buildThreadRouteParams } from "../../threadRoutes";
-import {
-  filterSidebarV2VisibleThreads,
-  sortThreadsForSidebar,
-  useSnoozeWakeClock,
-} from "../Sidebar.logic";
+import { filterVisibleThreadListThreads } from "@t3tools/client-runtime/state/thread-list";
+import { sortActiveThreadsByOrderKey } from "@t3tools/client-runtime/state/thread-sort";
+import { useSnoozeWakeClock } from "../Sidebar.logic";
 
 function laneActivity(thread: EnvironmentThreadShell) {
   if (thread.connectionPhase !== "connected") return "idle";
@@ -73,8 +71,8 @@ function ConnectedSpatialOfficeBridge({ port }: { port: NativePort }) {
   const send = useOrchestrationCommand(threadEnvironment.startTurn, { reportFailure: false });
 
   const now = new Date(clock).toISOString();
-  const lanes = sortThreadsForSidebar(
-    filterSidebarV2VisibleThreads(threads, null, delegatedUnderParent).filter(
+  const lanes = sortActiveThreadsByOrderKey(
+    filterVisibleThreadListThreads(threads, { delegatedUnderParent }).filter(
       (thread) =>
         thread.archivedAt === null &&
         thread.settledOverride !== "settled" &&
