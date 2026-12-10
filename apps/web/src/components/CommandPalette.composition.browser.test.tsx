@@ -59,6 +59,10 @@ vi.mock("@effect/atom-react", async (original) => ({
   useAtomValue: (atom: unknown) =>
     atom === primaryServerKeybindingsAtom ? DEFAULT_RESOLVED_KEYBINDINGS : [],
 }));
+vi.mock("../state/autopilot", async (original) => ({
+  ...(await original<typeof import("../state/autopilot")>()),
+  useAutopilotEnvironment: () => ({ environmentId: null, snapshot: null, canAct: false }),
+}));
 vi.mock("../hooks/useTheme", () => ({
   useRenderedAppearance: () => "light",
   useTheme: () => ({ theme: "t3-chat", resolvedTheme: "light", appearanceMode: "light" }),

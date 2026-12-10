@@ -1,0 +1,239 @@
+{
+  "generatedAt": "2026-12-09T21:27:47.824114+00:00",
+  "lanes": [
+    {
+      "branch": "sf-fb1529-border-corner-overshoot",
+      "busy": true,
+      "detached": false,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w1",
+      "owner": 1529,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w1",
+      "sessions": [
+        {
+          "active": true,
+          "id": "00000001",
+          "kind": "background",
+          "leftover": false,
+          "name": "Session 00000001",
+          "sessionID": "00000001-0000-4000-8000-000000000000",
+          "state": "working",
+          "ticket": 1529
+        }
+      ],
+      "tickets": [1529],
+      "worker": 1
+    },
+    {
+      "branch": null,
+      "busy": true,
+      "detached": true,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w2",
+      "owner": null,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w2",
+      "sessions": [
+        {
+          "active": true,
+          "id": "00000002",
+          "kind": "background",
+          "leftover": false,
+          "name": "Session 00000002",
+          "sessionID": "00000002-0000-4000-8000-000000000000",
+          "state": "working",
+          "ticket": 1532
+        }
+      ],
+      "tickets": [],
+      "worker": 2
+    },
+    {
+      "branch": "sf-fb1531-hide-layers",
+      "busy": true,
+      "detached": false,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w3",
+      "owner": 1531,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w3",
+      "sessions": [
+        {
+          "active": true,
+          "id": "00000003",
+          "kind": "background",
+          "leftover": false,
+          "name": "Session 00000003",
+          "sessionID": "00000003-0000-4000-8000-000000000000",
+          "state": "blocked",
+          "ticket": 1531
+        }
+      ],
+      "tickets": [1531],
+      "worker": 3
+    },
+    {
+      "branch": "autopilot/w4",
+      "busy": false,
+      "detached": false,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w4",
+      "owner": null,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w4",
+      "sessions": [],
+      "tickets": [],
+      "worker": 4
+    },
+    {
+      "branch": "autopilot/w5",
+      "busy": false,
+      "detached": false,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w5",
+      "owner": null,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w5",
+      "sessions": [],
+      "tickets": [],
+      "worker": 5
+    },
+    {
+      "branch": "autopilot/w6",
+      "busy": false,
+      "detached": false,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w6",
+      "owner": null,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w6",
+      "sessions": [],
+      "tickets": [],
+      "worker": 6
+    },
+    {
+      "branch": "autopilot/w7",
+      "busy": false,
+      "detached": false,
+      "dirty": false,
+      "exists": true,
+      "homeBranch": "autopilot/w7",
+      "owner": null,
+      "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-w7",
+      "sessions": [],
+      "tickets": [],
+      "worker": 7
+    }
+  ],
+  "lastTick": {
+    "actions": [],
+    "at": "2026-12-09T21:26:48.419360+00:00"
+  },
+  "paused": false,
+  "schema": 1,
+  "sessionsError": null,
+  "stepsToday": 13,
+  "stepsTotal": 3442,
+  "tickets": [
+    {
+      "attempts": 1,
+      "branch": "",
+      "cls": "",
+      "emoji": "",
+      "escalated": false,
+      "fb": 1476,
+      "label": "",
+      "lastReplyID": "",
+      "lastReviewID": "",
+      "lastStepAt": "2026-12-01T17:37:21+00:00",
+      "needsYou": null,
+      "notionURL": "https://example.invalid/notion-page",
+      "phase": "new",
+      "pr": null,
+      "prURL": null,
+      "reason": "nothing to do while new",
+      "reasonSource": "phase",
+      "review": null,
+      "session": null,
+      "stackOn": "",
+      "title": "Ticket FB-1476",
+      "worker": null
+    },
+    {
+      "attempts": 1,
+      "branch": "sf-fb1529-border-corner-overshoot",
+      "cls": "B",
+      "emoji": "\ud83d\udcd0",
+      "escalated": false,
+      "fb": 1529,
+      "label": "",
+      "lastReplyID": "",
+      "lastReviewID": "PRR_redacted",
+      "lastStepAt": "2026-12-09T21:18:34+00:00",
+      "needsYou": null,
+      "notionURL": "https://example.invalid/notion-page",
+      "phase": "in-review",
+      "pr": 2410,
+      "prURL": "https://github.com/example/app/pull/2410",
+      "reason": "its session 00000001 is working",
+      "reasonSource": "session",
+      "review": {
+        "afterPush": true,
+        "id": "PRR_redacted",
+        "submittedAt": "2026-12-09T12:20:12Z",
+        "verdict": "approve-with-comments"
+      },
+      "session": {
+        "active": true,
+        "id": "00000001",
+        "kind": "background",
+        "leftover": false,
+        "name": "Session 00000001",
+        "sessionID": "00000001-0000-4000-8000-000000000000",
+        "state": "working",
+        "ticket": 1529
+      },
+      "stackOn": "",
+      "title": "Ticket FB-1529",
+      "worker": 1
+    },
+    {
+      "attempts": 2,
+      "branch": "sf-fb1531-hide-layers",
+      "cls": "B",
+      "emoji": "\ud83d\ude48",
+      "escalated": false,
+      "fb": 1531,
+      "label": "",
+      "lastReplyID": "",
+      "lastReviewID": "",
+      "lastStepAt": "2026-12-09T11:10:01+00:00",
+      "needsYou": "its session is blocked on a prompt: attach to answer it",
+      "notionURL": "https://example.invalid/notion-page",
+      "phase": "working",
+      "pr": null,
+      "prURL": null,
+      "reason": "its session is waiting for its next step",
+      "reasonSource": "session",
+      "review": null,
+      "session": {
+        "active": true,
+        "id": "00000003",
+        "kind": "background",
+        "leftover": false,
+        "name": "Session 00000003",
+        "sessionID": "00000003-0000-4000-8000-000000000000",
+        "state": "blocked",
+        "ticket": 1531
+      },
+      "stackOn": "",
+      "title": "Ticket FB-1531",
+      "worker": 3
+    }
+  ],
+  "triage": {
+    "path": "/Users/user/code/Trippy/.claude/worktrees/autopilot-triage",
+    "sessions": []
+  }
+}

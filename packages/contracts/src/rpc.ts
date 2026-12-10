@@ -438,6 +438,15 @@ import {
   ProviderConsumeResetCreditInput,
   ProviderConsumeResetCreditResult,
 } from "./providerUsageLimits.ts";
+import {
+  AutopilotActionError,
+  AutopilotLaunchBuildInput,
+  AutopilotPostCommentInput,
+  AutopilotReleaseLaneInput,
+  AutopilotReleaseLeaseInput,
+  AutopilotSetPausedInput,
+  AutopilotSnapshot,
+} from "./autopilot.ts";
 import { UsagePricing, UsageReadError, UsageSummary, UsageSummaryInput } from "./usage.ts";
 import {
   StorageCleanupReport,
@@ -679,6 +688,11 @@ export const WS_METHODS = {
   serverSignalProcess: "server.signalProcess",
   serverReportClientActivity: "server.reportClientActivity",
   serverGetUsageSummary: "server.getUsageSummary",
+  autopilotSetPaused: "autopilot.setPaused",
+  autopilotPostComment: "autopilot.postComment",
+  autopilotLaunchBuild: "autopilot.launchBuild",
+  autopilotReleaseLease: "autopilot.releaseLease",
+  autopilotReleaseLane: "autopilot.releaseLane",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",
@@ -787,6 +801,7 @@ export const WS_METHODS = {
   subscribeServerLifecycle: "subscribeServerLifecycle",
   subscribeAuthAccess: "subscribeAuthAccess",
   subscribeResourceTelemetry: "subscribeResourceTelemetry",
+  subscribeAutopilot: "autopilot.subscribe",
 } as const;
 
 const WsServerUpsertKeybindingRpc = Rpc.make(WS_METHODS.serverUpsertKeybinding, {
@@ -2675,6 +2690,43 @@ const WsSubscribeAuthAccessRpc = Rpc.make(WS_METHODS.subscribeAuthAccess, {
   stream: true,
 });
 
+const WsAutopilotSetPausedRpc = Rpc.make(WS_METHODS.autopilotSetPaused, {
+  payload: AutopilotSetPausedInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([EnvironmentAuthorizationError, AutopilotActionError]),
+});
+
+const WsAutopilotPostCommentRpc = Rpc.make(WS_METHODS.autopilotPostComment, {
+  payload: AutopilotPostCommentInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([EnvironmentAuthorizationError, AutopilotActionError]),
+});
+
+const WsAutopilotLaunchBuildRpc = Rpc.make(WS_METHODS.autopilotLaunchBuild, {
+  payload: AutopilotLaunchBuildInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([EnvironmentAuthorizationError, AutopilotActionError]),
+});
+
+const WsAutopilotReleaseLeaseRpc = Rpc.make(WS_METHODS.autopilotReleaseLease, {
+  payload: AutopilotReleaseLeaseInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([EnvironmentAuthorizationError, AutopilotActionError]),
+});
+
+const WsAutopilotReleaseLaneRpc = Rpc.make(WS_METHODS.autopilotReleaseLane, {
+  payload: AutopilotReleaseLaneInput,
+  success: Schema.Struct({}),
+  error: Schema.Union([EnvironmentAuthorizationError, AutopilotActionError]),
+});
+
+const WsSubscribeAutopilotRpc = Rpc.make(WS_METHODS.subscribeAutopilot, {
+  payload: Schema.Struct({}),
+  success: AutopilotSnapshot,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
 const WsSubscribeResourceTelemetryRpc = Rpc.make(WS_METHODS.subscribeResourceTelemetry, {
   payload: Schema.Struct({}),
   success: ResourceTelemetrySnapshot,
@@ -2939,6 +2991,12 @@ export const WsRpcGroup = RpcGroup.make(
   WsSubscribeServerLifecycleRpc,
   WsSubscribeAuthAccessRpc,
   WsSubscribeResourceTelemetryRpc,
+  WsSubscribeAutopilotRpc,
+  WsAutopilotSetPausedRpc,
+  WsAutopilotPostCommentRpc,
+  WsAutopilotLaunchBuildRpc,
+  WsAutopilotReleaseLeaseRpc,
+  WsAutopilotReleaseLaneRpc,
   WsOrchestrationV2DispatchCommandRpc,
   WsOrchestrationV2GetWorkflowScriptRpc,
   WsOrchestrationV2GetNativeChildWorkRpc,

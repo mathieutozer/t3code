@@ -15,11 +15,21 @@ import {
 import {
   initialWorkspaceTabsState,
   workspaceTabsReducer,
+  workspaceUsesColumns,
   type WorkspaceTab,
   type WorkspaceTabsState,
 } from "./workspace-tabs-state";
 
 describe("workspace root navigation", () => {
+  it("keeps Usage, Workflows and Autopilot one page, and pairs the lists with a detail column", () => {
+    expect(workspaceUsesColumns("usage")).toBe(false);
+    expect(workspaceUsesColumns("workflows")).toBe(false);
+    expect(workspaceUsesColumns("autopilot")).toBe(false);
+    expect(workspaceUsesColumns("usage", true)).toBe(true);
+    expect(workspaceUsesColumns("threads")).toBe(true);
+    expect(workspaceUsesColumns("pullRequests")).toBe(true);
+  });
+
   it("retains separate queries and positions across tabs, and cancels only the current search", () => {
     let state = initialWorkspaceTabsState();
     state = workspaceTabsReducer(state, { type: "scroll", tab: "threads", offset: 640 });

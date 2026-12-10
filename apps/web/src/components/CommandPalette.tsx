@@ -75,8 +75,10 @@ import {
   FolderPlusIcon,
   MessageSquareDashedIcon,
   LinkIcon,
+  BotIcon,
   MessageSquareIcon,
   PaletteIcon,
+  ServerIcon,
   RotateCcwIcon,
   SettingsIcon,
   MonitorIcon,
@@ -149,6 +151,7 @@ import {
   useEnvironments,
   usePrimaryEnvironmentId,
 } from "../state/environments";
+import { useAutopilotEnvironment } from "../state/autopilot";
 import {
   useAnyEnvironmentHiding,
   useHiddenThreadKeys,
@@ -465,6 +468,7 @@ function OpenCommandPaletteDialog(props: {
   const { openChildSearch, setOpen } = props;
   const { environments } = useEnvironments();
   const setEnvironmentPinned = useSetEnvironmentPinned();
+  const { snapshot: autopilotSnapshot } = useAutopilotEnvironment();
   const [workspaceFolder] = useState(() =>
     props.openIntent?.kind === "change-workspace-folder" ? props.openIntent.target : null,
   );
@@ -1890,6 +1894,29 @@ function OpenCommandPaletteDialog(props: {
       icon: <IssueGlyph.issue className={ITEM_ICON_CLASS} />,
       run: async () => {
         await navigate({ to: "/issues", search: readIssueListPreferences() });
+      },
+    });
+  }
+
+  if (autopilotSnapshot !== null) {
+    actionItems.push({
+      kind: "action",
+      value: "action:autopilot",
+      searchTerms: ["autopilot", "tickets", "lanes", "builds", "checks", "queue"],
+      title: gt`Autopilot`,
+      icon: <BotIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/autopilot", search: { tab: "work" } });
+      },
+    });
+    actionItems.push({
+      kind: "action",
+      value: "action:build-resources",
+      searchTerms: ["build", "resources", "pool", "disk", "leases", "builders"],
+      title: gt`Build resources`,
+      icon: <ServerIcon className={ITEM_ICON_CLASS} />,
+      run: async () => {
+        await navigate({ to: "/build-resources" });
       },
     });
   }
