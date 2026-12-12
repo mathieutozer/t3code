@@ -657,7 +657,15 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;
         const adoption = yield* SessionAdopt.SessionAdopt;
-        const commandId = yield* newCommandId();
+        // As for a launch: a retry with the same key reuses the message's ids, so the send
+        // replays its receipt instead of queuing the message again. Kept apart from launch keys.
+        const commandId =
+          input.clientRequestId === undefined
+            ? yield* newCommandId()
+            : yield* launchCommandId(
+                `${scope.requestNamespace}:t3_session_adopt`,
+                input.clientRequestId,
+              );
         const adopted = yield* adoption
           .adopt({
             projectId: input.projectId,

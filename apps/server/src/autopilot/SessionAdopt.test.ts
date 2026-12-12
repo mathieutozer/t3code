@@ -94,6 +94,7 @@ const makeAdopt = Effect.fn(function* (options?: {
   yield* fileSystem.makeDirectory(lane, { recursive: true });
   yield* fileSystem.makeDirectory(outside, { recursive: true });
   const sent: Array<ThreadManagement.ThreadManagementSendInput> = [];
+  const receipts = new Map<CommandId, ThreadManagement.ThreadManagementSendResult>();
   let reads = 0;
   const scanner = Layer.mock(AgentSessionScanner.AgentSessionScanner)({
     readClaudeSession: (input) =>
@@ -169,12 +170,17 @@ const makeAdopt = Effect.fn(function* (options?: {
           Layer.mock(ThreadManagement.ThreadManagementService)({
             getThreadShell: (threadId) =>
               projections.getThreadShell(threadId).pipe(Effect.orElseSucceed(() => null)),
+            // Like the real service, a command id it accepted replays its receipt.
             sendToThread: (input) =>
               Effect.sync(() => {
+                const replayed = receipts.get(input.commandId);
+                if (replayed !== undefined) return replayed;
                 sent.push(input);
-                return {
+                const result = {
                   run: { id: RunId.make(`run:${sent.length}`), status: "running" },
                 } as unknown as ThreadManagement.ThreadManagementSendResult;
+                receipts.set(input.commandId, result);
+                return result;
               }),
           }),
         ),
@@ -188,6 +194,8 @@ const makeAdopt = Effect.fn(function* (options?: {
     readonly runtimeMode?: RuntimeMode;
     readonly ceiling?: RuntimeMode;
     readonly message?: string;
+    /** The ids the MCP handler derives from a clientRequestId; fresh ones otherwise. */
+    readonly requestKey?: string;
   }) =>
     service.adopt({
       projectId,
@@ -201,8 +209,8 @@ const makeAdopt = Effect.fn(function* (options?: {
         ? {}
         : {
             message: {
-              commandId: CommandId.make(`adopt:${sent.length}`),
-              messageId: MessageId.make(`adopt:${sent.length}`),
+              commandId: CommandId.make(`adopt:${input.requestKey ?? sent.length}`),
+              messageId: MessageId.make(`adopt:${input.requestKey ?? sent.length}`),
               text: input.message,
             },
           }),
@@ -353,5 +361,17 @@ it.effect("an omitted runtime mode asks for full access, so it takes the caller'
     yield* harness.adopt({ ceiling: "approval-required" });
 
     expect((yield* projections.getThread(threadId)).runtimeMode).toBe("approval-required");
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("a replayed adopt with the same message ids sends nothing new", () =>
+  Effect.gen(function* () {
+    const harness = yield* makeAdopt();
+    const first = yield* harness.adopt({ message: "Implement the fix.", requestKey: "fb-12" });
+    const replayed = yield* harness.adopt({ message: "Implement the fix.", requestKey: "fb-12" });
+
+    expect(harness.sent).toHaveLength(1);
+    expect(replayed).toEqual({ ...first, created: false });
+    expect(harness.sent[0]).toMatchObject({ commandId: "adopt:fb-12", messageId: "adopt:fb-12" });
   }).pipe(Effect.scoped, Effect.provide(persistence)),
 );

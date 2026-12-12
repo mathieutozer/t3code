@@ -224,11 +224,11 @@ const ThreadImportTool = Tool.make("t3_thread_import", {
 const SessionAdoptTool = Tool.make("t3_session_adopt", {
   ...shared,
   description:
-    "Move a Claude session into a new thread whose workspace is a project worktree. The thread resumes that same session, never a fork, so stop the process running it first. A repeat for the same session returns its thread. `message` is queued as its next turn.",
+    "Move a Claude session into a new thread whose workspace is a project worktree. The thread resumes that same session, never a fork, so stop the process running it first. A repeat for the same session returns its thread. `message` is queued as its next turn. On error or lost reply, reuse `clientRequestId` so the message is not queued twice.",
   parameters: SessionAdoptInput,
   success: SessionAdoptResult,
   failure: Schema.Union([OrchestratorMcpFailure, SessionAdoptFailure]),
-  dependencies: [...shared.dependencies, SessionAdopt.SessionAdopt],
+  dependencies: [...shared.dependencies, SessionAdopt.SessionAdopt, Digest.Digest],
 })
   .annotate(Tool.Readonly, false)
   .annotate(Tool.Destructive, false)
