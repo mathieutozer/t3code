@@ -189,6 +189,24 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))("LocalMcp
     }).pipe(Effect.provide(layerEnvironmentAuth)),
   );
 
+  it.effect("does not renew on a refused non-loopback attempt", () =>
+    Effect.gen(function* () {
+      const auth = yield* EnvironmentAuth.EnvironmentAuth;
+      const issuedAt = (yield* DateTime.now).epochMilliseconds;
+      const issued = yield* LocalMcpToken.issueLocalMcpToken(auth, {
+        name: "autopilot",
+        runtimeModeCeiling: "full-access",
+      });
+
+      // Due for renewal, but the loopback check comes first.
+      yield* TestClock.adjust("20 days");
+      expect(yield* refusedOrAccess(auth, mcpRequest(issued.token, { peer: "100.78.49.12" }))).toBe(
+        "refused",
+      );
+      expect(yield* listedExpiry(auth, issued.sessionId)).toBe(issuedAt + 30 * DAY);
+    }).pipe(Effect.provide(layerEnvironmentAuth)),
+  );
+
   it.effect("does not write on every call", () =>
     Effect.gen(function* () {
       const auth = yield* EnvironmentAuth.EnvironmentAuth;
