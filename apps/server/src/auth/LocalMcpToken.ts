@@ -1,7 +1,7 @@
 /**
- * A long-lived MCP credential for a program on this machine (the StoryForge autopilot): issued
- * by `t3 auth mcp-token issue`, accepted on `/mcp` only from loopback, renewed while it is used
- * and revoked like any other client in Settings.
+ * A long-lived MCP token for a program on this machine, accepted on `/mcp` only from loopback.
+ * Only HTTP proxies are caught, by their forwarding headers: TCP-level forwards (`ssh -L`,
+ * `tailscale serve --tcp`) arrive from loopback without such headers and are accepted.
  */
 import type { AuthMcpClientAccess, AuthSessionId } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
@@ -32,6 +32,8 @@ export const renewIfDue = (
     : Option.none();
 };
 
+// Deliberately stricter than auth/utils.ts `readRemoteAddressFromSource`/`isLoopbackIpAddress`:
+// the socket's address only (no `remoteAddress` fallback) and this exact set, not 127.0.0.0/8.
 const LOOPBACK_PEERS: ReadonlySet<string> = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
 
 export const isLoopbackPeer = (address: string | undefined): boolean =>
