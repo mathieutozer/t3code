@@ -3,6 +3,7 @@ import * as GuestShareService from "../guest/GuestShareService.ts";
 import * as UsageLimitRecoveryWorker from "./UsageLimitRecoveryWorker.ts";
 import * as Scheduler from "../scheduling/Scheduler.ts";
 import * as Layer from "effect/Layer";
+import * as SessionAdopt from "../autopilot/SessionAdopt.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as OrchestrationCommandReceipts from "../persistence/OrchestrationCommandReceipts.ts";
 import * as OrchestrationEventStore from "../persistence/OrchestrationEventStore.ts";
@@ -301,6 +302,17 @@ const layerThreadManagementProvided = ThreadManagementService.layerWithLegacyImp
     ),
   ),
 );
+// The autopilot's MCP client moves its running Claude sessions into lane threads with it.
+const layerSessionAdoptProvided = SessionAdopt.layer.pipe(
+  Layer.provide(
+    Layer.mergeAll(
+      layerAgentSessionImporterProvided,
+      layerAgentSessionScannerProvided,
+      layerThreadManagementProvided,
+      GitVcsDriver.layer,
+    ),
+  ),
+);
 export const layerProjectSetupScriptRunner = ProjectSetupScriptRunner.layer.pipe(
   Layer.provide(layerProjectService),
   // Whether a thread came from a linked environment, which skips setup.
@@ -477,6 +489,7 @@ export const layerProduction = Layer.mergeAll(
   layerProviderContinuationWorkerProvided,
   layerAgentSessionScannerProvided,
   layerAgentSessionImporterProvided,
+  layerSessionAdoptProvided,
   // Terminal launch restores through it, so turn start still runs setup.
   layerThreadWorktreeRestore,
   EffectOutbox.layerPruneWorker.pipe(Layer.provide(EffectOutbox.layer)),

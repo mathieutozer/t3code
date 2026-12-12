@@ -1709,6 +1709,90 @@ it.layer(NodeServices.layer)("AgentSessionScanner", (it) => {
       }),
     );
   });
+
+  describe("readClaudeSession", () => {
+    const sessionId = "8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11";
+    const autopilot = ProviderInstanceId.make("autopilot");
+    const readSession = (
+      input: ScannerTestInput & {
+        readonly providerInstanceId: ProviderInstanceId;
+        readonly providerSessionId: string;
+      },
+    ) =>
+      Effect.gen(function* () {
+        const scanner = yield* AgentSessionScanner.AgentSessionScanner;
+        return yield* scanner.readClaudeSession(input);
+      }).pipe(Effect.provide(layerScannerTest(input)));
+
+    it.effect("finds a session by id in any folder of its instance's home, however old", () =>
+      Effect.gen(function* () {
+        const path = yield* Path.Path;
+        const claudeHomePath = yield* makeTempDir("t3code-adopt-claude-");
+        const codexHomePath = yield* makeTempDir("t3code-adopt-codex-");
+        const autopilotHome = yield* makeTempDir("t3code-adopt-autopilot-");
+        const triage = yield* makeTempDir("t3code-adopt-triage-");
+        const record = (fields: Record<string, unknown>) =>
+          encodeTranscriptRecord({ sessionId, cwd: triage, ...fields });
+        const filePath = path.join(autopilotHome, "projects", "-triage", `${sessionId}.jsonl`);
+        yield* writeTranscript({
+          filePath,
+          contents: [
+            record({ type: "user", message: { role: "user", content: "Triage FB-12" } }),
+            record({
+              type: "assistant",
+              message: { role: "assistant", model: "claude-opus-5-5", content: "A layout bug." },
+            }),
+          ].join("\n"),
+          // Far older than the recent-thread window.
+          mtimeMs: Date.parse("2020-01-01T00:00:00.000Z"),
+        });
+        const input = {
+          claudeHomePath,
+          codexHomePath,
+          providerInstances: {
+            [autopilot]: {
+              driver: ProviderDriverKind.make("claudeAgent"),
+              config: { homePath: autopilotHome },
+            },
+          },
+          providerInstanceId: autopilot,
+          providerSessionId: sessionId,
+        };
+
+        const found = yield* readSession(input);
+        expect(found).toMatchObject({
+          _tag: "Found",
+          thread: {
+            source: "claudeAgent",
+            providerInstanceId: autopilot,
+            providerSessionId: sessionId,
+            messages: [
+              { role: "user", text: "Triage FB-12" },
+              { role: "assistant", text: "A layout bug." },
+            ],
+          },
+          source: { filePath, providerInstanceId: autopilot, providerSessionId: sessionId },
+        });
+        // Another instance keeps its sessions in another home.
+        expect(
+          yield* readSession({
+            ...input,
+            providerInstanceId: ProviderInstanceId.make("claudeAgent"),
+          }),
+        ).toEqual({ _tag: "NotFound" });
+        expect(
+          yield* readSession({
+            ...input,
+            providerSessionId: "0b7c1a52-3f0e-4c4d-8a8e-1f2d3c4b5a69",
+          }),
+        ).toEqual({ _tag: "NotFound" });
+        // Only a session id reaches the path.
+        expect(yield* readSession({ ...input, providerSessionId: "../-triage/x" })).toEqual({
+          _tag: "NotFound",
+        });
+      }),
+    );
+  });
 });
 
 describe.skipIf(HostProcess.Platform.defaultValue() === "win32")(

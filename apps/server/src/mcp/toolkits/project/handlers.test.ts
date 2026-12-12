@@ -3,6 +3,7 @@ import * as NodeFSP from "node:fs/promises";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
 import { expect, it } from "@effect/vitest";
 import {
+  type AuthMcpClientAccess,
   EnvironmentId,
   ProjectId,
   ProviderInstanceId,
@@ -13,17 +14,22 @@ import {
   type ProjectScript,
   type RuntimeMode,
   type OrchestrationV2ThreadShell,
+  RunId,
+  SessionAdoptFailure,
   ThreadId,
 } from "@t3tools/contracts";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
+import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
+import { McpSchema } from "effect/ai";
 
+import * as SessionAdopt from "../../../autopilot/SessionAdopt.ts";
 import * as DocumentText from "../../../provider/DocumentText.ts";
 import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/Orchestrator.ts";
 import * as ThreadImportService from "../../../orchestration-v2/ThreadImportService.ts";
@@ -44,7 +50,8 @@ import * as ProjectHandlers from "./handlers.ts";
 import { ProjectToolkit } from "./tools.ts";
 
 const clientLaunchHarness = (input: {
-  readonly runtimeModeCeiling: RuntimeMode;
+  /** The client's access; "read-only" is a client that may change nothing. */
+  readonly runtimeModeCeiling: AuthMcpClientAccess;
   readonly linked?: boolean;
   readonly defaultRuntimeMode?: RuntimeMode;
   readonly newWorktreesStartFromOrigin?: boolean;
@@ -1074,5 +1081,98 @@ it.effect("an agent cannot delete the built-in scratch project, even with force"
       code: "invalid_request",
       message: expect.stringMatching(/scratch|no project/i),
     });
+  }),
+);
+
+it.effect(
+  "t3_session_adopt caps the mode at the client's, keeps failure codes, and refuses read-only clients",
+  () =>
+    Effect.gen(function* () {
+      const adoptWith = Effect.fn("test.adoptWith")(function* (
+        access: AuthMcpClientAccess,
+        worktreePath: string,
+      ) {
+        const requests: Array<SessionAdopt.SessionAdoptRequest> = [];
+        const harness = clientLaunchHarness({ runtimeModeCeiling: access, launched: [] });
+        const dependencies = Layer.merge(
+          harness.dependencies,
+          Layer.mock(SessionAdopt.SessionAdopt)({
+            adopt: (request) => {
+              requests.push(request);
+              const threadId = ThreadId.make(
+                `import:${request.instanceId}:${request.providerSessionId}`,
+              );
+              return worktreePath === "/projects/elsewhere"
+                ? Effect.fail(
+                    new SessionAdoptFailure({
+                      code: "worktree_not_in_project",
+                      detail: "worktreePath must be one of the project's git worktrees.",
+                    }),
+                  )
+                : Effect.succeed({
+                    threadId,
+                    title: request.title,
+                    created: true,
+                    run: { id: RunId.make("run:adopted"), status: "running" as const },
+                  });
+            },
+          }),
+        );
+        const toolkit = yield* ProjectToolkit.pipe(
+          Effect.provide(
+            McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(
+              Layer.provide(dependencies),
+            ),
+          ),
+        );
+        const result = yield* toolkit
+          .handle("t3_session_adopt", {
+            projectId: harness.projectId,
+            instanceId: ProviderInstanceId.make("autopilot"),
+            providerSessionId: "8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11",
+            worktreePath,
+            title: "FB-12: Fix the layout\nTriage notes",
+            runtimeMode: "full-access",
+            message: "Implement the fix.",
+          })
+          .pipe(Stream.unwrap, Stream.runCollect, Effect.provide(dependencies));
+        return { result: result.at(-1)?.result, requests };
+      });
+
+      const adopted = yield* adoptWith("auto-accept-edits", "/projects/client-target/lanes/w1");
+      expect(adopted.result).toEqual({
+        threadId: "import:autopilot:8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11",
+        link: "[FB-12: Fix the layout](t3-thread://v2/environment/import:autopilot:8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11)",
+        runId: "run:adopted",
+        status: "running",
+      });
+      expect(adopted.requests).toMatchObject([
+        {
+          title: "FB-12: Fix the layout",
+          runtimeMode: "full-access",
+          ceiling: "auto-accept-edits",
+          message: { text: "Implement the fix." },
+        },
+      ]);
+
+      const outside = yield* adoptWith("full-access", "/projects/elsewhere");
+      expect(outside.result).toMatchObject({
+        _tag: "SessionAdoptFailure",
+        code: "worktree_not_in_project",
+      });
+
+      const readOnly = yield* adoptWith("read-only", "/projects/client-target/lanes/w1");
+      expect(readOnly.result).toMatchObject({ code: "capability_denied" });
+      expect(readOnly.requests).toEqual([]);
+    }),
+);
+
+it.effect("t3_session_adopt is offered to outside clients and not to agents in threads", () =>
+  Effect.sync(() => {
+    const enabledWhen = Context.getOrUndefined(
+      ProjectToolkit.tools.t3_session_adopt.annotations,
+      McpSchema.EnabledWhen,
+    );
+    expect(enabledWhen).toBe(McpInvocationContext.hiddenFromThreads);
   }),
 );

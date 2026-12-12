@@ -23,8 +23,12 @@ import {
   SourceControlCloneRepositoryResult,
   OrchestratorMcpThreadImportInput,
   OrchestratorMcpThreadImportResult,
+  SessionAdoptFailure,
+  SessionAdoptInput,
+  SessionAdoptResult,
 } from "@t3tools/contracts";
 import * as FileSystem from "effect/FileSystem";
+import * as SessionAdopt from "../../../autopilot/SessionAdopt.ts";
 import * as DocumentText from "../../../provider/DocumentText.ts";
 import * as ServerConfig from "../../../config.ts";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
@@ -217,9 +221,26 @@ const ThreadImportTool = Tool.make("t3_thread_import", {
   // A linked environment's handoff calls this; nothing else is offered it.
   .annotate(McpSchema.EnabledWhen, McpInvocationContext.linkedCallersOnly);
 
+const SessionAdoptTool = Tool.make("t3_session_adopt", {
+  ...shared,
+  description:
+    "Move a Claude session into a new thread whose workspace is a project worktree. The thread resumes that same session, never a fork, so stop the process running it first. A repeat for the same session returns its thread. `message` is queued as its next turn.",
+  parameters: SessionAdoptInput,
+  success: SessionAdoptResult,
+  failure: Schema.Union([OrchestratorMcpFailure, SessionAdoptFailure]),
+  dependencies: [...shared.dependencies, SessionAdopt.SessionAdopt],
+})
+  .annotate(Tool.Readonly, false)
+  .annotate(Tool.Destructive, false)
+  .annotate(Tool.Idempotent, true)
+  .annotate(Tool.OpenWorld, false)
+  // Programs outside T3 Code move their sessions in, such as the StoryForge autopilot; agents do not.
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromThreads);
+
 export const ProjectToolkit = Toolkit.make(
   ThreadLaunchTool,
   ThreadImportTool,
+  SessionAdoptTool,
   ProjectListTool,
   ProjectReadTool,
   ProjectCreateTool,
