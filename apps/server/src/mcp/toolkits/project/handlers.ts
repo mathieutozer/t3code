@@ -22,6 +22,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Option from "effect/Option";
 import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
+import * as SessionAdopt from "../../../autopilot/SessionAdopt.ts";
 import { OrchestratorRuntimeModeAboveCeilingError } from "../../../orchestration-v2/Orchestrator.ts";
 import { outputRequestProblem } from "../../../orchestration-v2/runOutput.ts";
 import { runOutcome } from "../../../orchestration-v2/RestartBackgroundNote.ts";
@@ -34,6 +35,7 @@ import * as Project from "../../../project/ProjectService.ts";
 import * as ProjectCloneTracker from "../../../project/ProjectCloneTracker.ts";
 import { mutateProjectWithClone } from "../../../project/ProjectMutation.ts";
 import * as ManagedProjectFolders from "../../../project/ManagedProjectFolders.ts";
+import { findProjectWorktree } from "../../../project/projectWorktree.ts";
 import * as Repositories from "../../../sourceControl/SourceControlRepositoryService.ts";
 import * as GitVcsDriver from "../../../vcs/GitVcsDriver.ts";
 import * as ServerSettings from "../../../serverSettings.ts";
@@ -121,16 +123,8 @@ const projectWorktreePath = Effect.fn("mcp.assertProjectWorktree")(function* (
   workspaceRoot: string,
   worktreePath: string,
 ) {
-  const git = yield* GitVcsDriver.GitVcsDriver;
-  const fileSystem = yield* FileSystem.FileSystem;
-  const real = (path: string) => fileSystem.realPath(path).pipe(Effect.orElseSucceed(() => null));
-  const registered = yield* git
-    .listWorktreePaths(workspaceRoot)
-    .pipe(Effect.orElseSucceed((): ReadonlyArray<string> => []));
-  const requested = yield* real(worktreePath);
-  for (const candidate of registered) {
-    if (requested !== null && (yield* real(candidate)) === requested) return candidate;
-  }
+  const registered = yield* findProjectWorktree(workspaceRoot, worktreePath);
+  if (registered !== null) return registered;
   return yield* new OrchestratorMcpFailure({
     code: "invalid_request",
     message:
@@ -823,6 +817,54 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
       }),
     // A moved thread carries the link that moved it, like a launch.
     "stamped",
+  ),
+  t3_session_adopt: McpToolAccess.startsThreads(
+    // Inheriting makes the started mode the caller's own: the ceiling the request is capped to.
+    () => ({}),
+    (input, { runtimeMode: ceiling }) =>
+      Effect.gen(function* () {
+        const scope = yield* McpInvocationContext.McpInvocationContext;
+        const adoption = yield* SessionAdopt.SessionAdopt;
+        const commandId = yield* newCommandId();
+        const adopted = yield* adoption
+          .adopt({
+            projectId: input.projectId,
+            instanceId: input.instanceId,
+            providerSessionId: input.providerSessionId,
+            worktreePath: input.worktreePath,
+            title: firstLineTitle(input.title) ?? input.title,
+            ...(input.runtimeMode === undefined ? {} : { runtimeMode: input.runtimeMode }),
+            ceiling,
+            // A blank message is no message, as for a launch.
+            ...(input.message?.trim()
+              ? {
+                  message: {
+                    commandId,
+                    messageId: MessageId.make(commandId),
+                    text: input.message,
+                  },
+                }
+              : {}),
+          })
+          .pipe(
+            Effect.mapError((error) =>
+              error._tag === "SessionAdoptFailure"
+                ? error
+                : new OrchestratorMcpFailure({
+                    code: "orchestration_error",
+                    message: error.message,
+                  }),
+            ),
+          );
+        return {
+          threadId: adopted.threadId,
+          link: McpInvocationContext.threadLinkFor(scope, adopted.threadId, adopted.title),
+          runId: adopted.run?.id ?? null,
+          status: adopted.run?.status ?? null,
+        };
+      }),
+    // A session runs on this machine, so only a caller here moves one in.
+    { refused: "adopt a session into this environment" },
   ),
   t3_project_list: McpToolAccess.reads((input) =>
     Effect.gen(function* () {
