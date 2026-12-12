@@ -40,6 +40,7 @@ import * as ProviderRegistry from "../provider/ProviderRegistry.ts";
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as McpOAuth from "../auth/McpOAuth.ts";
+import * as LocalMcpToken from "../auth/LocalMcpToken.ts";
 import * as ServerSecretStore from "../auth/ServerSecretStore.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as Sqlite from "../persistence/Sqlite.ts";
@@ -1210,6 +1211,63 @@ it.effect("accepts case-insensitive MCP bearer schemes and diagnoses rejected cr
     ),
   );
 });
+
+it.effect("accepts a local MCP token from the loopback socket and refuses it via a proxy", () =>
+  Effect.scoped(
+    Effect.gen(function* () {
+      const auth = yield* EnvironmentAuth.EnvironmentAuth;
+      const local = yield* LocalMcpToken.issueLocalMcpToken(auth, {
+        name: "autopilot",
+        runtimeModeCeiling: "full-access",
+      });
+      yield* HttpRouter.serve(
+        McpHttpServer.layerMcpTransport(Layer.empty).pipe(
+          Layer.provide(McpOAuth.layerMcpClientAuthenticator),
+          Layer.provide(ServerSettings.layerTest()),
+        ),
+        { disableListenLog: true, disableLogger: true },
+      ).pipe(Layer.build);
+      const httpClient = yield* HttpClient.HttpClient;
+      const initialize = (headers: Record<string, string>) =>
+        httpClient.post("/mcp", {
+          headers: {
+            accept: "application/json, text/event-stream",
+            authorization: `Bearer ${local.token}`,
+            ...headers,
+          },
+          body: HttpBody.text(
+            `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"local-token-test","version":"1.0.0"}}}`,
+            "application/json",
+          ),
+        });
+
+      // The test server's client connects over loopback.
+      expect((yield* initialize({})).status).toBe(200);
+      expect((yield* initialize({ "x-forwarded-for": "100.78.49.12" })).status).toBe(401);
+      yield* auth.revokeSession(local.sessionId);
+      expect((yield* initialize({})).status).toBe(401);
+    }),
+  ).pipe(
+    Effect.provide(
+      Layer.mergeAll(EnvironmentAuth.layer, McpSessionRegistry.layer).pipe(
+        Layer.provideMerge(
+          Layer.mock(ServerEnvironment.ServerEnvironment)({
+            getEnvironmentId: Effect.succeed(environmentId),
+          }),
+        ),
+        Layer.provideMerge(Sqlite.layerMemory),
+        Layer.provide(ServerSecretStore.layer),
+        Layer.provide(ManagedPolicy.layerTest()),
+        Layer.provideMerge(ServerEnvironment.layerIdentity),
+        Layer.provide(
+          ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-local-token-test-" }),
+        ),
+        Layer.provideMerge(Layer.mergeAll(NodeServices.layer, NodeCrypto.layer)),
+        Layer.provideMerge(NodeHttpServer.layerTest),
+      ),
+    ),
+  ),
+);
 
 it.effect("gives outside clients an upload URL on the origin their request reached", () =>
   Effect.scoped(
