@@ -675,6 +675,10 @@ export const layer = McpToolAccess.toLayer(ProjectToolkit, {
             title: firstLineTitle(input.title) ?? input.title,
             ...(input.runtimeMode === undefined ? {} : { runtimeMode: input.runtimeMode }),
             ceiling,
+            // Keyed like the message, so a retry's model switch replays rather than repeats.
+            ...(input.model === undefined
+              ? {}
+              : { model: { model: input.model, commandId: CommandId.make(`${commandId}:model`) } }),
             // A blank message is no message, as for a launch.
             ...(input.message?.trim()
               ? {

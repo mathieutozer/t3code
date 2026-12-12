@@ -1244,3 +1244,55 @@ it.effect("a t3_session_adopt retry with the same clientRequestId queues its mes
     expect(new Set(queued).size).toBe(4);
   }),
 );
+
+it.effect("t3_session_adopt passes the model on, with a switch id a retry repeats", () =>
+  Effect.gen(function* () {
+    const harness = clientLaunchHarness({ runtimeModeCeiling: "full-access", launched: [] });
+    const requests: Array<SessionAdopt.SessionAdoptRequest> = [];
+    const dependencies = Layer.merge(
+      harness.dependencies,
+      Layer.mock(SessionAdopt.SessionAdopt)({
+        adopt: (request) =>
+          Effect.sync(() => {
+            requests.push(request);
+            return {
+              threadId: ThreadId.make(`import:${request.instanceId}:${request.providerSessionId}`),
+              title: request.title,
+              created: false,
+              run: null,
+            };
+          }),
+      }),
+    );
+    const toolkit = yield* ProjectToolkit.pipe(
+      Effect.provide(
+        McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(Layer.provide(dependencies)),
+      ),
+    );
+    const adopt = (model?: string) =>
+      toolkit
+        .handle("t3_session_adopt", {
+          projectId: harness.projectId,
+          instanceId: ProviderInstanceId.make("autopilot"),
+          providerSessionId: "8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11",
+          worktreePath: "/projects/client-target/lanes/w1",
+          title: "FB-12",
+          clientRequestId: "fb-12:adopt",
+          ...(model === undefined ? {} : { model }),
+        })
+        .pipe(
+          Stream.unwrap,
+          Stream.runCollect,
+          Effect.map((result) => result.at(-1)?.result),
+          Effect.provide(dependencies),
+        );
+
+    yield* adopt("opus");
+    yield* adopt("opus");
+    yield* adopt();
+
+    expect(requests[0]?.model?.model).toBe("opus");
+    expect(requests[1]?.model?.commandId).toBe(requests[0]?.model?.commandId);
+    expect(requests[2]?.model).toBeUndefined();
+  }),
+);
