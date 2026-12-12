@@ -9,6 +9,7 @@ import {
   TrimmedNonEmptyString,
 } from "./baseSchemas.ts";
 import { OrchestrationV2RunStatus } from "./orchestrationV2.ts";
+import { OrchestratorMcpClientRequestId } from "./orchestratorMcp.ts";
 import { ProviderInstanceId } from "./providerInstance.ts";
 import { RuntimeMode } from "./providerPolicy.ts";
 
@@ -201,6 +202,8 @@ export const SessionAdoptInput = Schema.Struct({
   runtimeMode: Schema.optional(RuntimeMode),
   /** Sent to the thread once it holds the session. */
   message: Schema.optional(Schema.String.check(Schema.isMaxLength(120000))),
+  /** As for `t3_thread_launch`: a retry with the same key queues `message` only once. */
+  clientRequestId: Schema.optional(OrchestratorMcpClientRequestId),
 });
 export type SessionAdoptInput = typeof SessionAdoptInput.Type;
 
