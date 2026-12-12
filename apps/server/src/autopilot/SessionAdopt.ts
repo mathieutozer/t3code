@@ -43,6 +43,11 @@ export interface SessionAdoptRequest {
   readonly runtimeMode?: RuntimeMode;
   /** The caller's ceiling: the thread never runs above it, and a thread above it takes no message. */
   readonly ceiling: RuntimeMode;
+  /**
+   * The model the thread runs on, in place of the one the transcript last ran on (the autopilot's
+   * triage model, say). A thread already on another model is switched with `commandId`.
+   */
+  readonly model?: { readonly model: string; readonly commandId: CommandId };
   readonly message?: {
     readonly commandId: CommandId;
     readonly messageId: MessageId;
@@ -62,7 +67,13 @@ export interface SessionAdoptOutcome {
 export class SessionAdoptUnavailableError extends Schema.TaggedError<SessionAdoptUnavailableError>()(
   "SessionAdoptUnavailableError",
   {
-    operation: Schema.Literals(["read-project", "read-session", "import", "read-thread"]),
+    operation: Schema.Literals([
+      "read-project",
+      "read-session",
+      "import",
+      "read-thread",
+      "set-model",
+    ]),
     cause: Schema.Defect(),
   },
 ) {
@@ -195,7 +206,11 @@ const make = Effect.gen(function* () {
         ),
         session: {
           _tag: "Importable",
-          thread: { ...session.thread, title: request.title },
+          thread: {
+            ...session.thread,
+            title: request.title,
+            ...(request.model === undefined ? {} : { model: request.model.model }),
+          },
           source: session.source,
           worktree: { path: worktreePath, branch },
         },
@@ -214,6 +229,27 @@ const make = Effect.gen(function* () {
       );
     }
     return { thread: adopted, created: true };
+  });
+
+  // A thread made earlier keeps its model unless the caller names another: then it is switched
+  // in place, so the session still has one thread, and before any message runs on the old model.
+  const applyModel = Effect.fn("SessionAdopt.applyModel")(function* (
+    thread: OrchestrationV2ThreadShell,
+    model: NonNullable<SessionAdoptRequest["model"]>,
+  ) {
+    if (thread.modelSelection.model === model.model) return;
+    yield* threads
+      .dispatch({
+        type: "thread.model-selection.set",
+        commandId: model.commandId,
+        threadId: thread.id,
+        modelSelection: { instanceId: thread.modelSelection.instanceId, model: model.model },
+      })
+      .pipe(
+        Effect.mapError(
+          (cause) => new SessionAdoptUnavailableError({ operation: "set-model", cause }),
+        ),
+      );
   });
 
   const send = Effect.fn("SessionAdopt.send")(function* (
@@ -257,6 +293,7 @@ const make = Effect.gen(function* () {
       adopting.withPermits(1),
       Effect.provide(services),
     );
+    if (request.model !== undefined) yield* applyModel(thread, request.model);
     const run = request.message?.text.trim() ? yield* send(request, thread, request.message) : null;
     return { threadId: thread.id, title: thread.title, created, run } satisfies SessionAdoptOutcome;
   });

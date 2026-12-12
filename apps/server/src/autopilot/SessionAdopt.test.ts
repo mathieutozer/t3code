@@ -4,6 +4,7 @@ import { expect, it } from "@effect/vitest";
 import {
   CommandId,
   MessageId,
+  type OrchestrationV2ServerCommand,
   ProjectId,
   ProviderInstanceId,
   RunId,
@@ -94,6 +95,7 @@ const makeAdopt = Effect.fn(function* (options?: {
   yield* fileSystem.makeDirectory(lane, { recursive: true });
   yield* fileSystem.makeDirectory(outside, { recursive: true });
   const sent: Array<ThreadManagement.ThreadManagementSendInput> = [];
+  const dispatched: Array<OrchestrationV2ServerCommand> = [];
   const receipts = new Map<CommandId, ThreadManagement.ThreadManagementSendResult>();
   let reads = 0;
   const scanner = Layer.mock(AgentSessionScanner.AgentSessionScanner)({
@@ -170,6 +172,11 @@ const makeAdopt = Effect.fn(function* (options?: {
           Layer.mock(ThreadManagement.ThreadManagementService)({
             getThreadShell: (threadId) =>
               projections.getThreadShell(threadId).pipe(Effect.orElseSucceed(() => null)),
+            dispatch: (command) =>
+              Effect.sync(() => {
+                dispatched.push(command);
+                return { sequence: dispatched.length } as Orchestrator.OrchestratorV2DispatchResult;
+              }),
             // Like the real service, a command id it accepted replays its receipt.
             sendToThread: (input) =>
               Effect.sync(() => {
@@ -193,6 +200,7 @@ const makeAdopt = Effect.fn(function* (options?: {
     readonly providerSessionId?: string;
     readonly runtimeMode?: RuntimeMode;
     readonly ceiling?: RuntimeMode;
+    readonly model?: string;
     readonly message?: string;
     /** The ids the MCP handler derives from a clientRequestId; fresh ones otherwise. */
     readonly requestKey?: string;
@@ -205,6 +213,14 @@ const makeAdopt = Effect.fn(function* (options?: {
       title: "FB-12: Fix the layout",
       ...(input?.runtimeMode === undefined ? {} : { runtimeMode: input.runtimeMode }),
       ceiling: input?.ceiling ?? "full-access",
+      ...(input?.model === undefined
+        ? {}
+        : {
+            model: {
+              model: input.model,
+              commandId: CommandId.make(`adopt-model:${input.requestKey ?? dispatched.length}`),
+            },
+          }),
       ...(input?.message === undefined
         ? {}
         : {
@@ -220,6 +236,7 @@ const makeAdopt = Effect.fn(function* (options?: {
     lane,
     outside,
     sent,
+    dispatched,
     reads: () => reads,
   };
 });
@@ -373,5 +390,68 @@ it.effect("a replayed adopt with the same message ids sends nothing new", () =>
     expect(harness.sent).toHaveLength(1);
     expect(replayed).toEqual({ ...first, created: false });
     expect(harness.sent[0]).toMatchObject({ commandId: "adopt:fb-12", messageId: "adopt:fb-12" });
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("adopts on the requested model, not the one the transcript ran on", () =>
+  Effect.gen(function* () {
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    const harness = yield* makeAdopt();
+
+    // The transcript ran on the triage model; the lane runs the ticket's.
+    yield* harness.adopt({ model: "claude-opus-4-8" });
+
+    expect((yield* projections.getThread(threadId)).modelSelection).toEqual({
+      instanceId,
+      model: "claude-opus-4-8",
+    });
+    expect(harness.dispatched).toEqual([]);
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("an omitted model keeps the transcript's", () =>
+  Effect.gen(function* () {
+    const projections = yield* ProjectionStore.ProjectionStoreV2;
+    const harness = yield* makeAdopt();
+
+    yield* harness.adopt();
+
+    expect((yield* projections.getThread(threadId)).modelSelection.model).toBe("claude-opus-4-6");
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("a later adopt with another model sets it on the same thread before the message", () =>
+  Effect.gen(function* () {
+    const harness = yield* makeAdopt();
+    yield* harness.adopt();
+
+    const again = yield* harness.adopt({
+      model: "claude-opus-4-8",
+      message: "Implement the fix.",
+      requestKey: "fb-12",
+    });
+
+    expect(again).toMatchObject({ threadId, created: false });
+    expect(harness.reads()).toBe(1);
+    expect(harness.dispatched).toEqual([
+      {
+        type: "thread.model-selection.set",
+        commandId: "adopt-model:fb-12",
+        threadId,
+        modelSelection: { instanceId, model: "claude-opus-4-8" },
+      },
+    ]);
+    expect(harness.sent).toHaveLength(1);
+  }).pipe(Effect.scoped, Effect.provide(persistence)),
+);
+
+it.effect("a later adopt on the model the thread already runs sets nothing", () =>
+  Effect.gen(function* () {
+    const harness = yield* makeAdopt();
+    yield* harness.adopt({ model: "claude-opus-4-8" });
+    yield* harness.adopt({ model: "claude-opus-4-8", message: "Go." });
+
+    expect(harness.dispatched).toEqual([]);
+    expect(harness.sent).toHaveLength(1);
   }).pipe(Effect.scoped, Effect.provide(persistence)),
 );

@@ -200,6 +200,11 @@ export const SessionAdoptInput = Schema.Struct({
   title: TrimmedNonEmptyString,
   /** Full access when omitted; never above the caller's ceiling. */
   runtimeMode: Schema.optional(RuntimeMode),
+  /**
+   * The model the thread runs on. Omitted, it keeps the model the transcript last ran on; given,
+   * a thread an earlier adopt made is switched to it.
+   */
+  model: Schema.optional(TrimmedNonEmptyString),
   /** Sent to the thread once it holds the session. */
   message: Schema.optional(Schema.String.check(Schema.isMaxLength(120000))),
   /** As for `t3_thread_launch`: a retry with the same key queues `message` only once. */
