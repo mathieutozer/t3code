@@ -40,9 +40,7 @@ export const isLoopbackPeer = (address: string | undefined): boolean =>
   address !== undefined && LOOPBACK_PEERS.has(address);
 
 /** The connecting socket's address. Never a header: those are the client's to write. */
-export const socketPeerAddress = (
-  request: HttpServerRequest.HttpServerRequest,
-): string | undefined => {
+const socketPeerAddress = (request: HttpServerRequest.HttpServerRequest): string | undefined => {
   const socket: unknown = (request.source as { readonly socket?: unknown } | undefined)?.socket;
   if (typeof socket !== "object" || socket === null) return undefined;
   const address: unknown = (socket as { readonly remoteAddress?: unknown }).remoteAddress;
