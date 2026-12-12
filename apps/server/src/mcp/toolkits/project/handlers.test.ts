@@ -1210,3 +1210,71 @@ it.effect("t3_session_adopt is offered to outside clients and not to agents in t
     expect(enabledWhen).toBe(McpInvocationContext.hiddenFromThreads);
   }),
 );
+
+it.effect("a t3_session_adopt retry with the same clientRequestId queues its message once", () =>
+  Effect.gen(function* () {
+    const harness = clientLaunchHarness({ runtimeModeCeiling: "full-access", launched: [] });
+    // The send's receipt store: a command id it has seen replays its run and queues nothing.
+    const receipts = new Map<string, RunId>();
+    const queued: Array<string> = [];
+    const dependencies = Layer.merge(
+      harness.dependencies,
+      Layer.mock(SessionAdopt.SessionAdopt)({
+        adopt: (request) =>
+          Effect.sync(() => {
+            const message = request.message;
+            let run: RunId | undefined;
+            if (message !== undefined) {
+              run = receipts.get(message.commandId);
+              if (run === undefined) {
+                run = RunId.make(`run:${receipts.size + 1}`);
+                receipts.set(message.commandId, run);
+                queued.push(`${message.commandId}/${message.messageId}`);
+              }
+            }
+            return {
+              threadId: ThreadId.make(`import:${request.instanceId}:${request.providerSessionId}`),
+              title: request.title,
+              created: false,
+              run: run === undefined ? null : { id: run, status: "queued" as const },
+            };
+          }),
+      }),
+    );
+    const toolkit = yield* ProjectToolkit.pipe(
+      Effect.provide(
+        McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(Layer.provide(dependencies)),
+      ),
+    );
+    const adopt = (clientRequestId?: string) =>
+      toolkit
+        .handle("t3_session_adopt", {
+          projectId: harness.projectId,
+          instanceId: ProviderInstanceId.make("autopilot"),
+          providerSessionId: "8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11",
+          worktreePath: "/projects/client-target/lanes/w1",
+          title: "FB-12",
+          message: "Implement the fix.",
+          ...(clientRequestId === undefined ? {} : { clientRequestId }),
+        })
+        .pipe(
+          Stream.unwrap,
+          Stream.runCollect,
+          Effect.map((result) => result.at(-1)?.result),
+          Effect.provide(dependencies),
+        );
+
+    const first = yield* adopt("fb-12:adopt");
+    // The reply was lost, so the autopilot asks again with the same key.
+    const retried = yield* adopt("fb-12:adopt");
+    expect(queued).toHaveLength(1);
+    expect(retried).toEqual(first);
+
+    // Another key, or none, is a new message.
+    yield* adopt("fb-12:follow-up");
+    yield* adopt();
+    yield* adopt();
+    expect(queued).toHaveLength(4);
+    expect(new Set(queued).size).toBe(4);
+  }),
+);
