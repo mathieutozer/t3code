@@ -3,6 +3,7 @@ import {
   AuthRevokePairingLinkInput,
   AuthSessionId,
   AuthStandardClientScopes,
+  TrimmedNonEmptyString,
 } from "@t3tools/contracts";
 import * as Console from "effect/Console";
 import * as Effect from "effect/Effect";
@@ -384,6 +385,7 @@ const sessionCommand = Command.make("session").pipe(
 const mcpTokenIssueCommand = Command.make("issue", {
   ...authLocationFlags,
   name: Flag.String("name").pipe(
+    Flag.withSchema(TrimmedNonEmptyString),
     Flag.withDescription("Label shown in Settings' Authorized clients, such as `autopilot`."),
   ),
   runtimeModeCeiling: Flag.Literals("runtime-mode-ceiling", [
@@ -425,7 +427,7 @@ const mcpTokenListCommand = Command.make("list", {
   json: jsonFlag,
 }).pipe(
   Command.withDescription(
-    "List active MCP client sessions (local tokens and signed-in agents) without revealing tokens.",
+    "List active MCP client sessions without revealing tokens. Local tokens and signed-in agents are both listed; the label (`--name` at issue) is how to tell a local token apart.",
   ),
   Command.withHandler((flags) =>
     runWithEnvironmentAuth(
