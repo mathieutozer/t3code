@@ -1,6 +1,16 @@
 import * as Schema from "effect/Schema";
 
-import { NonNegativeInt, PositiveInt, TrimmedNonEmptyString } from "./baseSchemas.ts";
+import {
+  NonNegativeInt,
+  PositiveInt,
+  ProjectId,
+  RunId,
+  ThreadId,
+  TrimmedNonEmptyString,
+} from "./baseSchemas.ts";
+import { OrchestrationV2RunStatus } from "./orchestrationV2.ts";
+import { ProviderInstanceId } from "./providerInstance.ts";
+import { RuntimeMode } from "./providerPolicy.ts";
 
 const AUTOPILOT_WORKER_PATTERN = /^(w[1-9][0-9]?|triage|nightly)$/;
 const AUTOPILOT_BUILD_ID_PATTERN = /^[A-Za-z0-9._-]+$/;
@@ -174,5 +184,52 @@ export class AutopilotActionError extends Schema.TaggedError<AutopilotActionErro
 ) {
   override get message(): string {
     return `Autopilot action failed: ${this.detail}`;
+  }
+}
+
+/** Moves an existing Claude session into a thread whose workspace is a project worktree. */
+export const SessionAdoptInput = Schema.Struct({
+  projectId: ProjectId,
+  /** The Claude provider instance that runs the session, such as `autopilot`. */
+  instanceId: ProviderInstanceId,
+  /** The Claude session id, the name of its transcript file. */
+  providerSessionId: TrimmedNonEmptyString,
+  /** One of the project's git worktrees, as for an `existing_worktree` launch. */
+  worktreePath: TrimmedNonEmptyString,
+  title: TrimmedNonEmptyString,
+  /** Full access when omitted; never above the caller's ceiling. */
+  runtimeMode: Schema.optional(RuntimeMode),
+  /** Sent to the thread once it holds the session. */
+  message: Schema.optional(Schema.String.check(Schema.isMaxLength(120000))),
+});
+export type SessionAdoptInput = typeof SessionAdoptInput.Type;
+
+export const SessionAdoptResult = Schema.Struct({
+  threadId: ThreadId,
+  link: Schema.optional(Schema.String),
+  runId: Schema.NullOr(RunId),
+  status: Schema.NullOr(OrchestrationV2RunStatus),
+});
+export type SessionAdoptResult = typeof SessionAdoptResult.Type;
+
+export const SessionAdoptFailureCode = Schema.Literals([
+  "session_not_found",
+  "session_unreadable",
+  "worktree_not_in_project",
+  "session_conflict",
+  "runtime_mode_escalation_denied",
+]);
+export type SessionAdoptFailureCode = typeof SessionAdoptFailureCode.Type;
+
+/** An MCP result keeps only the message, so the message starts with the code. */
+export class SessionAdoptFailure extends Schema.TaggedError<SessionAdoptFailure>()(
+  "SessionAdoptFailure",
+  {
+    code: SessionAdoptFailureCode,
+    detail: TrimmedNonEmptyString,
+  },
+) {
+  override get message(): string {
+    return `${this.code}: ${this.detail}`;
   }
 }
