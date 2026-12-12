@@ -13,6 +13,7 @@ import * as Schema from "effect/Schema";
 import { Argument, Command, Flag, GlobalFlag } from "effect/cli";
 
 import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
+import * as LocalMcpToken from "../auth/LocalMcpToken.ts";
 
 import {
   formatConnectDeviceList,
@@ -380,7 +381,108 @@ const sessionCommand = Command.make("session").pipe(
   Command.withSubcommands([sessionIssueCommand, sessionListCommand, sessionRevokeCommand]),
 );
 
+const mcpTokenIssueCommand = Command.make("issue", {
+  ...authLocationFlags,
+  name: Flag.String("name").pipe(
+    Flag.withDescription("Label shown in Settings' Authorized clients, such as `autopilot`."),
+  ),
+  runtimeModeCeiling: Flag.Literals("runtime-mode-ceiling", [
+    "approval-required",
+    "auto-accept-edits",
+    "auto",
+    "full-access",
+  ] satisfies ReadonlyArray<LocalMcpToken.LocalMcpTokenCeiling>).pipe(
+    Flag.withDescription("Most a thread it starts or drives may run with."),
+    Flag.withDefault("approval-required"),
+  ),
+}).pipe(
+  Command.withDescription(
+    "Issue a long-lived MCP token for a program on this machine. It is accepted on /mcp only from loopback, renews while used, and is printed once, on stdout.",
+  ),
+  Command.withHandler((flags) =>
+    runWithEnvironmentAuth(
+      flags,
+      (environmentAuth) =>
+        Effect.gen(function* () {
+          const issued = yield* LocalMcpToken.issueLocalMcpToken(environmentAuth, {
+            name: flags.name,
+            runtimeModeCeiling: flags.runtimeModeCeiling,
+          });
+          // Only the token goes to stdout, so `$(t3 auth mcp-token issue ...)` captures it.
+          yield* Console.log(issued.token);
+          yield* Console.error(
+            `Issued local MCP token ${issued.sessionId} (${flags.name}, ${flags.runtimeModeCeiling}). It is not shown again; revoke it in Settings or with \`t3 auth mcp-token revoke ${issued.sessionId}\`.`,
+          );
+        }),
+      // Keeps log lines off the terminal the token is printed to.
+      { quietLogs: true },
+    ),
+  ),
+);
+
+const mcpTokenListCommand = Command.make("list", {
+  ...authLocationFlags,
+  json: jsonFlag,
+}).pipe(
+  Command.withDescription(
+    "List active MCP client sessions (local tokens and signed-in agents) without revealing tokens.",
+  ),
+  Command.withHandler((flags) =>
+    runWithEnvironmentAuth(
+      flags,
+      (environmentAuth) =>
+        Effect.gen(function* () {
+          const sessions = (yield* environmentAuth.listSessions()).filter(
+            (session) => session.subject === EnvironmentAuth.MCP_CLIENT_SUBJECT,
+          );
+          yield* Console.log(formatSessionList(sessions, { json: flags.json }));
+        }),
+      { quietLogs: flags.json },
+    ),
+  ),
+);
+
+const mcpTokenRevokeCommand = Command.make("revoke", {
+  ...authLocationFlags,
+  sessionId: Argument.String("id").pipe(
+    Argument.withDescription("Session id of the MCP token to revoke."),
+    Argument.withSchema(AuthSessionId),
+  ),
+}).pipe(
+  Command.withDescription("Revoke an MCP token, as Settings' Authorized clients does."),
+  Command.withHandler((flags) =>
+    runWithEnvironmentAuth(flags, (environmentAuth) =>
+      Effect.gen(function* () {
+        const isMcpClient = (yield* environmentAuth.listSessions()).some(
+          (session) =>
+            session.sessionId === flags.sessionId &&
+            session.subject === EnvironmentAuth.MCP_CLIENT_SUBJECT,
+        );
+        const revoked =
+          isMcpClient &&
+          (yield* changeAccess({
+            viaServer: (client) =>
+              client.auth
+                .revokeClient({ headers: {}, payload: { sessionId: flags.sessionId } })
+                .pipe(Effect.map((result) => result.revoked)),
+            locally: environmentAuth.revokeClient(flags.sessionId),
+          }));
+        yield* Console.log(
+          revoked
+            ? `Revoked MCP token ${flags.sessionId}.\n`
+            : `No active MCP token found for ${flags.sessionId}.\n`,
+        );
+      }),
+    ),
+  ),
+);
+
+const mcpTokenCommand = Command.make("mcp-token").pipe(
+  Command.withDescription("Manage long-lived MCP tokens for programs on this machine."),
+  Command.withSubcommands([mcpTokenIssueCommand, mcpTokenListCommand, mcpTokenRevokeCommand]),
+);
+
 export const authCommand = Command.make("auth").pipe(
   Command.withDescription("Manage the local auth control plane for headless deployments."),
-  Command.withSubcommands([pairingCommand, sessionCommand, connectDeviceCommand]),
+  Command.withSubcommands([pairingCommand, sessionCommand, connectDeviceCommand, mcpTokenCommand]),
 );

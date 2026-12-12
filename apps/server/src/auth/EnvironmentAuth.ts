@@ -45,6 +45,12 @@ import * as HttpServerRequest from "effect/http/HttpServerRequest";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as ServerConfig from "../config.ts";
 import * as EnvironmentAuthPolicy from "./EnvironmentAuthPolicy.ts";
+import {
+  isLocalRequest,
+  MCP_CLIENT_SESSION_TTL,
+  MCP_SESSION_RENEWAL_STEP,
+  renewIfDue,
+} from "./LocalMcpToken.ts";
 import * as PairingGrantStore from "./PairingGrantStore.ts";
 import * as ServerSecretStore from "./ServerSecretStore.ts";
 import * as SessionStore from "./SessionStore.ts";
@@ -86,11 +92,7 @@ export interface IssuedBearerSession {
 }
 
 // MCP client tokens are restricted to /mcp; HTTP API and WebSocket RPC would bypass their access cap.
-const MCP_CLIENT_SUBJECT = "mcp-client";
-const MCP_CLIENT_SESSION_TTL = Duration.days(30);
-// A peer link's session moves back out to its full lifetime when a call finds it this far
-// short, so a used link never expires and a busy one writes at most once per step.
-const PEER_LINK_RENEWAL_STEP = Duration.days(1);
+export const MCP_CLIENT_SUBJECT = "mcp-client";
 
 // A device pairing with its DPoP key renews the session itself, so the token can be short and
 // the device stays signed in while used. One idle for the whole window pairs again.
@@ -666,6 +668,8 @@ export class EnvironmentAuth extends Context.Service<
       readonly label: string;
       readonly access: AuthMcpClientAccess;
       readonly peerLink: boolean;
+      /** Accepted only from this machine's loopback, and renewed while it is used. */
+      readonly localOnly?: boolean;
       readonly client: AuthClientMetadata;
       /**
        * `otherSessionRevocationCount` read before the sign-in was approved. The session is
@@ -1677,25 +1681,23 @@ export const make = Effect.gen(function* () {
       return yield* authenticateRequest(request);
     });
 
-  /** The expiry of a verified peer link session, moved out when this use finds it a step short. */
-  const renewPeerLinkSession = Effect.fnUntraced(function* (
+  /**
+   * The expiry of a verified renewable MCP client session (a peer link's, a local token's),
+   * moved out when this use finds it a step short.
+   */
+  const renewMcpClientSession = Effect.fnUntraced(function* (
     sessionId: AuthSessionId,
     expiresAt: DateTime.DateTime,
   ) {
-    const now = yield* DateTime.now;
-    const renewed = DateTime.add(now, {
-      milliseconds: Duration.toMillis(MCP_CLIENT_SESSION_TTL),
-    });
-    if (DateTime.distance(expiresAt, renewed).pipe(Duration.isLessThan(PEER_LINK_RENEWAL_STEP))) {
-      return DateTime.toUtc(expiresAt);
-    }
+    const renewed = renewIfDue({ expiresAt }, yield* DateTime.now);
+    if (Option.isNone(renewed)) return DateTime.toUtc(expiresAt);
     const current = yield* sessions
-      .extend(sessionId, renewed, PEER_LINK_RENEWAL_STEP)
+      .extend(sessionId, renewed.value, MCP_SESSION_RENEWAL_STEP)
       .pipe(mapSessionVerificationErrors);
     // A revoke can land between the verification and the update.
     if (Option.isNone(current)) {
       return yield* new ServerAuthInvalidCredentialError({
-        diagnostic: "The peer link session ended before it could be renewed.",
+        diagnostic: "The MCP client session ended before it could be renewed.",
       });
     }
     return current.value;
@@ -1713,6 +1715,12 @@ export const make = Effect.gen(function* () {
               diagnostic: "Only MCP client sessions are accepted here.",
             });
           }
+          // Judged by the socket, before any renewal, so a remote try keeps nothing alive.
+          if (session.localOnly === true && !isLocalRequest(request)) {
+            return yield* new ServerAuthInvalidCredentialError({
+              diagnostic: "A local MCP token is accepted only from this machine, not via a proxy.",
+            });
+          }
           const client = {
             sessionId: session.sessionId,
             label: session.client.label ?? "MCP client",
@@ -1721,10 +1729,15 @@ export const make = Effect.gen(function* () {
               : "read-only",
             peerLink: session.peerLink === true,
           } satisfies McpClientSession;
-          if (session.peerLink !== true || session.expiresAt === undefined) return client;
+          if (session.expiresAt === undefined) return client;
+          if (session.localOnly === true) {
+            yield* renewMcpClientSession(session.sessionId, session.expiresAt);
+            return client;
+          }
+          if (session.peerLink !== true) return client;
           return {
             ...client,
-            linkExpiresAt: yield* renewPeerLinkSession(session.sessionId, session.expiresAt),
+            linkExpiresAt: yield* renewMcpClientSession(session.sessionId, session.expiresAt),
           } satisfies McpClientSession;
         }),
       ),
@@ -1759,6 +1772,7 @@ export const make = Effect.gen(function* () {
         ttl: MCP_CLIENT_SESSION_TTL,
         ...(input.access === "read-only" ? {} : { runtimeModeCeiling: input.access }),
         peerLink: input.peerLink,
+        ...(input.localOnly === true ? { localOnly: true } : {}),
         client: { ...input.client, label: input.label, deviceType: "bot" },
       })
       .pipe(
