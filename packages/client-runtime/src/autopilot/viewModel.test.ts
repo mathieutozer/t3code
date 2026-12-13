@@ -1,4 +1,5 @@
 import * as DateTime from "effect/DateTime";
+import type { AutopilotSnapshot } from "@t3tools/contracts";
 import { describe, expect, it } from "vite-plus/test";
 
 import { makeAutopilotFixture } from "./__fixtures__.ts";
@@ -13,6 +14,9 @@ import {
   isReleasableLease,
   latestChecks,
   latestMacBuild,
+  leaseHeldFor,
+  leasesForThread,
+  type LeaseThread,
   leaseTimeLeft,
   RELEASABLE_LEASE_OWNER,
   laneRows,
@@ -281,5 +285,130 @@ describe("autopilot view model helpers shared by web and mobile", () => {
     ).toBe("lease is not yours");
     expect(autopilotFailureDetail(new Error("socket closed"))).toBe("socket closed");
     expect(autopilotFailureDetail("nope")).toBeNull();
+  });
+});
+
+describe("leasesForThread", () => {
+  const base = makeAutopilotFixture();
+  const leaseOn = (resourceId: string, purpose: string, owner = RELEASABLE_LEASE_OWNER) => ({
+    ...base.resources.find((resource) => resource.lease === null)!,
+    id: resourceId,
+    state: "active",
+    lease: {
+      id: `lease-${resourceId}`,
+      owner,
+      purpose,
+      remainingSeconds: 600,
+      createdAt: DateTime.makeUnsafe("2026-12-09T21:21:00Z"),
+    },
+  });
+  const withLeases = (...resources: ReturnType<typeof leaseOn>[]): AutopilotSnapshot => ({
+    ...base,
+    resources: [...base.resources.filter((resource) => resource.lease === null), ...resources],
+  });
+  const thread = (overrides: Partial<LeaseThread> = {}): LeaseThread => ({
+    branch: null,
+    defaultBranch: null,
+    worktreePath: null,
+    projectRoot: "/Users/me/code/Trippy",
+    ...overrides,
+  });
+  const matched = (snapshot: AutopilotSnapshot, input: LeaseThread) =>
+    leasesForThread(snapshot, input).map((match) => match.resourceId);
+
+  it("matches the thread's branch in a purpose segment after the first", () => {
+    // The fixture's own studio-client lease, as the autopilot's build tools write it.
+    expect(
+      leasesForThread(
+        base,
+        thread({
+          branch: "sf-fb1529-border-corner-overshoot",
+          worktreePath: "/Users/me/code/trippy-worktrees/autopilot-w1",
+        }),
+      ).map((match) => [match.resourceId, match.lease.id]),
+    ).toEqual([["studio-macos", "4f5d675e449045e595067ba4c34e59d9"]]);
+  });
+
+  it("matches the basename of the thread's own worktree", () => {
+    const snapshot = withLeases(leaseOn("studio-macos", "StoryForge test · autopilot-w5"));
+    expect(
+      matched(
+        snapshot,
+        thread({
+          branch: "sf-fb1600",
+          worktreePath: "/Users/me/code/trippy-worktrees/autopilot-w5/",
+        }),
+      ),
+    ).toEqual(["studio-macos"]);
+  });
+
+  it("never matches the first segment, nor part of a segment", () => {
+    const snapshot = withLeases(
+      leaseOn("studio-macos", "sf-fb1529 · build"),
+      leaseOn("studio-linux", "autopilot test · sf-fb1529-border · build"),
+    );
+    expect(matched(snapshot, thread({ branch: "sf-fb1529" }))).toEqual([]);
+  });
+
+  it("ignores the default branch, main and master", () => {
+    const snapshot = withLeases(
+      leaseOn("studio-macos", "cloud test · main · 1a2b3c4d"),
+      leaseOn("studio-linux", "cloud test · master · 1a2b3c4d"),
+      leaseOn("imac-linux", "cloud test · develop · 1a2b3c4d"),
+    );
+    expect(matched(snapshot, thread({ branch: "main" }))).toEqual([]);
+    expect(matched(snapshot, thread({ branch: "master" }))).toEqual([]);
+    expect(matched(snapshot, thread({ branch: "develop", defaultBranch: "develop" }))).toEqual([]);
+    expect(matched(snapshot, thread({ branch: "develop", defaultBranch: "main" }))).toEqual([
+      "imac-linux",
+    ]);
+  });
+
+  it("uses the worktree only when the thread has its own, never the main checkout's name", () => {
+    const snapshot = withLeases(leaseOn("studio-macos", "autopilot mac · Trippy"));
+    // A thread in the main checkout shares its folder with every other such thread.
+    expect(matched(snapshot, thread({ worktreePath: "/Users/me/code/Trippy" }))).toEqual([]);
+    expect(matched(snapshot, thread({ worktreePath: "/Users/me/code/Trippy/" }))).toEqual([]);
+    // A worktree folder named like the main checkout is still that name.
+    expect(matched(snapshot, thread({ worktreePath: "/Users/me/worktrees/Trippy" }))).toEqual([]);
+    expect(matched(snapshot, thread({ branch: "Trippy" }))).toEqual([]);
+    // Until the project loads, a worktree path cannot be told apart from the main checkout.
+    expect(
+      matched(snapshot, thread({ worktreePath: "/Users/me/code/Trippy", projectRoot: null })),
+    ).toEqual([]);
+  });
+
+  it("lists every matching lease by resource, and none without a branch or worktree", () => {
+    const snapshot = withLeases(
+      leaseOn("studio-macos", "autopilot mac · sf-fb1700"),
+      leaseOn("studio-buck-linux-2", "autopilot build/test · autopilot-w2", "air-client"),
+      leaseOn("imac-linux", "autopilot test · sf-fb1701 · build"),
+    );
+    expect(
+      matched(
+        snapshot,
+        thread({
+          branch: "sf-fb1700",
+          worktreePath: "/Users/me/code/trippy-worktrees/autopilot-w2",
+        }),
+      ),
+    ).toEqual(["studio-buck-linux-2", "studio-macos"]);
+    expect(matched(snapshot, thread())).toEqual([]);
+  });
+
+  it("finds nothing when the autopilot is unavailable", () => {
+    const snapshot = withLeases(leaseOn("studio-macos", "autopilot mac · sf-fb1700"));
+    expect(
+      matched({ ...snapshot, availability: "unavailable" }, thread({ branch: "sf-fb1700" })),
+    ).toEqual([]);
+  });
+
+  it("leaseHeldFor counts whole minutes since the lease was taken", () => {
+    const lease = leaseOn("studio-macos", "x · y").lease;
+    const at = (iso: string) => DateTime.makeUnsafe(iso);
+    expect(leaseHeldFor(lease, at("2026-12-09T21:25:59Z"))).toEqual({ hours: 0, minutes: 4 });
+    expect(leaseHeldFor(lease, at("2026-12-09T22:26:00Z"))).toEqual({ hours: 1, minutes: 5 });
+    // A clock behind the pool's reads as just taken.
+    expect(leaseHeldFor(lease, at("2026-12-09T21:00:00Z"))).toEqual({ hours: 0, minutes: 0 });
   });
 });
