@@ -364,6 +364,26 @@ describe("leasesForThread", () => {
     ]);
   });
 
+  it("matches no branch until git status says whether it is the default", () => {
+    const snapshot = withLeases(
+      leaseOn("imac-linux", "cloud test · develop · 1a2b3c4d"),
+      leaseOn("studio-macos", "StoryForge test · autopilot-w5"),
+    );
+    // `develop` may be this repository's default; until status loads (or when it failed) it is unknown.
+    expect(matched(snapshot, thread({ branch: "develop", defaultBranch: undefined }))).toEqual([]);
+    // The worktree folder does not depend on git status.
+    expect(
+      matched(
+        snapshot,
+        thread({
+          branch: "develop",
+          defaultBranch: undefined,
+          worktreePath: "/Users/me/code/trippy-worktrees/autopilot-w5",
+        }),
+      ),
+    ).toEqual(["studio-macos"]);
+  });
+
   it("uses the worktree only when the thread has its own, never the main checkout's name", () => {
     const snapshot = withLeases(leaseOn("studio-macos", "autopilot mac · Trippy"));
     // A thread in the main checkout shares its folder with every other such thread.
