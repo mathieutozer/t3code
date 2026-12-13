@@ -1,13 +1,15 @@
 import {
   autopilotFailureDetail,
   autopilotTimeAge,
+  leaseHeldFor,
+  leaseTimeLeft,
 } from "@t3tools/client-runtime/autopilot/viewModel";
 import {
   type AtomCommand,
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type { AutopilotSectionStatus, EnvironmentId } from "@t3tools/contracts";
+import type { AutopilotSectionStatus, EnvironmentId, PoolLease } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, Var } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
@@ -47,6 +49,31 @@ export function useAutopilotDateTime(): (value: DateTime.Utc | null) => string |
       minute: "2-digit",
       ...(timestampFormat === "locale" ? {} : { hour12: timestampFormat === "12-hour" }),
     }).format(DateTime.toEpochMillis(value));
+  };
+}
+
+/** A lease's time left, as "26 min left" or "1 h 5 min left". */
+export function useLeaseTimeLeft(): (lease: PoolLease) => string {
+  const gt = useGT();
+  return (lease) => {
+    const { hours, minutes } = leaseTimeLeft(lease);
+    return hours === 0 ? gt`${{ minutes }} min left` : gt`${{ hours }} h ${{ minutes }} min left`;
+  };
+}
+
+/** How long a lease has been held at `now`, as "4 min" or "1 h 5 min"; under a minute is "<1 min". */
+export function useLeaseHeldTime(): (lease: PoolLease, now: DateTime.Utc) => string {
+  const gt = useGT();
+  return (lease, now) => {
+    const { hours, minutes } = leaseHeldFor(lease, now);
+    if (hours === 0 && minutes === 0) {
+      return gt({ context: "how long a build resource has been held: under a minute" })`<1 min`;
+    }
+    return hours === 0
+      ? gt({ context: "how long a build resource has been held" })`${{ minutes }} min`
+      : gt({
+          context: "how long a build resource has been held",
+        })`${{ hours }} h ${{ minutes }} min`;
   };
 }
 
