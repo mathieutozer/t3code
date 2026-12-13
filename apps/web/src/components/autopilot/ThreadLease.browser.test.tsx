@@ -1,127 +1,47 @@
+import type { ThreadLease } from "@t3tools/client-runtime/autopilot/viewModel";
 import { makeAutopilotFixture } from "@t3tools/client-runtime/autopilot/testing";
-import {
-  EnvironmentId,
-  ThreadId,
-  type AutopilotSnapshot,
-  type ScopedThreadRef,
-} from "@t3tools/contracts";
-import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
-import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { render } from "../../../test/render";
-import { ThreadLeaseChip, ThreadLeaseRows } from "./ThreadLease";
+import { ThreadLeaseChipView, ThreadLeaseRowsView } from "./ThreadLease";
 
-type CommandResult =
-  | { _tag: "Success"; value: unknown }
-  | { _tag: "Failure"; cause: Cause.Cause<unknown> };
+/** Four minutes after both fixture leases were taken. */
+const NOW = DateTime.makeUnsafe("2026-12-09T21:25:00.000Z");
+const TAKEN = DateTime.makeUnsafe("2026-12-09T21:21:00.000Z");
 
-const state = vi.hoisted(() => ({
-  snapshot: null as AutopilotSnapshot | null,
-  canAct: true,
-  shell: null as null | { branch: string | null; worktreePath: string | null },
-  status: null as null | { isDefaultRef: boolean; refName: string | null },
-}));
-const mocks = vi.hoisted(() => ({
-  releaseLease: vi.fn<(input: unknown) => Promise<CommandResult>>(async () => ({
-    _tag: "Success",
-    value: undefined,
-  })),
-}));
-
-vi.mock("../../state/autopilot", () => ({
-  useAutopilotEnvironment: () => ({
-    environmentId: state.snapshot === null ? null : "studio",
-    snapshot: state.snapshot,
-    canAct: state.canAct,
-  }),
-  autopilotEnvironment: { releaseLease: { label: "releaseLease" } },
-}));
-vi.mock(
-  import("~/state/use-atom-command"),
-  () =>
-    ({
-      useAtomCommand: (command: { label: keyof typeof mocks }) => mocks[command.label],
-    }) as never,
-);
-vi.mock(import("~/state/entities"), async (importOriginal) => ({
-  ...(await importOriginal()),
-  useQuietThreadShell: ((ref: unknown) =>
-    ref === null || state.shell === null
-      ? null
-      : {
-          id: "thread",
-          environmentId: "studio",
-          projectId: "trippy",
-          ...state.shell,
-        }) as never,
-  useProject: ((ref: unknown) =>
-    ref === null
-      ? null
-      : { id: "trippy", environmentId: "studio", workspaceRoot: "/Users/me/code/Trippy" }) as never,
-}));
-vi.mock(import("~/state/vcs"), async (importOriginal) => {
-  const actual = await importOriginal();
+/** The fixture's two leases: studio-macos (the Studio's own) and studio-buck-linux-2 (air-client). */
+const fixtureLeases = (): Record<"studio" | "air", ThreadLease> => {
+  const leases = makeAutopilotFixture().resources.flatMap((resource) =>
+    resource.lease === null
+      ? []
+      : [{ resourceId: resource.id, lease: { ...resource.lease, createdAt: TAKEN } }],
+  );
   return {
-    ...actual,
-    vcsEnvironment: { ...actual.vcsEnvironment, status: (() => "status") as never },
+    studio: leases.find((match) => match.lease.owner === "studio-client")!,
+    air: leases.find((match) => match.lease.owner === "air-client")!,
   };
-});
-vi.mock(import("~/state/query"), async (importOriginal) => ({
-  ...(await importOriginal()),
-  // Git status as the server reports it; `null` stands for a read that has not loaded.
-  useEnvironmentQuerySelector: ((
-    atom: unknown,
-    select: (result: AsyncResult.AsyncResult<unknown, unknown>) => unknown,
-  ) =>
-    select(
-      atom === "status" && state.status !== null
-        ? AsyncResult.success({ isRepo: true, hasWorkingTreeChanges: false, ...state.status })
-        : AsyncResult.initial(),
-    )) as never,
-}));
-
-const threadRef = (environment = "studio"): ScopedThreadRef => ({
-  environmentId: EnvironmentId.make(environment),
-  threadId: ThreadId.make("thread"),
-});
+};
 
 const text = (element: Element) => (element.textContent ?? "").replace(/\s+/g, " ").trim();
 
-/** Four minutes after both leases were taken. */
-const NOW = new Date("2026-12-09T21:25:00.000Z");
-
-/** The fixture, with both leases taken at the same moment. */
-function snapshotHeldFourMinutes(): AutopilotSnapshot {
-  const base = makeAutopilotFixture();
-  const createdAt = DateTime.makeUnsafe("2026-12-09T21:21:00.000Z");
-  return {
-    ...base,
-    resources: base.resources.map((resource) =>
-      resource.lease === null ? resource : { ...resource, lease: { ...resource.lease, createdAt } },
-    ),
-  };
-}
-
-function setup(input: {
-  branch: string | null;
-  worktreePath?: string | null;
+function rows(input: {
+  leases: ReadonlyArray<ThreadLease>;
   canAct?: boolean;
-  status?: { isDefaultRef: boolean; refName: string | null } | null;
+  releasing?: ReadonlyArray<string>;
+  onRelease?: (leaseId: string) => void;
 }) {
-  state.snapshot = snapshotHeldFourMinutes();
-  state.canAct = input.canAct ?? true;
-  state.shell = { branch: input.branch, worktreePath: input.worktreePath ?? null };
-  // The checkout is on the thread's branch, which is not the default, unless a test says otherwise.
-  state.status =
-    input.status === undefined ? { isDefaultRef: false, refName: input.branch } : input.status;
-  mocks.releaseLease.mockClear();
-  // Only `Date` is mocked: the held time reads the clock, while the menus still need real timers.
-  vi.setSystemTime(NOW);
-  return { [Symbol.dispose]: () => vi.useRealTimers() };
+  return (
+    <ThreadLeaseRowsView
+      leases={input.leases}
+      now={NOW}
+      canAct={input.canAct ?? true}
+      isReleasing={(leaseId) => input.releasing?.includes(leaseId) ?? false}
+      onRelease={input.onRelease ?? (() => {})}
+    />
+  );
 }
 
 /** Resizes the test page, and puts it back when the test ends. */
@@ -131,43 +51,28 @@ async function useViewport(width: number, height: number) {
   return { [Symbol.asyncDispose]: () => page.viewport(previous.width, previous.height) };
 }
 
-describe("ThreadLeaseRows", () => {
-  it("shows the lease the thread's branch holds, linking to Build resources", async () => {
-    using _clock = setup({
-      branch: "sf-fb1529-border-corner-overshoot",
-      worktreePath: "/Users/me/code/trippy-worktrees/autopilot-w1",
-    });
-    await using screen = await render(<ThreadLeaseRows threadRef={threadRef()} />);
+describe("ThreadLeaseRowsView", () => {
+  it("shows the lease and how long it is held, linking to Build resources", async () => {
+    const onRelease = vi.fn<(leaseId: string) => void>();
+    await using screen = await render(rows({ leases: [fixtureLeases().studio], onRelease }));
     const row = screen.getByRole("group", { name: "Build resource studio-macos" });
     await expect.element(row).toBeVisible();
     const link = screen.getByRole("link", { name: /Using studio-macos/ });
     expect(text(link.element())).toBe("Using studio-macos4 min");
     expect(link.element().getAttribute("href")).toBe("/build-resources");
-    // Only the one lease this thread holds; the air-client lease is another thread's.
-    expect(screen.getByRole("group").elements()).toHaveLength(1);
 
     await userEvent.click(screen.getByRole("button", { name: "Lease details" }));
-    const menu = page.getByRole("menu");
-    await expect.element(menu).toBeVisible();
-    const items = page.getByRole("menuitem").elements();
-    expect(items.map(text)).toEqual([
+    await expect.element(page.getByRole("menu")).toBeVisible();
+    expect(page.getByRole("menuitem").elements().map(text)).toEqual([
       "autopilot test · sf-fb1529-border-corner-overshoot · test2 min left",
       "Release lease",
     ]);
     await userEvent.click(page.getByRole("menuitem", { name: "Release lease" }));
-    expect(mocks.releaseLease).toHaveBeenCalledTimes(1);
-    expect(mocks.releaseLease).toHaveBeenCalledWith({
-      environmentId: "studio",
-      input: { leaseId: "4f5d675e449045e595067ba4c34e59d9" },
-    });
+    expect(onRelease).toHaveBeenCalledExactlyOnceWith("4f5d675e449045e595067ba4c34e59d9");
   });
 
   it("names the owner instead of Release for a lease another client took", async () => {
-    using _clock = setup({ branch: "sf-fb1531" });
-    await using screen = await render(<ThreadLeaseRows threadRef={threadRef()} />);
-    await expect
-      .element(screen.getByRole("link", { name: /Using studio-buck-linux-2/ }))
-      .toBeVisible();
+    await using screen = await render(rows({ leases: [fixtureLeases().air] }));
     await userEvent.click(screen.getByRole("button", { name: "Lease details" }));
     const held = page.getByRole("menuitem", { name: "Held by air-client" });
     await expect.element(held).toBeVisible();
@@ -176,8 +81,7 @@ describe("ThreadLeaseRows", () => {
   });
 
   it("names the owner instead of Release without full access", async () => {
-    using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot", canAct: false });
-    await using screen = await render(<ThreadLeaseRows threadRef={threadRef()} />);
+    await using screen = await render(rows({ leases: [fixtureLeases().studio], canAct: false }));
     await userEvent.click(screen.getByRole("button", { name: "Lease details" }));
     const held = page.getByRole("menuitem", { name: "Held by studio-client" });
     await expect.element(held).toBeVisible();
@@ -185,50 +89,58 @@ describe("ThreadLeaseRows", () => {
     expect(page.getByRole("menuitem", { name: "Release lease" }).query()).toBeNull();
   });
 
-  it("matches no branch until the checkout's git status has loaded", async () => {
-    using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot", status: null });
-    await using screen = await render(<ThreadLeaseRows threadRef={threadRef()} />);
-    expect(screen.container.textContent).toBe("");
+  it("disables Release lease while the release is under way", async () => {
+    const { studio } = fixtureLeases();
+    await using screen = await render(rows({ leases: [studio], releasing: [studio.lease.id] }));
+    await userEvent.click(screen.getByRole("button", { name: "Lease details" }));
+    const release = page.getByRole("menuitem", { name: "Release lease" });
+    await expect.element(release).toBeVisible();
+    expect(release.element().hasAttribute("data-disabled")).toBe(true);
   });
 
-  it("shows nothing for a thread on another environment, or on the default branch", async () => {
-    using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot" });
-    await using screen = await render(<ThreadLeaseRows threadRef={threadRef("laptop")} />);
-    expect(screen.container.textContent).toBe("");
-
-    // A repository whose default branch the lease names: every thread on it would match.
-    using _clockAgain = setup({
-      branch: "sf-fb1531",
-      status: { isDefaultRef: true, refName: "sf-fb1531" },
-    });
-    await screen.rerender(<ThreadLeaseRows threadRef={threadRef()} />);
+  it("shows one row per lease, and nothing without one", async () => {
+    const { studio, air } = fixtureLeases();
+    await using screen = await render(rows({ leases: [air, studio] }));
+    await expect.element(screen.getByRole("group").first()).toBeVisible();
+    expect(screen.getByRole("group").elements()).toHaveLength(2);
+    await screen.rerender(rows({ leases: [] }));
     expect(screen.container.textContent).toBe("");
   });
 });
 
-describe("ThreadLeaseChip", () => {
+describe("ThreadLeaseChipView", () => {
   it("names the resource and how long the thread has held it", async () => {
     await using _viewport = await useViewport(1280, 800);
-    using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot" });
-    await using screen = await render(<ThreadLeaseChip threadRef={threadRef()} />);
+    await using screen = await render(
+      <ThreadLeaseChipView leases={[fixtureLeases().studio]} now={NOW} />,
+    );
     const chip = screen.getByRole("link", { name: /studio-macos · 4 min/ });
     await expect.element(chip).toBeVisible();
     expect(text(chip.element())).toBe("Build resource in use: studio-macos · 4 min");
     expect(chip.element().getAttribute("href")).toBe("/build-resources");
   });
 
+  it("counts the other leases after the first", async () => {
+    await using _viewport = await useViewport(1280, 800);
+    const { studio, air } = fixtureLeases();
+    await using screen = await render(<ThreadLeaseChipView leases={[air, studio]} now={NOW} />);
+    const chip = screen.getByRole("link");
+    await expect.element(chip).toBeVisible();
+    expect(text(chip.element())).toBe("Build resource in use: studio-buck-linux-2 · 4 min+1");
+  });
+
   it("hides on a phone, where the header has no room", async () => {
     await using _viewport = await useViewport(390, 844);
-    using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot" });
-    await using screen = await render(<ThreadLeaseChip threadRef={threadRef()} />);
+    await using screen = await render(
+      <ThreadLeaseChipView leases={[fixtureLeases().studio]} now={NOW} />,
+    );
     const chip = screen.getByRole("link", { includeHidden: true });
     await expect.element(chip).toBeInTheDocument();
     await expect.element(chip).not.toBeVisible();
   });
 
   it("is absent when the thread holds nothing", async () => {
-    using _clock = setup({ branch: "sf-fb9999" });
-    await using screen = await render(<ThreadLeaseChip threadRef={threadRef()} />);
+    await using screen = await render(<ThreadLeaseChipView leases={[]} now={NOW} />);
     expect(screen.container.textContent).toBe("");
   });
 });

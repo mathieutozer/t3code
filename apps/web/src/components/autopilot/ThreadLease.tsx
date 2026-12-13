@@ -7,7 +7,6 @@ import {
 import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
-import { AsyncResult } from "effect/reactivity";
 import { T, useGT, Var } from "gt-react";
 import { ChevronDownIcon, ServerIcon } from "lucide-react";
 import { useRef } from "react";
@@ -30,18 +29,7 @@ import { Badge } from "../ui/badge";
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useAutopilotCommand, useLeaseHeldTime, useLeaseTimeLeft } from "./autopilotShared";
-
-/** The checkout's branch when it is the default, null when not, undefined until status loads. */
-const selectDefaultBranch = (
-  result: AsyncResult.AsyncResult<
-    { readonly isDefaultRef: boolean; readonly refName: string | null },
-    unknown
-  >,
-): string | null | undefined => {
-  const status = AsyncResult.getOrElse(result, () => null);
-  if (status === null) return undefined;
-  return status.isDefaultRef ? status.refName : null;
-};
+import { autopilotRunsOn, selectDefaultBranch } from "./ThreadLease.logic";
 
 /**
  * The pool leases a thread holds, matched by its branch and worktree (see `leasesForThread`).
@@ -54,10 +42,7 @@ function useThreadLeases(threadRef: ScopedThreadRef): {
   readonly now: DateTime.Utc;
 } {
   const { environmentId, snapshot, canAct } = useAutopilotEnvironment();
-  const applies =
-    snapshot !== null &&
-    snapshot.availability === "available" &&
-    environmentId === threadRef.environmentId;
+  const applies = autopilotRunsOn({ environmentId, snapshot }, threadRef.environmentId);
   const shell = useQuietThreadShell(applies ? threadRef : null);
   const project = useProject(
     shell === null ? null : scopeProjectRef(shell.environmentId, shell.projectId),
@@ -77,7 +62,7 @@ function useThreadLeases(threadRef: ScopedThreadRef): {
   const nowMinute = useNowMinute();
   const now = DateTime.makeUnsafe(Date.parse(`${nowMinute}Z`));
   const leases =
-    applies && shell !== null
+    applies && snapshot !== null && shell !== null
       ? leasesForThread(snapshot, {
           branch,
           defaultBranch,
@@ -194,10 +179,24 @@ function ThreadLeaseRow({
   );
 }
 
-/** One split row per build resource lease the thread holds, for the thread's Workspace card. */
-export function ThreadLeaseRows({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
-  const { leases, environmentId, canAct, now } = useThreadLeases(threadRef);
-  const releaseLease = useAutopilotCommand(autopilotEnvironment.releaseLease, environmentId);
+/** What the lease rows show and do; `ThreadLeaseRows` fills it in from the thread. */
+export interface ThreadLeaseRowsViewProps {
+  readonly leases: ReadonlyArray<ThreadLease>;
+  readonly now: DateTime.Utc;
+  /** Whether this session may run autopilot actions (full access). */
+  readonly canAct: boolean;
+  readonly isReleasing: (leaseId: string) => boolean;
+  readonly onRelease: (leaseId: string) => void;
+}
+
+/** One split row per build resource lease, for the thread's Workspace card. */
+export function ThreadLeaseRowsView({
+  leases,
+  now,
+  canAct,
+  isReleasing,
+  onRelease,
+}: ThreadLeaseRowsViewProps) {
   if (leases.length === 0) return null;
   return (
     <>
@@ -207,20 +206,40 @@ export function ThreadLeaseRows({ threadRef }: { readonly threadRef: ScopedThrea
           match={match}
           now={now}
           canAct={canAct}
-          releasing={releaseLease.isPending(match.lease.id)}
-          onRelease={() => void releaseLease.start(match.lease.id, { leaseId: match.lease.id })}
+          releasing={isReleasing(match.lease.id)}
+          onRelease={() => onRelease(match.lease.id)}
         />
       ))}
     </>
   );
 }
 
-/** A small pill in the thread header naming the build resource the thread holds. */
-export function ThreadLeaseChip({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
+/** One split row per build resource lease the thread holds, for the thread's Workspace card. */
+export function ThreadLeaseRows({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
+  const { leases, environmentId, canAct, now } = useThreadLeases(threadRef);
+  const releaseLease = useAutopilotCommand(autopilotEnvironment.releaseLease, environmentId);
+  return (
+    <ThreadLeaseRowsView
+      leases={leases}
+      now={now}
+      canAct={canAct}
+      isReleasing={releaseLease.isPending}
+      onRelease={(leaseId) => void releaseLease.start(leaseId, { leaseId })}
+    />
+  );
+}
+
+/** A small pill naming the first build resource lease and how long it has been held. */
+export function ThreadLeaseChipView({
+  leases,
+  now,
+}: {
+  readonly leases: ReadonlyArray<ThreadLease>;
+  readonly now: DateTime.Utc;
+}) {
   const gt = useGT();
   const heldTime = useLeaseHeldTime();
   const timeLeft = useLeaseTimeLeft();
-  const { leases, now } = useThreadLeases(threadRef);
   const first = leases[0];
   if (first === undefined) return null;
   const more = leases.length - 1;
@@ -256,4 +275,10 @@ export function ThreadLeaseChip({ threadRef }: { readonly threadRef: ScopedThrea
       ) : null}
     </SharedTooltipTrigger>
   );
+}
+
+/** A small pill in the thread header naming the build resource the thread holds. */
+export function ThreadLeaseChip({ threadRef }: { readonly threadRef: ScopedThreadRef }) {
+  const { leases, now } = useThreadLeases(threadRef);
+  return <ThreadLeaseChipView leases={leases} now={now} />;
 }
