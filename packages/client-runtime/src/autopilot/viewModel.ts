@@ -350,6 +350,86 @@ export function leaseTimeLeft(lease: PoolLease): {
   return { hours: Math.floor(total / 60), minutes: total % 60 };
 }
 
+/** How long ago a lease was taken, in whole minutes rounded down, split into hours and minutes. */
+export function leaseHeldFor(
+  lease: PoolLease,
+  now: DateTime.Utc,
+): { readonly hours: number; readonly minutes: number } {
+  const total = Math.max(
+    0,
+    Math.floor((toEpochMillis(now) - toEpochMillis(lease.createdAt)) / 60_000),
+  );
+  return { hours: Math.floor(total / 60), minutes: total % 60 };
+}
+
+/** What a thread is known by, for finding the pool leases it holds. */
+export interface LeaseThread {
+  /** The thread's branch; null when it has none. */
+  readonly branch: string | null;
+  /** The repository's default branch when git status reports it; main and master always count. */
+  readonly defaultBranch: string | null;
+  /** The thread's own worktree; null, or the project root, when it runs in the main checkout. */
+  readonly worktreePath: string | null;
+  /** The project's main checkout; null until the project loads, which turns off worktree matching. */
+  readonly projectRoot: string | null;
+}
+
+/** A pool lease a thread holds, with the resource it holds. */
+export interface ThreadLease {
+  readonly resourceId: string;
+  readonly lease: PoolLease;
+}
+
+/** Build tools write a lease's purpose as segments joined by " · ": what runs, then where. */
+const PURPOSE_SEPARATOR = /\s+·\s+/;
+const SHARED_BRANCHES = new Set(["main", "master"]);
+
+const trimTrailingSeparators = (path: string) => path.replace(/[\\/]+$/, "");
+const basename = (path: string) => trimTrailingSeparators(path).split(/[\\/]/).pop() ?? "";
+
+/**
+ * The names a thread's leases carry in their purpose: its branch unless it is the default (every
+ * thread on it would match), and its own worktree's folder name. The main checkout's folder name
+ * never counts, since every thread without a worktree shares it.
+ */
+function threadLeaseKeys(thread: LeaseThread): ReadonlySet<string> {
+  const keys = new Set<string>();
+  const root = thread.projectRoot === null ? null : trimTrailingSeparators(thread.projectRoot);
+  const branch = thread.branch?.trim() ?? "";
+  if (branch !== "" && !SHARED_BRANCHES.has(branch) && branch !== thread.defaultBranch) {
+    keys.add(branch);
+  }
+  // Until the project is known, a worktree path cannot be told apart from the main checkout.
+  if (thread.worktreePath !== null && root !== null) {
+    const worktree = trimTrailingSeparators(thread.worktreePath);
+    if (worktree !== root) keys.add(basename(worktree));
+  }
+  if (root !== null) keys.delete(basename(root));
+  keys.delete("");
+  return keys;
+}
+
+/**
+ * The leases a thread holds, by resource id. The pool does not know threads, so a lease belongs to
+ * one when a segment of its purpose after the first is exactly the thread's branch or worktree
+ * folder name (see `threadLeaseKeys`). Normally zero or one.
+ */
+export function leasesForThread(snapshot: AutopilotSnapshot, thread: LeaseThread): ThreadLease[] {
+  if (snapshot.availability !== "available") return [];
+  const keys = threadLeaseKeys(thread);
+  if (keys.size === 0) return [];
+  const leases: ThreadLease[] = [];
+  for (const resource of snapshot.resources) {
+    const lease = resource.lease;
+    if (lease === null) continue;
+    const segments = lease.purpose.split(PURPOSE_SEPARATOR).slice(1);
+    if (segments.some((segment) => keys.has(segment.trim()))) {
+      leases.push({ resourceId: resource.id, lease });
+    }
+  }
+  return leases.sort((a, b) => a.resourceId.localeCompare(b.resourceId));
+}
+
 /**
  * What went wrong in a failed autopilot action, as the server or the error said it: the detail of
  * an `AutopilotActionError`, else an error's message. Null when there is neither; the UI then
