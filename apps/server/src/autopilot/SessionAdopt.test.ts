@@ -49,7 +49,7 @@ const persistence = Layer.mergeAll(
   stores,
   EventSink.layer.pipe(Layer.provide(stores)),
   ProviderSessionRuntime.layer.pipe(Layer.provide(SqlitePersistence.layerMemory)),
-  IdAllocator.layer,
+  IdAllocator.layer.pipe(Layer.provide(NodeCrypto.layerSecureRandom)),
   ProjectionMaintenance.layer.pipe(Layer.provide(SqlitePersistence.layerMemory)),
   NodeServices.layer,
 );
