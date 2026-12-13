@@ -7,6 +7,7 @@ import {
 import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
+import { AsyncResult } from "effect/reactivity";
 import { T, useGT, Var } from "gt-react";
 import { ChevronDownIcon, ServerIcon } from "lucide-react";
 import { useRef } from "react";
@@ -15,7 +16,7 @@ import { useNowMinute } from "../../hooks/useNowMinute";
 import { cn } from "../../lib/utils";
 import { autopilotEnvironment, useAutopilotEnvironment } from "../../state/autopilot";
 import { useProject, useQuietThreadShell } from "../../state/entities";
-import { useEnvironmentQuery } from "../../state/query";
+import { useEnvironmentQuerySelector } from "../../state/query";
 import { vcsEnvironment } from "../../state/vcs";
 import { ThreadDetailsControl } from "../chat/ThreadDetailsControl";
 import {
@@ -29,6 +30,18 @@ import { Badge } from "../ui/badge";
 import { Menu, MenuItem, MenuPopup, MenuSeparator, MenuTrigger } from "../ui/menu";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { useAutopilotCommand, useLeaseHeldTime, useLeaseTimeLeft } from "./autopilotShared";
+
+/** The checkout's branch when it is the default, null when not, undefined until status loads. */
+const selectDefaultBranch = (
+  result: AsyncResult.AsyncResult<
+    { readonly isDefaultRef: boolean; readonly refName: string | null },
+    unknown
+  >,
+): string | null | undefined => {
+  const status = AsyncResult.getOrElse(result, () => null);
+  if (status === null) return undefined;
+  return status.isDefaultRef ? status.refName : null;
+};
 
 /**
  * The pool leases a thread holds, matched by its branch and worktree (see `leasesForThread`).
@@ -53,11 +66,13 @@ function useThreadLeases(threadRef: ScopedThreadRef): {
   const branch = shell?.branch ?? null;
   const cwd = shell?.worktreePath ?? projectRoot;
   // The chat view holds this checkout's status already, so this adds no read. It tells whether the
-  // thread's branch is the repository's default, which every thread on it would share.
-  const { data: status } = useEnvironmentQuery(
+  // thread's branch is the repository's default, which every thread on it would share. Only that is
+  // selected, so edits that change file counts do not re-render the row or the chip.
+  const defaultBranch = useEnvironmentQuerySelector(
     branch !== null && cwd !== null
       ? vcsEnvironment.status({ environmentId: threadRef.environmentId, input: { cwd } })
       : null,
+    selectDefaultBranch,
   );
   const nowMinute = useNowMinute();
   const now = DateTime.makeUnsafe(Date.parse(`${nowMinute}Z`));
@@ -65,7 +80,7 @@ function useThreadLeases(threadRef: ScopedThreadRef): {
     applies && shell !== null
       ? leasesForThread(snapshot, {
           branch,
-          defaultBranch: status?.isDefaultRef === true ? status.refName : null,
+          defaultBranch,
           worktreePath: shell.worktreePath,
           projectRoot,
         })
@@ -158,14 +173,15 @@ function ThreadLeaseRow({
             </span>
           </MenuItem>
           <MenuSeparator />
-          {isReleasableLease(lease) ? (
-            <MenuItem disabled={!canAct || releasing} onClick={onRelease}>
+          {isReleasableLease(lease) && canAct ? (
+            <MenuItem disabled={releasing} onClick={onRelease}>
               <T context="verb phrase, ends the build resource lease this thread holds">
                 Release lease
               </T>
             </MenuItem>
           ) : (
-            // Only the Studio's own leases can be released; others show who holds them.
+            // Only the Studio's own leases can be released, and only with full access; otherwise
+            // the item shows who holds the lease.
             <MenuItem disabled>
               <T>
                 Held by <Var>{lease.owner}</Var>

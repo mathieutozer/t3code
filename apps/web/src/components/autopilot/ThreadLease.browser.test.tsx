@@ -7,6 +7,7 @@ import {
 } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
+import { AsyncResult } from "effect/reactivity";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";
 
@@ -71,9 +72,16 @@ vi.mock(import("~/state/vcs"), async (importOriginal) => {
 });
 vi.mock(import("~/state/query"), async (importOriginal) => ({
   ...(await importOriginal()),
-  useEnvironmentQuery: ((atom: unknown) => ({
-    data: atom === "status" ? state.status : null,
-  })) as never,
+  // Git status as the server reports it; `null` stands for a read that has not loaded.
+  useEnvironmentQuerySelector: ((
+    atom: unknown,
+    select: (result: AsyncResult.AsyncResult<unknown, unknown>) => unknown,
+  ) =>
+    select(
+      atom === "status" && state.status !== null
+        ? AsyncResult.success({ isRepo: true, hasWorkingTreeChanges: false, ...state.status })
+        : AsyncResult.initial(),
+    )) as never,
 }));
 
 const threadRef = (environment = "studio"): ScopedThreadRef => ({
@@ -107,7 +115,9 @@ function setup(input: {
   state.snapshot = snapshotHeldFourMinutes();
   state.canAct = input.canAct ?? true;
   state.shell = { branch: input.branch, worktreePath: input.worktreePath ?? null };
-  state.status = input.status ?? null;
+  // The checkout is on the thread's branch, which is not the default, unless a test says otherwise.
+  state.status =
+    input.status === undefined ? { isDefaultRef: false, refName: input.branch } : input.status;
   mocks.releaseLease.mockClear();
   // Only `Date` is mocked: the held time reads the clock, while the menus still need real timers.
   vi.setSystemTime(NOW);
@@ -165,13 +175,20 @@ describe("ThreadLeaseRows", () => {
     expect(page.getByRole("menuitem", { name: "Release lease" }).query()).toBeNull();
   });
 
-  it("disables Release lease without full access", async () => {
+  it("names the owner instead of Release without full access", async () => {
     using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot", canAct: false });
     await using screen = await render(<ThreadLeaseRows threadRef={threadRef()} />);
     await userEvent.click(screen.getByRole("button", { name: "Lease details" }));
-    const release = page.getByRole("menuitem", { name: "Release lease" });
-    await expect.element(release).toBeVisible();
-    expect(release.element().hasAttribute("data-disabled")).toBe(true);
+    const held = page.getByRole("menuitem", { name: "Held by studio-client" });
+    await expect.element(held).toBeVisible();
+    expect(held.element().hasAttribute("data-disabled")).toBe(true);
+    expect(page.getByRole("menuitem", { name: "Release lease" }).query()).toBeNull();
+  });
+
+  it("matches no branch until the checkout's git status has loaded", async () => {
+    using _clock = setup({ branch: "sf-fb1529-border-corner-overshoot", status: null });
+    await using screen = await render(<ThreadLeaseRows threadRef={threadRef()} />);
+    expect(screen.container.textContent).toBe("");
   });
 
   it("shows nothing for a thread on another environment, or on the default branch", async () => {
