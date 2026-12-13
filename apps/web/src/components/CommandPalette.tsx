@@ -76,7 +76,6 @@ import {
   FolderPlusIcon,
   MessageSquareDashedIcon,
   LinkIcon,
-  BotIcon,
   MessageSquareIcon,
   PaletteIcon,
   ServerIcon,
