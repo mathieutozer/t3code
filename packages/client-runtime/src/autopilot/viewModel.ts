@@ -366,8 +366,12 @@ export function leaseHeldFor(
 export interface LeaseThread {
   /** The thread's branch; null when it has none. */
   readonly branch: string | null;
-  /** The repository's default branch when git status reports it; main and master always count. */
-  readonly defaultBranch: string | null;
+  /**
+   * From git status for the thread's checkout: the default branch when the checkout is on it, else
+   * null. Undefined until that status loads (or when it failed), which turns off branch matching,
+   * since a branch such as `develop` may be the default. Main and master never match.
+   */
+  readonly defaultBranch: string | null | undefined;
   /** The thread's own worktree; null, or the project root, when it runs in the main checkout. */
   readonly worktreePath: string | null;
   /** The project's main checkout; null until the project loads, which turns off worktree matching. */
@@ -396,7 +400,12 @@ function threadLeaseKeys(thread: LeaseThread): ReadonlySet<string> {
   const keys = new Set<string>();
   const root = thread.projectRoot === null ? null : trimTrailingSeparators(thread.projectRoot);
   const branch = thread.branch?.trim() ?? "";
-  if (branch !== "" && !SHARED_BRANCHES.has(branch) && branch !== thread.defaultBranch) {
+  if (
+    thread.defaultBranch !== undefined &&
+    branch !== "" &&
+    !SHARED_BRANCHES.has(branch) &&
+    branch !== thread.defaultBranch
+  ) {
     keys.add(branch);
   }
   // Until the project is known, a worktree path cannot be told apart from the main checkout.
