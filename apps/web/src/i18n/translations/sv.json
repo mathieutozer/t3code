@@ -11283,6 +11283,7 @@
   "bc3eb65b3b8e1dd9": "Härkomst",
   "ae019410a77801db": "Agentuppgifter",
   "8adb8d5bf0dd8021": "Datorns belastning",
+  "eb828751b7641f69": "Lån av byggresurs",
   "65ffeb57c792abf4": "Härkomst och sidochattar",
   "be81ceabbb653b72": ["Redigerar ", ["label"]],
   "42f51f3ddf0d05fa": ["Söker på webben efter ", ["label"]],
@@ -23418,6 +23419,26 @@
   "a6e1d478878588a5": "Näst på tur",
   "3db92e98a9a94a4e": "Agenten har ställt en fråga och väntar på svar.",
   "ecacfbcaf8fba485": "Detaljer",
+  "4233606cd6959856": "Öppna byggresurser",
+  "549ee2f53f15b979": ["Byggresurs ", ["resource"]],
+  "a40ffcff12501d20": "Lånedetaljer",
+  "1aa6c39205bc8e3e": ["+", ["count"]],
+  "e6531b817c56c9ed": [
+    "Använder ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b6f2200440f215e9": "Frigör lån",
+  "6c00b644d33993d9": [
+    "Hålls av ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6b36822296152aac": "Byggresurs som används:",
   "4854d3b038f74a2b": "Autopilot-sökväg",
   "4d74dc313121f998": "Starta på Mac Studio",
   "dd266643796b74db": [
@@ -23467,6 +23488,9 @@
   "537f433584d49e64": "Spår",
   "d90ced39613393c2": "Används",
   "649ae71a167b27d1": [["hours"], " tim ", ["minutes"], " min kvar"],
+  "33babeb93acaba43": "<1 min",
+  "ef28919913710984": [["minutes"], " min"],
+  "f257f826a15a5fd3": [["hours"], " tim ", ["minutes"], " min"],
   "aa274544f2dbf37b": "Pausad",
   "a035507b1e9cf74c": "Används av",
   "ae8f4467eff58f6f": "Frigör",

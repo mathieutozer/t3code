@@ -20,6 +20,7 @@ const decodeIssueLink = Schema.decodeUnknownSync(ThreadIssueLink);
 const SCRATCH_ROOT = "/home/user/.t3/scratch";
 
 const state = vi.hoisted(() => ({
+  autopilot: null as unknown,
   workspaceRoot: "",
   folder: "",
   pullRequests: [] as unknown[],
@@ -175,6 +176,17 @@ vi.mock(import("~/state/vcs"), async (importOriginal) => {
   };
 });
 
+// No environment runs the autopilot unless a test gives it a snapshot.
+vi.mock(import("~/state/autopilot"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useAutopilotEnvironment: (() => ({
+    environmentId: state.autopilot === null ? null : "environment",
+    snapshot: state.autopilot,
+    canAct: true,
+  })) as never,
+}));
+
+import { makeAutopilotFixture } from "@t3tools/client-runtime/autopilot/testing";
 import { render } from "../../../test/render";
 import { DraftId, useComposerDraftStore } from "../../composerDraftStore";
 import { useRightPanelStore } from "../../rightPanelStore";
@@ -440,4 +452,35 @@ it("lists a linked issue when the project root is not a repository", async () =>
   await expect
     .element(page.getByRole("link", { name: "Issue PROJ-7: Linked from a plain folder" }))
     .toBeInTheDocument();
+});
+
+it("shows the build resource lease the thread's worktree holds in the Workspace section", async () => {
+  using fixture = setup({
+    workspaceRoot: "/work/repo",
+    folder: "/work/repo-worktrees/autopilot-w5",
+  });
+  const base = makeAutopilotFixture();
+  state.autopilot = {
+    ...base,
+    resources: base.resources.map((resource) =>
+      resource.lease === null
+        ? resource
+        : { ...resource, lease: { ...resource.lease, purpose: "StoryForge test · autopilot-w5" } },
+    ),
+  };
+  try {
+    await using _screen = await render(<Panel fixture={fixture} />);
+    // Both fixture leases name the worktree, so the thread holds both, one row each.
+    const rows = page.getByRole("group", { name: /^Build resource / });
+    await expect.element(rows.first()).toBeVisible();
+    expect(rows.elements().map((row) => row.getAttribute("aria-label"))).toEqual([
+      "Build resource studio-buck-linux-2",
+      "Build resource studio-macos",
+    ]);
+    await expect
+      .element(page.getByRole("link", { name: /Using studio-macos/ }))
+      .toHaveAttribute("href", "/build-resources");
+  } finally {
+    state.autopilot = null;
+  }
 });

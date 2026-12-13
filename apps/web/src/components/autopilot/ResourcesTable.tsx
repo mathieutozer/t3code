@@ -1,17 +1,16 @@
 import {
   isReleasableLease,
-  leaseTimeLeft,
   resourceRows,
   type ResourceRow,
 } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot, PoolLease } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts";
 import { T, useGT } from "gt-react";
 
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { cn } from "../../lib/utils";
 import { Button } from "../ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
-import { CARD_CLASS, SectionHeading } from "./autopilotShared";
+import { CARD_CLASS, SectionHeading, useLeaseTimeLeft } from "./autopilotShared";
 
 const STATUS_TONE: Record<ResourceRow["status"], { dot: string; text: string }> = {
   "in-use": { dot: "bg-info", text: "text-info-foreground" },
@@ -44,14 +43,6 @@ function ResourceStatus({ row }: { readonly row: ResourceRow }) {
   );
 }
 
-function useTimeLeft(): (lease: PoolLease) => string {
-  const gt = useGT();
-  return (lease) => {
-    const { hours, minutes } = leaseTimeLeft(lease);
-    return hours === 0 ? gt`${{ minutes }} min left` : gt`${{ hours }} h ${{ minutes }} min left`;
-  };
-}
-
 const Empty = () => <span className="text-muted-foreground/60">–</span>;
 
 interface LeaseActions {
@@ -67,7 +58,7 @@ function ResourceLease({
   releaseLease,
   isReleasing,
 }: LeaseActions & { readonly row: ResourceRow }) {
-  const timeLeft = useTimeLeft();
+  const timeLeft = useLeaseTimeLeft();
   if (row.lease === null) return <Empty />;
   const lease = row.lease;
   return (

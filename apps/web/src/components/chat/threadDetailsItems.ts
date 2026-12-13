@@ -86,6 +86,8 @@ export function isDefaultThreadDetailsVisibility(visibility: ThreadDetailsVisibi
 export const THREAD_DETAILS_BLOCKS = [
   { id: "environment", group: "workspace", label: msg("Environment and worktree") },
   { id: "openIn", group: "workspace", label: msg("Open in editor") },
+  // Shown only while the thread holds a lease from the autopilot's resource pool.
+  { id: "buildResource", group: "workspace", label: msg("Build resource lease") },
   { id: "scripts", group: "workspace", label: msg("Project scripts") },
   { id: "branch", group: "versionControl", label: msg("Branch and pull request") },
   { id: "git", group: "versionControl", label: msg("Git actions") },

@@ -11395,6 +11395,7 @@
   "bc3eb65b3b8e1dd9": "Lignée",
   "ae019410a77801db": "Tâches de l’agent",
   "8adb8d5bf0dd8021": "Charge de la machine",
+  "eb828751b7641f69": "Bail de ressource de build",
   "65ffeb57c792abf4": "Lignée et discussions annexes",
   "be81ceabbb653b72": ["Modification de ", ["label"]],
   "42f51f3ddf0d05fa": ["Recherche web de ", ["label"]],
@@ -23684,6 +23685,26 @@
   "a6e1d478878588a5": "À suivre",
   "3db92e98a9a94a4e": "L’agent a posé une question et attend une réponse.",
   "ecacfbcaf8fba485": "Détail",
+  "4233606cd6959856": "Ouvrir les ressources de build",
+  "549ee2f53f15b979": ["Ressource de build ", ["resource"]],
+  "a40ffcff12501d20": "Détails du bail",
+  "1aa6c39205bc8e3e": ["+", ["count"]],
+  "e6531b817c56c9ed": [
+    "Utilise ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b6f2200440f215e9": "Libérer le bail",
+  "6c00b644d33993d9": [
+    "Détenu par ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6b36822296152aac": "Ressource de build utilisée :",
   "4854d3b038f74a2b": "Fil d’Ariane d’Autopilot",
   "4d74dc313121f998": "Lancer sur Mac Studio",
   "dd266643796b74db": [
@@ -23733,6 +23754,9 @@
   "537f433584d49e64": "Voies",
   "d90ced39613393c2": "En cours d’utilisation",
   "649ae71a167b27d1": [["hours"], " h ", ["minutes"], " min restantes"],
+  "33babeb93acaba43": "<1 min",
+  "ef28919913710984": [["minutes"], " min"],
+  "f257f826a15a5fd3": [["hours"], " h ", ["minutes"], " min"],
   "aa274544f2dbf37b": "En pause",
   "a035507b1e9cf74c": "Utilisé par",
   "ae8f4467eff58f6f": "Libérer",

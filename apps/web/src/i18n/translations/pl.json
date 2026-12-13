@@ -12341,6 +12341,7 @@
   "bc3eb65b3b8e1dd9": "Pochodzenie",
   "ae019410a77801db": "Zadania agenta",
   "8adb8d5bf0dd8021": "Obciążenie maszyny",
+  "eb828751b7641f69": "Dzierżawa zasobu kompilacji",
   "65ffeb57c792abf4": "Pochodzenie i czaty poboczne",
   "be81ceabbb653b72": ["Edytowanie ", ["label"]],
   "42f51f3ddf0d05fa": ["Wyszukiwanie ", ["label"], " w internecie"],
@@ -25221,6 +25222,26 @@
   "a6e1d478878588a5": "Następne",
   "3db92e98a9a94a4e": "Agent zadał pytanie i czeka na odpowiedź.",
   "ecacfbcaf8fba485": "Szczegóły",
+  "4233606cd6959856": "Otwórz zasoby kompilacji",
+  "549ee2f53f15b979": ["Zasób kompilacji ", ["resource"]],
+  "a40ffcff12501d20": "Szczegóły dzierżawy",
+  "1aa6c39205bc8e3e": ["+", ["count"]],
+  "e6531b817c56c9ed": [
+    "Używa ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b6f2200440f215e9": "Zwolnij dzierżawę",
+  "6c00b644d33993d9": [
+    "Zajęty przez ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6b36822296152aac": "Zasób kompilacji w użyciu:",
   "4854d3b038f74a2b": "Ścieżka nawigacji Autopilot",
   "4d74dc313121f998": "Uruchom na Mac Studio",
   "dd266643796b74db": [
@@ -25270,6 +25291,9 @@
   "537f433584d49e64": "Tory",
   "d90ced39613393c2": "W użyciu",
   "649ae71a167b27d1": ["zostało ", ["hours"], " godz. ", ["minutes"], " min"],
+  "33babeb93acaba43": "<1 min",
+  "ef28919913710984": [["minutes"], " min"],
+  "f257f826a15a5fd3": [["hours"], " godz. ", ["minutes"], " min"],
   "aa274544f2dbf37b": "Wstrzymane",
   "a035507b1e9cf74c": "Używane przez",
   "ae8f4467eff58f6f": "Zwolnij",

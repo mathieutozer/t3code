@@ -11358,6 +11358,7 @@
   "bc3eb65b3b8e1dd9": "Linhagem",
   "ae019410a77801db": "Tarefas do agente",
   "8adb8d5bf0dd8021": "Carga da máquina",
+  "eb828751b7641f69": "Reserva de recurso de build",
   "65ffeb57c792abf4": "Linhagem e conversas paralelas",
   "be81ceabbb653b72": ["Editando ", ["label"]],
   "42f51f3ddf0d05fa": ["Pesquisando ", ["label"], " na web"],
@@ -23585,6 +23586,26 @@
   "a6e1d478878588a5": "A seguir",
   "3db92e98a9a94a4e": "O agente fez uma pergunta e está aguardando uma resposta.",
   "ecacfbcaf8fba485": "Detalhe",
+  "4233606cd6959856": "Abrir recursos de build",
+  "549ee2f53f15b979": ["Recurso de build ", ["resource"]],
+  "a40ffcff12501d20": "Detalhes da reserva",
+  "1aa6c39205bc8e3e": ["+", ["count"]],
+  "e6531b817c56c9ed": [
+    "Usando ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b6f2200440f215e9": "Liberar reserva",
+  "6c00b644d33993d9": [
+    "Reservado por ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6b36822296152aac": "Recurso de build em uso:",
   "4854d3b038f74a2b": "Trilha de navegação do Autopilot",
   "4d74dc313121f998": "Iniciar no Mac Studio",
   "dd266643796b74db": [
@@ -23634,6 +23655,9 @@
   "537f433584d49e64": "Faixas",
   "d90ced39613393c2": "Em uso",
   "649ae71a167b27d1": ["restam ", ["hours"], " h ", ["minutes"], " min"],
+  "33babeb93acaba43": "<1 min",
+  "ef28919913710984": [["minutes"], " min"],
+  "f257f826a15a5fd3": [["hours"], " h ", ["minutes"], " min"],
   "aa274544f2dbf37b": "Pausada",
   "a035507b1e9cf74c": "Usado por",
   "ae8f4467eff58f6f": "Liberar",

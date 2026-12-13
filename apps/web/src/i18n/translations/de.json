@@ -11453,6 +11453,7 @@
   "bc3eb65b3b8e1dd9": "Abstammung",
   "ae019410a77801db": "Aufgaben des Agenten",
   "8adb8d5bf0dd8021": "Rechnerauslastung",
+  "eb828751b7641f69": "Build-Ressourcen-Lease",
   "65ffeb57c792abf4": "Herkunft und Nebenchats",
   "be81ceabbb653b72": ["Bearbeitet ", ["label"]],
   "42f51f3ddf0d05fa": ["Sucht im Web nach ", ["label"]],
@@ -23647,6 +23648,26 @@
   "a6e1d478878588a5": "Als Nächstes",
   "3db92e98a9a94a4e": "Der Agent hat eine Frage gestellt und wartet auf eine Antwort.",
   "ecacfbcaf8fba485": "Detail",
+  "4233606cd6959856": "Build-Ressourcen öffnen",
+  "549ee2f53f15b979": ["Build-Ressource ", ["resource"]],
+  "a40ffcff12501d20": "Lease-Details",
+  "1aa6c39205bc8e3e": ["+", ["count"]],
+  "e6531b817c56c9ed": [
+    "Nutzt ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b6f2200440f215e9": "Lease freigeben",
+  "6c00b644d33993d9": [
+    "Gehalten von ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6b36822296152aac": "Build-Ressource in Benutzung:",
   "4854d3b038f74a2b": "Autopilot-Brotkrümelnavigation",
   "4d74dc313121f998": "Auf Mac Studio starten",
   "dd266643796b74db": [
@@ -23696,6 +23717,9 @@
   "537f433584d49e64": "Spuren",
   "d90ced39613393c2": "In Verwendung",
   "649ae71a167b27d1": ["noch ", ["hours"], " Std. ", ["minutes"], " Min."],
+  "33babeb93acaba43": "<1 Min.",
+  "ef28919913710984": [["minutes"], " Min."],
+  "f257f826a15a5fd3": [["hours"], " Std. ", ["minutes"], " Min."],
   "aa274544f2dbf37b": "Pausiert",
   "a035507b1e9cf74c": "Verwendet von",
   "ae8f4467eff58f6f": "Freigeben",

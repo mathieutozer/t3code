@@ -11157,6 +11157,7 @@
   "bc3eb65b3b8e1dd9": "Lineage",
   "ae019410a77801db": "Agent tasks",
   "8adb8d5bf0dd8021": "Machine load",
+  "eb828751b7641f69": "Build resource lease",
   "65ffeb57c792abf4": "Lineage and side chats",
   "be81ceabbb653b72": ["Editing ", ["label"]],
   "42f51f3ddf0d05fa": ["Searching the web for ", ["label"]],
@@ -23277,6 +23278,26 @@
   "a6e1d478878588a5": "Up next",
   "3db92e98a9a94a4e": "The agent asked a question and is waiting for an answer.",
   "ecacfbcaf8fba485": "Detail",
+  "4233606cd6959856": "Open Build resources",
+  "549ee2f53f15b979": ["Build resource ", ["resource"]],
+  "a40ffcff12501d20": "Lease details",
+  "1aa6c39205bc8e3e": ["+", ["count"]],
+  "e6531b817c56c9ed": [
+    "Using ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b6f2200440f215e9": "Release lease",
+  "6c00b644d33993d9": [
+    "Held by ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "6b36822296152aac": "Build resource in use:",
   "4854d3b038f74a2b": "Autopilot breadcrumb",
   "4d74dc313121f998": "Launch on Mac Studio",
   "dd266643796b74db": [
@@ -23326,6 +23347,9 @@
   "537f433584d49e64": "Lanes",
   "d90ced39613393c2": "In use",
   "649ae71a167b27d1": [["hours"], " h ", ["minutes"], " min left"],
+  "33babeb93acaba43": "<1 min",
+  "ef28919913710984": [["minutes"], " min"],
+  "f257f826a15a5fd3": [["hours"], " h ", ["minutes"], " min"],
   "aa274544f2dbf37b": "Paused",
   "a035507b1e9cf74c": "Used by",
   "ae8f4467eff58f6f": "Release",
