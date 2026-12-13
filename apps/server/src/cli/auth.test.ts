@@ -7,6 +7,7 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as TestConsole from "effect/testing/TestConsole";
 import { Command } from "effect/cli";
+import { FetchHttpClient } from "effect/http";
 
 import { cli } from "../binCli.ts";
 
@@ -15,7 +16,13 @@ const runCli = (args: ReadonlyArray<string>) => Command.runWith(cli, { version: 
 const provideCliTestLayers = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
   Effect.provide(
     effect,
-    Layer.mergeAll(NodeServices.layer, NodeCrypto.layer, NetService.layer, TestConsole.layer),
+    Layer.mergeAll(
+      NodeServices.layer,
+      NodeCrypto.layer,
+      NetService.layer,
+      FetchHttpClient.layer,
+      TestConsole.layer,
+    ),
   );
 
 const makeBaseDir = Effect.gen(function* () {
