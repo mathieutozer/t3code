@@ -451,9 +451,9 @@ export function autopilotPullRequestState(pull: AutopilotPullRequest): Autopilot
 }
 
 /** How long after its 05:30 start the daily may take before a missing run counts as missed. */
-export const AUTOPILOT_DAILY_GRACE_MS = 3 * 60 * 60 * 1000;
+const AUTOPILOT_DAILY_GRACE_MS = 3 * 60 * 60 * 1000;
 /** A daily log written to this recently means the daily is running now. */
-export const AUTOPILOT_DAILY_ACTIVE_MS = 15 * 60 * 1000;
+const AUTOPILOT_DAILY_ACTIVE_MS = 15 * 60 * 1000;
 
 /**
  * Where today's daily stands: `ran` (the last run is from after today's start), `running` (no

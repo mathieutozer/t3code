@@ -556,7 +556,7 @@ export function dailyCard(snapshot: AutopilotSnapshot, now: DateTime.Utc): Daily
 }
 
 /** The Fly app the daily deploys Merrimo web to. */
-export const MERRIMO_WEB_APP = "merrimo-app-preview";
+const MERRIMO_WEB_APP = "merrimo-app-preview";
 
 export interface DeployRow {
   readonly name: string;
@@ -611,11 +611,10 @@ export function timeSince(
 }
 
 /** A nightly run older than this is stale: the 03:00 run of the day after did not report. */
-export const NIGHTLY_STALE_MS = 30 * HOUR_MS;
+const NIGHTLY_STALE_MS = 30 * HOUR_MS;
 
 /** Trippy's pull requests, which nightly breaks link to. */
-export const trippyPullRequestUrl = (pr: number) =>
-  `https://github.com/mathieutozer/Trippy/pull/${pr}`;
+const trippyPullRequestUrl = (pr: number) => `https://github.com/mathieutozer/Trippy/pull/${pr}`;
 
 export interface NightlyCard {
   readonly green: boolean;
@@ -699,7 +698,7 @@ export function pullRequestRows(snapshot: AutopilotSnapshot): PullRequestRow[] {
 }
 
 /** The reviewer's log going quiet this long is a warning: it writes on every 5-minute run. */
-export const REVIEWER_QUIET_MS = 20 * MINUTE_MS;
+const REVIEWER_QUIET_MS = 20 * MINUTE_MS;
 
 export interface ReviewerHealth {
   /** alert: launchd does not have the job, or its last run failed; warning: its log is quiet. */
@@ -791,7 +790,7 @@ export function memoryBars(snapshot: AutopilotSnapshot): MemoryBar[] {
 }
 
 /** The doctor's watchdog writes every minute; a file older than this means it is not running. */
-export const DOCTOR_STALE_MS = 10 * MINUTE_MS;
+const DOCTOR_STALE_MS = 10 * MINUTE_MS;
 
 export interface DoctorCard {
   /**

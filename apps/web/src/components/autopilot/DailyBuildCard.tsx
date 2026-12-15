@@ -34,7 +34,7 @@ function StepLabel({ step }: { readonly step: DailyStepRow }) {
 }
 
 /** The status word the daily wrote, in words when it is a known one. */
-export function DailyStepStatus({ step }: { readonly step: DailyStepRow }) {
+function DailyStepStatus({ step }: { readonly step: DailyStepRow }) {
   const variant = step.ok === true ? "success" : step.ok === false ? "error" : "outline";
   const label =
     step.status === "published" ? (

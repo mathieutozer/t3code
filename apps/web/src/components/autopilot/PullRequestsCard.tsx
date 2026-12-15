@@ -16,7 +16,7 @@ const VERDICT_EMOJI: Record<NonNullable<PullRequestRow["verdict"]>, string> = {
   red: "🔴",
 };
 
-export function PullRequestState({ row }: { readonly row: PullRequestRow }) {
+function PullRequestState({ row }: { readonly row: PullRequestRow }) {
   switch (row.state) {
     case "ready":
       return (
