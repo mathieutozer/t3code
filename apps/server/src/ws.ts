@@ -4727,6 +4727,7 @@ export const layerWsRpc = (
           autopilotActions.releaseLease(leaseId).pipe(Effect.as({})),
         [WS_METHODS.autopilotReleaseLane]: ({ worker }) =>
           autopilotActions.releaseLane(worker).pipe(Effect.as({})),
+        [WS_METHODS.autopilotReadDailyLogs]: () => autopilotSource.dailyLogs,
       });
       const splitHandlers: Pick<typeof handlers, SplitWsRpc["_tag"]> = handlers;
       const otherHandlers: Pick<typeof handlers, Exclude<ServerWsRpc, SplitWsRpc>["_tag"]> =

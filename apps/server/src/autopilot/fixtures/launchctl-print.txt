@@ -1,0 +1,69 @@
+gui/501/com.user.pr-reviewer = {
+	active count = 0
+	path = /Users/me/Library/LaunchAgents/com.user.pr-reviewer.plist
+	type = LaunchAgent
+	state = not running
+
+	program = /usr/bin/env
+	arguments = {
+		/usr/bin/env
+		python3
+		/Users/me/code/Trippy/bin/pr-reviewer.py
+		--repo
+		mathieutozer/Trippy
+	}
+
+	working directory = /Users/me/code/Trippy
+
+	stdout path = /Users/me/Library/Logs/pr-reviewer.stdout.log
+	stderr path = /Users/me/Library/Logs/pr-reviewer.stderr.log
+	inherited environment = {
+	}
+
+	default environment = {
+		PATH => /usr/bin:/bin:/usr/sbin:/sbin
+	}
+
+	environment = {
+		OSLogRateLimit => 64
+		PATH => /opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/Users/me/.local/bin
+		HOME => /Users/me
+		XPC_SERVICE_NAME => com.user.pr-reviewer
+	}
+
+	domain = gui/501 [100028]
+	asid = 100028
+	minimum runtime = 10
+	exit timeout = 5
+	runs = 2312
+	last exit code = 0
+
+	resource coalition = {
+		ID = 673279
+		type = resource
+		state = active
+		active count = 1
+		name = com.user.pr-reviewer
+	}
+
+	jetsam coalition = {
+		ID = 673280
+		type = jetsam
+		state = active
+		active count = 1
+		name = com.user.pr-reviewer
+	}
+
+	spawn type = daemon (3)
+	jetsam priority = 40
+	jetsam memory limit (active) = (unlimited)
+	jetsam memory limit (inactive) = (unlimited)
+	jetsamproperties category = daemon
+	jetsam thread limit = 32
+	cpumon = default
+	run interval = 300 seconds
+	job state = exited
+	sanitizer flags = 0x0
+
+	properties = runatload | inferred program
+}
