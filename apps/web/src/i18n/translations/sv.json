@@ -23543,5 +23543,176 @@
       "i": 1,
       "v": "v"
     }
-  ]
+  ],
+  "630cdae26e143a84": "Mac-version",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Webb",
+  "8e8f6b148c6912e3": "Publicerad",
+  "c74f9ecaddbcbed1": "Misslyckades",
+  "53db303f6ace991d": "Hoppades över",
+  "a2bf3d98756d0302": "Driftsatt",
+  "ff3b7abd888d508f": "Några steg misslyckades",
+  "adaf543429ac577d": "Allt publicerat",
+  "206cdd06651444bd": "Körs",
+  "cfe631b435782fc4": "Har inte körts i dag än",
+  "f88fd2d3907e907f": "Kördes inte i dag",
+  "722768bdaa8d1f4e": "Läser loggarna…",
+  "af7e1237bd234097": "Tom eller saknas.",
+  "fe92b2bba9ab9032": [
+    "senaste körning ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "fdb5ccb59d17cbce": "Daglig build",
+  "c77841b3bdbe5f11": "Ingen daglig build har körts än.",
+  "bcc4e1451d308418": "Den dagliga builden kördes inte i dag",
+  "f8873aafff3eb757": "Den startar 05:30 på Studio. Den senaste körningen nedan är från en tidigare dag.",
+  "3acb3ded546dd009": [
+    "Version ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "cc1b01739c39bc0f": "Dölj loggar",
+  "a2814ff65113a20e": "Visa loggar",
+  "9fcccfd35041c35d": "Driftsatt",
+  "f294f2062fd3fbc7": "Pausad",
+  "930b6af04b4acf4f": "Väntar",
+  "a0f52f1aed8b08f2": "i fas med main",
+  "46c39df46530cda5": [
+    "main ligger ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "commit",
+          "other": "commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "före"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Hålls tillbaka: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "a4b0cbe7c6f17187": "Driftsättningar",
+  "131aff7a651ec595": "Inga Fly-appar att visa.",
+  "1ee0912d594fa8e8": [
+    "kontrollerad ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "Watchdog körs inte",
+  "d4a3ef74c6b56b76": [
+    "Senaste kontrollen var ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "75dfc957dfa56267": "Watchdog har inte skrivit någon kontroll än.",
+  "a46e8c8722669f88": "Allt är bra",
+  "b1ce6149856a7fd3": "Väntar på dig",
+  "f7f2a09cc6929711": "Mätningar av ledigt minne",
+  "0321f6db71458685": [["at"], " · ", ["free"], " % ledigt"],
+  "0c8e6cc998cd9c7e": [["at"], " · ", ["free"], " % ledigt · komprimerat ", ["compressor"], " GiB"],
+  "8cba1bfc1f584847": ["Lågt ", ["at"], " · ", ["free"], " % ledigt"],
+  "8d560788df91b5e7": [
+    ["count"],
+    " mätningar från ",
+    ["from"],
+    " till ",
+    ["to"],
+    ". Lägst ",
+    ["min"],
+    " % ledigt kl. ",
+    ["minAt"],
+    "."
+  ],
+  "da11d64b3b6a729a": [["free"], " %"],
+  "5c0d6cfae1721c24": [["compressor"], " GiB"],
+  "1893c3d0a2e5eab5": "Studios minne · senaste 24 h",
+  "d6c415b16b2a9f56": "ledigt minne, från minnessamplaren",
+  "0d1d8bd7c617724d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " % ledigt"
+  ],
+  "93639f7cf14f2f3c": "komprimerat",
+  "4b93de033c9fb3df": "Mätningar av Studios minne",
+  "610cf4f4414c18f6": "Ledigt minne",
+  "17df806c6d1af744": "Komprimerat",
+  "a4b43eb3000264e7": "saknas",
+  "64e0527f49d86797": "Studios minne",
+  "3318987ced27b5a4": "Ledigt",
+  "6fdf8931de8ed56c": "Komprimerat",
+  "cac17842a093f777": "Använd swap",
+  "5513b9da561fd9f8": "Processer som använder mest minne",
+  "77616fd9f5f24e40": "Process",
+  "79e71735aee7b78a": "Minne",
+  "8c5810a6d188ca61": [
+    "klar ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "16f840e05def9826": "Nattliga tester",
+  "efc6fd3089106de0": "Ingen nattlig körning har rapporterat än.",
+  "b4874c5b88ef7b4f": "Grön",
+  "892c7b2956050629": "Röd",
+  "12bb07dc18e6c9e2": "Inaktuell",
+  "5effc24cd8a2d6e0": "Orsakad av",
+  "49f1515c37895448": [["open"], " öppna · ", ["ready"], " redo"],
+  "b18e3e588eda37c4": "Godkänd",
+  "ec608b7d208635e8": "Godkänd med kommentarer",
+  "1dec423f2554b056": "Redo",
+  "c1ed98b17baaac65": "Behöver åtgärdas",
+  "9c8e2e9b01eb1b89": "Väntar på granskning",
+  "85dd539bf0cc57a4": "Granskaren är inte laddad i launchd",
+  "82560cfa89639c22": [
+    "Granskaren avslutades senast med ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "Granskaren har ingen logg än",
+  "561663f1c4090273": [
+    "Granskarens logg skrevs för ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " min sedan"
+  ],
+  "dda90c94ea6b854d": "Inga öppna pull requests.",
+  "33ca03a509b01b67": "Utkast",
+  "b724545cdb31aeef": ["för ", ["value"], " min sedan"],
+  "03a357535079710a": ["för ", ["value"], " h sedan"],
+  "64988322a5961166": ["för ", ["value"], " d sedan"],
+  "ada3695b38b775cd": "Mindre",
+  "3d851c1f89946789": "Mer"
 }

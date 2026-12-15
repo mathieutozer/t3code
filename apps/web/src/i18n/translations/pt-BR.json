@@ -23710,5 +23710,176 @@
       "i": 1,
       "v": "v"
     }
-  ]
+  ],
+  "630cdae26e143a84": "Versão para Mac",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Web",
+  "8e8f6b148c6912e3": "Publicado",
+  "c74f9ecaddbcbed1": "Falhou",
+  "53db303f6ace991d": "Ignorado",
+  "a2bf3d98756d0302": "Implantado",
+  "ff3b7abd888d508f": "Algumas etapas falharam",
+  "adaf543429ac577d": "Tudo publicado",
+  "206cdd06651444bd": "Em execução",
+  "cfe631b435782fc4": "Ainda não rodou hoje",
+  "f88fd2d3907e907f": "Não rodou hoje",
+  "722768bdaa8d1f4e": "Lendo os logs…",
+  "af7e1237bd234097": "Vazio ou ausente.",
+  "fe92b2bba9ab9032": [
+    "última execução ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "fdb5ccb59d17cbce": "Build diário",
+  "c77841b3bdbe5f11": "Nenhum build diário rodou ainda.",
+  "bcc4e1451d308418": "O build diário não rodou hoje",
+  "f8873aafff3eb757": "Ele começa às 05:30 no Studio. A última execução abaixo é de um dia anterior.",
+  "3acb3ded546dd009": [
+    "Versão ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "cc1b01739c39bc0f": "Ocultar logs",
+  "a2814ff65113a20e": "Mostrar logs",
+  "9fcccfd35041c35d": "Implantado",
+  "f294f2062fd3fbc7": "Suspensa",
+  "930b6af04b4acf4f": "Pendente",
+  "a0f52f1aed8b08f2": "atualizado com a main",
+  "46c39df46530cda5": [
+    "main está ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "commit",
+          "other": "commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "à frente"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Retido: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "a4b0cbe7c6f17187": "Implantações",
+  "131aff7a651ec595": "Nenhum app do Fly para mostrar.",
+  "1ee0912d594fa8e8": [
+    "verificado ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "O watchdog não está rodando",
+  "d4a3ef74c6b56b76": [
+    "A última verificação foi às ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "75dfc957dfa56267": "O watchdog ainda não registrou nenhuma verificação.",
+  "a46e8c8722669f88": "Tudo certo",
+  "b1ce6149856a7fd3": "Aguardando você",
+  "f7f2a09cc6929711": "Leituras de memória livre",
+  "0321f6db71458685": [["at"], " · ", ["free"], "% livre"],
+  "0c8e6cc998cd9c7e": [["at"], " · ", ["free"], "% livre · compressor ", ["compressor"], " GiB"],
+  "8cba1bfc1f584847": ["Baixo ", ["at"], " · ", ["free"], "% livre"],
+  "8d560788df91b5e7": [
+    ["count"],
+    " leituras de ",
+    ["from"],
+    " a ",
+    ["to"],
+    ". Mínimo de ",
+    ["min"],
+    "% livre às ",
+    ["minAt"],
+    "."
+  ],
+  "da11d64b3b6a729a": [["free"], "%"],
+  "5c0d6cfae1721c24": [["compressor"], " GiB"],
+  "1893c3d0a2e5eab5": "Memória do Studio · últimas 24 h",
+  "d6c415b16b2a9f56": "memória livre, do amostrador de memória",
+  "0d1d8bd7c617724d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "% livre"
+  ],
+  "93639f7cf14f2f3c": "compressor",
+  "4b93de033c9fb3df": "Leituras de memória do Studio",
+  "610cf4f4414c18f6": "Memória livre",
+  "17df806c6d1af744": "Compressor",
+  "a4b43eb3000264e7": "n/d",
+  "64e0527f49d86797": "Memória do Studio",
+  "3318987ced27b5a4": "Livre",
+  "6fdf8931de8ed56c": "Compressor",
+  "cac17842a093f777": "Swap usado",
+  "5513b9da561fd9f8": "Processos que mais usam memória",
+  "77616fd9f5f24e40": "Processo",
+  "79e71735aee7b78a": "Memória",
+  "8c5810a6d188ca61": [
+    "terminou ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "16f840e05def9826": "Testes noturnos",
+  "efc6fd3089106de0": "Nenhuma execução noturna informou resultados ainda.",
+  "b4874c5b88ef7b4f": "Verde",
+  "892c7b2956050629": "Vermelho",
+  "12bb07dc18e6c9e2": "Desatualizado",
+  "5effc24cd8a2d6e0": "Causado por",
+  "49f1515c37895448": [["open"], " abertos · ", ["ready"], " prontos"],
+  "b18e3e588eda37c4": "Aprovado",
+  "ec608b7d208635e8": "Aprovado com comentários",
+  "1dec423f2554b056": "Pronto",
+  "c1ed98b17baaac65": "Precisa de correções",
+  "9c8e2e9b01eb1b89": "Aguardando revisão",
+  "85dd539bf0cc57a4": "O revisor não está carregado no launchd",
+  "82560cfa89639c22": [
+    "O revisor saiu por último com ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "O revisor ainda não tem log",
+  "561663f1c4090273": [
+    "Log do revisor gravado há ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " min"
+  ],
+  "dda90c94ea6b854d": "Nenhum pull request aberto.",
+  "33ca03a509b01b67": "Rascunho",
+  "b724545cdb31aeef": ["há ", ["value"], " min"],
+  "03a357535079710a": ["há ", ["value"], " h"],
+  "64988322a5961166": ["há ", ["value"], " d"],
+  "ada3695b38b775cd": "Menos",
+  "3d851c1f89946789": "Mais"
 }

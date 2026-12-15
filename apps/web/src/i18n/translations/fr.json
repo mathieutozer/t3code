@@ -23809,5 +23809,176 @@
       "i": 1,
       "v": "v"
     }
-  ]
+  ],
+  "630cdae26e143a84": "Version Mac",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Web",
+  "8e8f6b148c6912e3": "Publié",
+  "c74f9ecaddbcbed1": "Échec",
+  "53db303f6ace991d": "Ignoré",
+  "a2bf3d98756d0302": "Déployé",
+  "ff3b7abd888d508f": "Certaines étapes ont échoué",
+  "adaf543429ac577d": "Tout est publié",
+  "206cdd06651444bd": "En cours",
+  "cfe631b435782fc4": "Pas encore lancé aujourd'hui",
+  "f88fd2d3907e907f": "Pas lancé aujourd'hui",
+  "722768bdaa8d1f4e": "Lecture des journaux…",
+  "af7e1237bd234097": "Vide ou absent.",
+  "fe92b2bba9ab9032": [
+    "dernière exécution ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "fdb5ccb59d17cbce": "Build quotidien",
+  "c77841b3bdbe5f11": "Aucun build quotidien n'a encore été lancé.",
+  "bcc4e1451d308418": "Le build quotidien n'a pas été lancé aujourd'hui",
+  "f8873aafff3eb757": "Il démarre à 05:30 sur le Studio. La dernière exécution ci-dessous date d'un jour précédent.",
+  "3acb3ded546dd009": [
+    "Version ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "cc1b01739c39bc0f": "Masquer les journaux",
+  "a2814ff65113a20e": "Afficher les journaux",
+  "9fcccfd35041c35d": "Déployé",
+  "f294f2062fd3fbc7": "Suspendue",
+  "930b6af04b4acf4f": "En attente",
+  "a0f52f1aed8b08f2": "à jour avec main",
+  "46c39df46530cda5": [
+    "main a ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "commit",
+          "other": "commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "d'avance"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Retenu : ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "a4b0cbe7c6f17187": "Déploiements",
+  "131aff7a651ec595": "Aucune app Fly à afficher.",
+  "1ee0912d594fa8e8": [
+    "vérifié ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "Le watchdog ne tourne pas",
+  "d4a3ef74c6b56b76": [
+    "Sa dernière vérification date de ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "."
+  ],
+  "75dfc957dfa56267": "Le watchdog n'a encore écrit aucune vérification.",
+  "a46e8c8722669f88": "Tout va bien",
+  "b1ce6149856a7fd3": "Vous attendent",
+  "f7f2a09cc6929711": "Relevés de mémoire libre",
+  "0321f6db71458685": [["at"], " · ", ["free"], " % libre"],
+  "0c8e6cc998cd9c7e": [["at"], " · ", ["free"], " % libre · compresseur ", ["compressor"], " GiB"],
+  "8cba1bfc1f584847": ["Faible ", ["at"], " · ", ["free"], " % libre"],
+  "8d560788df91b5e7": [
+    ["count"],
+    " relevés de ",
+    ["from"],
+    " à ",
+    ["to"],
+    ". Minimum ",
+    ["min"],
+    " % libre à ",
+    ["minAt"],
+    "."
+  ],
+  "da11d64b3b6a729a": [["free"], " %"],
+  "5c0d6cfae1721c24": [["compressor"], " GiB"],
+  "1893c3d0a2e5eab5": "Mémoire du Studio · dernières 24 h",
+  "d6c415b16b2a9f56": "mémoire libre, d'après l'échantillonneur de mémoire",
+  "0d1d8bd7c617724d": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " % libre"
+  ],
+  "93639f7cf14f2f3c": "compresseur",
+  "4b93de033c9fb3df": "Relevés de mémoire du Studio",
+  "610cf4f4414c18f6": "Mémoire libre",
+  "17df806c6d1af744": "Compresseur",
+  "a4b43eb3000264e7": "n/d",
+  "64e0527f49d86797": "Mémoire du Studio",
+  "3318987ced27b5a4": "Libre",
+  "6fdf8931de8ed56c": "Compresseur",
+  "cac17842a093f777": "Swap utilisé",
+  "5513b9da561fd9f8": "Processus qui utilisent le plus de mémoire",
+  "77616fd9f5f24e40": "Processus",
+  "79e71735aee7b78a": "Mémoire",
+  "8c5810a6d188ca61": [
+    "terminé ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "16f840e05def9826": "Tests nocturnes",
+  "efc6fd3089106de0": "Aucune exécution nocturne n'a encore rendu compte.",
+  "b4874c5b88ef7b4f": "Vert",
+  "892c7b2956050629": "Rouge",
+  "12bb07dc18e6c9e2": "Obsolète",
+  "5effc24cd8a2d6e0": "Causé par",
+  "49f1515c37895448": [["open"], " ouvertes · ", ["ready"], " prêtes"],
+  "b18e3e588eda37c4": "Approuvé",
+  "ec608b7d208635e8": "Approuvé avec commentaires",
+  "1dec423f2554b056": "Prêt",
+  "c1ed98b17baaac65": "Corrections nécessaires",
+  "9c8e2e9b01eb1b89": "En attente de revue",
+  "85dd539bf0cc57a4": "Le relecteur n'est pas chargé dans launchd",
+  "82560cfa89639c22": [
+    "Le relecteur s'est terminé avec ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "Le relecteur n'a pas encore de journal",
+  "561663f1c4090273": [
+    "Journal du relecteur écrit il y a ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " min"
+  ],
+  "dda90c94ea6b854d": "Aucune pull request ouverte.",
+  "33ca03a509b01b67": "Brouillon",
+  "b724545cdb31aeef": ["il y a ", ["value"], " min"],
+  "03a357535079710a": ["il y a ", ["value"], " h"],
+  "64988322a5961166": ["il y a ", ["value"], " j"],
+  "ada3695b38b775cd": "Moins",
+  "3d851c1f89946789": "Plus"
 }
