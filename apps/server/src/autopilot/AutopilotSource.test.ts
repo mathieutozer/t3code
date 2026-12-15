@@ -344,6 +344,10 @@ describe("AutopilotSource", () => {
           `git --no-optional-locks -C ${harness.paths.trippyCheckout} rev-list --count dafd3ea06cb8e2b1950ca97b1e76f79404d25b9e..origin/main`,
         ]);
         expect(calls).toContain("launchctl print gui/501/com.user.pr-reviewer");
+        // 40 pull requests keep the query under GitHub's 500,000-node limit; 100 went over it.
+        expect(calls).toContain(
+          "gh pr list -R mathieutozer/Trippy --state open --limit 40 --json number,title,headRefName,headRefOid,isDraft,url,commits,reviews",
+        );
         // The logs are read only when asked for.
         expect(calls.some((call) => call.startsWith(`tail -n 40`))).toBe(false);
         expect(yield* source.dailyLogs).toEqual({

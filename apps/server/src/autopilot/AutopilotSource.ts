@@ -122,6 +122,9 @@ const LAUNCHCTL = "/bin/launchctl";
 // `fly` and `gh` go over the network; they get the longer limit actions get.
 const NETWORK_TIMEOUT = Duration.seconds(30);
 const TRIPPY_REPO = "mathieutozer/Trippy";
+// GitHub refuses a query that could reach 500,000 nodes, and each pull request's commits and
+// their authors count 100 × 100: 40 pull requests stay under it. gh lists the newest first.
+const PR_LIMIT = 40;
 const REVIEWER_JOB = "com.user.pr-reviewer";
 const DAILY_LOG_LINES = 40;
 // The sampler writes a line a minute; this covers a day plus the process lists low samples add.
@@ -586,7 +589,7 @@ const make = Effect.gen(function* () {
               "--state",
               "open",
               "--limit",
-              "100",
+              String(PR_LIMIT),
               "--json",
               "number,title,headRefName,headRefOid,isDraft,url,commits,reviews",
             ],
