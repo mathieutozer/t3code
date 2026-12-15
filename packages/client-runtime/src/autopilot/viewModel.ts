@@ -560,9 +560,11 @@ const MERRIMO_WEB_APP = "merrimo-app-preview";
 
 export interface DeployRow {
   readonly name: string;
+  /**
+   * Fly's status. `suspended` means no machine is running: Fly stops an idle app's machines and
+   * starts one on the next request, so it isn't a fault (the cards call it "Asleep").
+   */
   readonly status: string;
-  /** Suspended apps are listed last and dimmed. */
-  readonly suspended: boolean;
   readonly deployedAt: DateTime.Utc | null;
   /** For the Merrimo web app: the deployed commit, how far main is ahead, and any hold. */
   readonly web: {
@@ -573,7 +575,7 @@ export interface DeployRow {
   } | null;
 }
 
-/** Deployed apps first, newest deploy first; suspended ones last. */
+/** Newest deploy first. */
 export function deployRows(snapshot: AutopilotSnapshot): DeployRow[] {
   const webStep = snapshot.daily?.steps.find((step) => step.id === "web") ?? null;
   const heldBack =
@@ -583,19 +585,13 @@ export function deployRows(snapshot: AutopilotSnapshot): DeployRow[] {
     .map((app) => ({
       name: app.name,
       status: app.status,
-      suspended: app.status === "suspended",
       deployedAt: app.deployedAt,
       web:
         app.name === MERRIMO_WEB_APP && (web !== null || heldBack !== null)
           ? { sha: web?.sha ?? "", behind: web?.behind ?? null, heldBack }
           : null,
     }))
-    .sort(
-      (a, b) =>
-        Number(a.suspended) - Number(b.suspended) ||
-        millis(b.deployedAt) - millis(a.deployedAt) ||
-        a.name.localeCompare(b.name),
-    );
+    .sort((a, b) => millis(b.deployedAt) - millis(a.deployedAt) || a.name.localeCompare(b.name));
 }
 
 /** How long ago `at` was, in whole minutes, hours or days; null when `at` is unknown. */

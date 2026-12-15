@@ -22,9 +22,12 @@ function DeployStatus({ row }: { readonly row: DeployRow }) {
         </Badge>
       );
     case "suspended":
+      // No machine running: Fly stopped the idle app and starts it on the next request.
       return (
         <Badge variant="outline">
-          <T context="Fly app status">Suspended</T>
+          <T context="Fly app status: no machine is running; Fly starts one on the next request">
+            Asleep
+          </T>
         </Badge>
       );
     case "pending":
@@ -102,13 +105,7 @@ export function DeploysCard({ snapshot }: { readonly snapshot: AutopilotSnapshot
           {rows.map((row) => {
             const ago = timeAgo(row.deployedAt, now);
             return (
-              <li
-                key={row.name}
-                className={cn(
-                  "flex flex-col gap-1 px-3.5 py-2 text-xs",
-                  row.suspended && "opacity-60",
-                )}
-              >
+              <li key={row.name} className="flex flex-col gap-1 px-3.5 py-2 text-xs">
                 <div className="flex items-center gap-3">
                   <span className="min-w-0 flex-1 truncate font-mono">{row.name}</span>
                   <DeployStatus row={row} />

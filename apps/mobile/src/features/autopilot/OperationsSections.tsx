@@ -536,13 +536,7 @@ export function DeploysSection(props: { readonly snapshot: AutopilotSnapshot }) 
             const ago = timeAgo(row.deployedAt, now);
             const behind = row.web?.behind ?? null;
             return (
-              <View
-                key={row.name}
-                className={cn(
-                  "gap-1 border-b border-separator px-4 py-2.5",
-                  row.suspended && "opacity-60",
-                )}
-              >
+              <View key={row.name} className="gap-1 border-b border-separator px-4 py-2.5">
                 <View className="flex-row items-center gap-3">
                   <Text
                     className="min-w-0 flex-1 font-mono text-sm text-foreground"
@@ -555,7 +549,10 @@ export function DeploysSection(props: { readonly snapshot: AutopilotSnapshot }) 
                       row.status === "deployed"
                         ? gt({ context: "Fly app status" })`Deployed`
                         : row.status === "suspended"
-                          ? gt({ context: "Fly app status" })`Suspended`
+                          ? gt({
+                              context:
+                                "Fly app status: no machine is running; Fly starts one on the next request",
+                            })`Asleep`
                           : row.status === "pending"
                             ? gt({ context: "Fly app status" })`Pending`
                             : row.status,

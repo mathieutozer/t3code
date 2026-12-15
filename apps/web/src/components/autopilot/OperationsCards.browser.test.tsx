@@ -48,7 +48,7 @@ describe("operations cards", () => {
     );
   });
 
-  it("deploys put suspended apps last and say why the web deploy is held back", async () => {
+  it("deploys list the newest first, call an idle app asleep and say why the web deploy is held back", async () => {
     await using screen = await render(<DeploysCard snapshot={makeAutopilotFixture()} />);
     const list = screen.getByRole("list");
     await expect.element(list).toBeVisible();
@@ -64,7 +64,7 @@ describe("operations cards", () => {
     expect(rows[1]).toContain(
       "Held back: browser smoke (exit 1); engine tests failed: native Medium choices",
     );
-    expect(rows[2]).toContain("Suspended");
+    expect(rows[2]).toContain("Asleep");
   });
 
   it("nightly shows the failure's module and links the breaking PR", async () => {

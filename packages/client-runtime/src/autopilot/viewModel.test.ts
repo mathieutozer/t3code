@@ -481,12 +481,12 @@ describe("operations cards", () => {
     expect(dailyCard({ ...nextDay, daily: null }, at("2026-12-09T19:31:00Z"))).toBeNull();
   });
 
-  it("deployRows lists deployed apps first and says why the web deploy is held", () => {
+  it("deployRows lists the newest deploy first and says why the web deploy is held", () => {
     const rows = deployRows(makeAutopilotFixture());
-    expect(rows.map((row) => [row.name, row.suspended])).toEqual([
-      ["merrimo-web", false],
-      ["merrimo-app-preview", false],
-      ["tozer-trips-web", true],
+    expect(rows.map((row) => [row.name, row.status])).toEqual([
+      ["merrimo-web", "deployed"],
+      ["merrimo-app-preview", "deployed"],
+      ["tozer-trips-web", "suspended"],
     ]);
     expect(rows[1]?.web).toEqual({
       sha: "dafd3ea06cb8e2b1950ca97b1e76f79404d25b9e",
