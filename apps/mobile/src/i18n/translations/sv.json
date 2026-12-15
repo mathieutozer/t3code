@@ -14149,5 +14149,101 @@
   "e363c3b6e61fff8b": ["Pull request ", ["number"]],
   "f9ee8be14a3ebcd7": "Autopilot",
   "01cbe965da420581": "Arbetar",
-  "4253b6d6d828cbd2": "Starta bygget på Mac Studio"
+  "4253b6d6d828cbd2": "Starta bygget på Mac Studio",
+  "c57c64768659585d": "Mindre",
+  "cf7859b4163d62dd": "Mer",
+  "49f1515c37895448": [["open"], " öppna · ", ["ready"], " redo"],
+  "d705e5dca546a0d3": ["Ledigt minne nu ", ["now"], " %, lägst ", ["low"], " %"],
+  "497aeb1044e997b3": "saknas",
+  "8b55896cd9047cf2": "Ledigt",
+  "17323c597ab7ee23": "Komprimerat",
+  "a66b2d03eecc4b3a": "Använd swap",
+  "14dc6ce02baab473": "Driftsatt",
+  "178f8f1bb7495224": "Vilar",
+  "c760d9e3603738f8": "Väntar",
+  "630cdae26e143a84": "Mac-version",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Webb",
+  "8e8f6b148c6912e3": "Publicerad",
+  "c74f9ecaddbcbed1": "Misslyckades",
+  "53db303f6ace991d": "Hoppades över",
+  "a2bf3d98756d0302": "Driftsatt",
+  "fdb5ccb59d17cbce": "Daglig build",
+  "c77841b3bdbe5f11": "Ingen daglig build har körts än.",
+  "f88fd2d3907e907f": "Kördes inte i dag",
+  "206cdd06651444bd": "Körs",
+  "cfe631b435782fc4": "Har inte körts i dag än",
+  "ff3b7abd888d508f": "Några steg misslyckades",
+  "adaf543429ac577d": "Allt publicerat",
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "Watchdog körs inte",
+  "75dfc957dfa56267": "Watchdog har inte skrivit någon kontroll än.",
+  "a46e8c8722669f88": "Allt är bra",
+  "b1ce6149856a7fd3": "Väntar på dig",
+  "1dec423f2554b056": "Redo",
+  "c1ed98b17baaac65": "Behöver åtgärdas",
+  "9c8e2e9b01eb1b89": "Väntar på granskning",
+  "3e68dc9ebf575f54": "Pull requests",
+  "85dd539bf0cc57a4": "Granskaren är inte laddad i launchd",
+  "82560cfa89639c22": [
+    "Granskaren avslutades senast med ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "Granskaren har ingen logg än",
+  "561663f1c4090273": [
+    "Granskarens logg skrevs för ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " min sedan"
+  ],
+  "dda90c94ea6b854d": "Inga öppna pull requests.",
+  "33ca03a509b01b67": "Utkast",
+  "16f840e05def9826": "Nattliga tester",
+  "efc6fd3089106de0": "Ingen nattlig körning har rapporterat än.",
+  "b4874c5b88ef7b4f": "Grön",
+  "892c7b2956050629": "Röd",
+  "12bb07dc18e6c9e2": "Inaktuell",
+  "5effc24cd8a2d6e0": "Orsakad av",
+  "64e0527f49d86797": "Studios minne",
+  "a4b0cbe7c6f17187": "Driftsättningar",
+  "131aff7a651ec595": "Inga Fly-appar att visa.",
+  "a0f52f1aed8b08f2": "i fas med main",
+  "46c39df46530cda5": [
+    "main ligger ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "commit",
+          "other": "commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "före"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Hålls tillbaka: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b14f3ea04823081f": "nyss",
+  "b724545cdb31aeef": ["för ", ["value"], " min sedan"],
+  "03a357535079710a": ["för ", ["value"], " h sedan"],
+  "64988322a5961166": ["för ", ["value"], " d sedan"]
 }

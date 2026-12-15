@@ -23,8 +23,19 @@ import {
   needsYou,
   resourceDetail,
   resourceRows,
+  resourceStatus,
   resourceTiles,
   upNext,
+  dailyCard,
+  deployRows,
+  doctorCard,
+  firstLine,
+  memoryBars,
+  memorySummary,
+  nightlyCard,
+  pullRequestRows,
+  reviewerHealth,
+  timeSince,
 } from "./viewModel.ts";
 
 describe("autopilot view model", () => {
@@ -121,7 +132,7 @@ describe("autopilot view model", () => {
     const bars = diskBars(makeAutopilotFixture());
     // The fixture's readings are in local time, as the disk-watch log is.
     const local = (bar: (typeof bars)[number]) => {
-      // @effect-diagnostics-next-line globalDate:off
+      // oxlint-disable-next-line effecttsgo/global-date -- the chart labels are local time
       const date = new Date(DateTime.toEpochMillis(bar.at));
       return `${date.getHours()}:${date.getMinutes()}`;
     };
@@ -182,9 +193,9 @@ describe("autopilot view model", () => {
       ["studio-apple-tools", "available"],
       ["studio-buck-linux", "available"],
       ["studio-buck-linux-3", "available"],
-      ["studio-linux", "unhealthy"],
-      ["studio-linux-2", "unhealthy"],
       ["cirrus-linux", "drained"],
+      ["studio-linux", "drained"],
+      ["studio-linux-2", "drained"],
       ["air-apple-tools", "offline"],
       ["air-macos", "offline"],
     ]);
@@ -199,6 +210,23 @@ describe("autopilot view model", () => {
       status: "other",
       state: "rebooting",
     });
+  });
+
+  it("resourceStatus puts drained, offline and in-use before health", () => {
+    const [base] = makeAutopilotFixture().resources;
+    const lease = makeAutopilotFixture().resources.find((r) => r.lease !== null)!.lease;
+    const status = (overrides: Partial<AutopilotSnapshot["resources"][number]>) =>
+      resourceStatus({ ...base!, state: "available", online: true, healthy: true, ...overrides });
+    // The broker clears `healthy` once heartbeats stop: that is offline, not unhealthy.
+    expect(status({ state: "offline", online: false, healthy: false })).toBe("offline");
+    expect(status({ online: false, healthy: false })).toBe("offline");
+    // A machine busy under a lease can fail a probe; it is in use.
+    expect(status({ state: "active", healthy: false, lease })).toBe("in-use");
+    expect(status({ healthy: false, lease })).toBe("in-use");
+    expect(status({ state: "drained", healthy: false, online: false })).toBe("drained");
+    expect(status({ healthy: false })).toBe("unhealthy");
+    expect(status({})).toBe("available");
+    expect(status({ state: "rebooting" })).toBe("other");
   });
 });
 
@@ -430,5 +458,119 @@ describe("leasesForThread", () => {
     expect(leaseHeldFor(lease, at("2026-12-09T22:26:00Z"))).toEqual({ hours: 1, minutes: 5 });
     // A clock behind the pool's reads as just taken.
     expect(leaseHeldFor(lease, at("2026-12-09T21:00:00Z"))).toEqual({ hours: 0, minutes: 0 });
+  });
+});
+
+describe("operations cards", () => {
+  const at = (iso: string) => DateTime.makeUnsafe(iso);
+
+  it("dailyCard lists each step with a failure's first line", () => {
+    const card = dailyCard(makeAutopilotFixture(), at("2026-12-09T03:00:00Z"));
+    expect(card).toMatchObject({ state: "ran", version: "0.2.0", head: "68f72f03d", failed: true });
+    expect(card?.steps.map((step) => [step.kind, step.ok, step.summary])).toEqual([
+      ["mac", true, null],
+      ["app-store", true, null],
+      ["testflight", false, null],
+      ["web", false, "browser smoke (exit 1); engine tests failed: native Medium choices"],
+    ]);
+    expect(card?.steps.at(-1)?.message).toContain("second line");
+    // The next day's run is missing 3 hours after its 05:30 start.
+    const nextDay = makeAutopilotFixture();
+    const daily = { ...nextDay.daily!, scheduledAt: at("2026-12-09T16:30:00Z") };
+    expect(dailyCard({ ...nextDay, daily }, at("2026-12-09T19:31:00Z"))?.state).toBe("missed");
+    expect(dailyCard({ ...nextDay, daily: null }, at("2026-12-09T19:31:00Z"))).toBeNull();
+  });
+
+  it("deployRows lists the newest deploy first and says why the web deploy is held", () => {
+    const rows = deployRows(makeAutopilotFixture());
+    expect(rows.map((row) => [row.name, row.status])).toEqual([
+      ["merrimo-web", "deployed"],
+      ["merrimo-app-preview", "deployed"],
+      ["tozer-trips-web", "suspended"],
+    ]);
+    expect(rows[1]?.web).toEqual({
+      sha: "dafd3ea06cb8e2b1950ca97b1e76f79404d25b9e",
+      behind: 12,
+      heldBack: "browser smoke (exit 1); engine tests failed: native Medium choices",
+    });
+    expect(rows[0]?.web).toBeNull();
+  });
+
+  it("timeSince picks minutes, hours or days", () => {
+    const now = at("2026-12-09T12:00:00Z");
+    expect(timeSince(at("2026-12-09T11:15:00Z"), now)).toEqual({ unit: "minutes", value: 45 });
+    expect(timeSince(at("2026-12-08T12:00:00Z"), now)).toEqual({ unit: "hours", value: 24 });
+    expect(timeSince(at("2026-12-01T12:00:00Z"), now)).toEqual({ unit: "days", value: 8 });
+    expect(timeSince(null, now)).toBeNull();
+  });
+
+  it("nightlyCard links a break's PR and goes stale after 30 hours", () => {
+    const card = nightlyCard(makeAutopilotFixture(), at("2026-12-09T03:00:00Z"));
+    expect(card).toMatchObject({ green: false, stale: false });
+    expect(card?.failures[0]?.summary).toBe(
+      "`storyforge-autopilot build web-test --full` failed (exit 1)",
+    );
+    expect(card?.breaks[0]?.prUrl).toBe("https://github.com/mathieutozer/Trippy/pull/2573");
+    expect(nightlyCard(makeAutopilotFixture(), at("2026-12-09T21:30:00Z"))?.stale).toBe(true);
+  });
+
+  it("pullRequestRows puts ready PRs first, then those needing fixes, then waiting", () => {
+    expect(pullRequestRows(makeAutopilotFixture()).map((row) => [row.number, row.state])).toEqual([
+      [2513, "ready"],
+      [2573, "needs-fixes"],
+      [2578, "waiting"],
+      // Yellow, but pushed to after the review.
+      [2510, "waiting"],
+    ]);
+  });
+
+  it("reviewerHealth warns when the log goes quiet and alerts when launchd lost the job", () => {
+    const snapshot = makeAutopilotFixture();
+    expect(reviewerHealth(snapshot, at("2026-12-09T21:30:00Z"))).toMatchObject({
+      level: "ok",
+      quietMinutes: 10,
+    });
+    expect(reviewerHealth(snapshot, at("2026-12-09T21:45:00Z")).level).toBe("warning");
+    const unloaded = { ...snapshot.prs, reviewer: { ...snapshot.prs.reviewer, state: null } };
+    expect(reviewerHealth({ ...snapshot, prs: unloaded }, at("2026-12-09T21:30:00Z")).level).toBe(
+      "alert",
+    );
+  });
+
+  it("memorySummary and memoryBars grade free memory", () => {
+    const summary = memorySummary(makeAutopilotFixture());
+    expect(summary).toMatchObject({
+      totalGiB: 512,
+      freePercent: 74,
+      compressorGiB: 110,
+      level: "ok",
+    });
+    expect(summary.top[0]).toEqual({ pid: 85906, name: "Docker VM", gib: 123, share: 123 / 512 });
+    expect(memoryBars(makeAutopilotFixture()).map((bar) => bar.level)).toEqual([
+      "ok",
+      "warning",
+      "alert",
+    ]);
+  });
+
+  it("doctorCard says when the watchdog stopped", () => {
+    const snapshot = makeAutopilotFixture();
+    expect(doctorCard(snapshot, at("2026-12-09T21:30:00Z"))).toMatchObject({
+      state: "alerts",
+      waitingOnYou: "- **FB-1192**: the user's answer",
+    });
+    expect(doctorCard(snapshot, at("2026-12-09T21:40:00Z")).state).toBe("stopped");
+    const clear = { ...snapshot.doctor!, alerts: [] };
+    expect(doctorCard({ ...snapshot, doctor: clear }, at("2026-12-09T21:30:00Z")).state).toBe(
+      "clear",
+    );
+    expect(doctorCard({ ...snapshot, doctor: null }, at("2026-12-09T21:30:00Z")).state).toBe(
+      "missing",
+    );
+  });
+
+  it("firstLine skips blank lines and shortens long ones", () => {
+    expect(firstLine("\n  first\nsecond")).toBe("first");
+    expect(firstLine("x".repeat(200), 10)).toBe(`${"x".repeat(9)}…`);
   });
 });

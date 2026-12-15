@@ -1,6 +1,7 @@
 import {
   autopilotFailureDetail,
   autopilotTimeAge,
+  timeSince,
   type NeedsYouItem,
 } from "@t3tools/client-runtime/autopilot/viewModel";
 import {
@@ -11,7 +12,7 @@ import {
 import type { AutopilotSectionStatus, EnvironmentId } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useLocale, Var } from "gt-react-native";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 
 import { AppText as Text } from "../../components/ui/AppText";
@@ -122,6 +123,37 @@ export function StaleNotice({ section }: { readonly section: AutopilotSectionSta
       </View>
     </View>
   );
+}
+
+const NOW_TICK_MS = 30_000;
+
+/** The current time, updated every 30 s, for ages and "has not run" checks. */
+export function useAutopilotNow(): DateTime.Utc {
+  const [now, setNow] = useState(() => DateTime.nowUnsafe());
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a timer keeps the clock current while mounted
+  useEffect(() => {
+    const timer = setInterval(() => setNow(DateTime.nowUnsafe()), NOW_TICK_MS);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+/** How long ago something happened: "just now", "5 min ago", "3 h ago" or "2 d ago". */
+export function useTimeAgo(): (at: DateTime.Utc | null, now: DateTime.Utc) => string | null {
+  const gt = useGT();
+  return (at, now) => {
+    const since = timeSince(at, now);
+    if (since === null) return null;
+    const { value } = since;
+    switch (since.unit) {
+      case "minutes":
+        return value === 0 ? gt`just now` : gt`${{ value }} min ago`;
+      case "hours":
+        return gt`${{ value }} h ago`;
+      case "days":
+        return gt`${{ value }} d ago`;
+    }
+  };
 }
 
 /** A grouped card with rows separated by hairlines, as the iOS lists draw them. */

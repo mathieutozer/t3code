@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-15",
+  "sha": "274e6184434e7ad97a07f609736ba4de9dee79ef",
+  "window_base": "676e98c3657e76f13e7dc16c8b199d8baf1e37cf",
+  "green": false,
+  "failures": [
+    {
+      "id": "web",
+      "module": "App/StoryForgeWasm",
+      "message": "`storyforge-autopilot build web-test --full` failed (exit 1): \u2026 'dryBrush', 'graphite', 'charcoal', + 'gouache', + 'watercolour', + 'oil' ] at TestContext.<anonymous> (file:///Users/me/code/Trippy/.claude/worktrees/autopilot-nightly/App/StoryForgeWasm/bin/canvas-medium-reference-engine.test.mjs:37:12) at runNextTicks (node:internal/process/task_queues:64:5) at process.processTimers (node:internal/timers:538:9) at async Test.run (node:internal/test_runner/test:1113:7) at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) { generatedMessage: true, code: 'ERR_ASSERTION', actual: [ 'ink', 'gPen', 'brush', 'dryBrush', 'graphite', 'charcoal', 'gouache', 'watercolour', 'oil' ], expected: [ 'ink', 'gPen', 'brush', 'dryBrush', 'graphite', 'charcoal' ], operator: 'deepStrictEqual', diff: 'simple' } StoryForge: npm test failed (exit 1)",
+      "xctest": false,
+      "alone": "fails"
+    }
+  ],
+  "breaks": [
+    {
+      "failures": ["web"],
+      "culprit": "",
+      "subject": "",
+      "pr": null,
+      "note": "the web app's build or checks; not bisected"
+    }
+  ],
+  "flakes": [],
+  "skipped_reason": "",
+  "session": "450ece12",
+  "logs": "/Users/me/.storyforge-autopilot/nightly/2026-12-15"
+}

@@ -244,6 +244,7 @@ const RPC_AGGREGATES = {
   [WS_METHODS.autopilotLaunchBuild]: "autopilot",
   [WS_METHODS.autopilotReleaseLease]: "autopilot",
   [WS_METHODS.autopilotReleaseLane]: "autopilot",
+  [WS_METHODS.autopilotReadDailyLogs]: "autopilot",
   [WS_METHODS.vcsRefreshStatus]: "vcs",
   [WS_METHODS.vcsPull]: "git",
   [WS_METHODS.gitRunStackedAction]: "vcs",

@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vite-plus/test";
 import * as Schema from "effect/Schema";
 
+import * as DateTime from "effect/DateTime";
+
 import {
+  autopilotDailyState,
+  autopilotPullRequestState,
+  type AutopilotDaily,
+  type AutopilotPullRequest,
   AutopilotLaunchBuildInput,
   AutopilotPostCommentInput,
   AutopilotReleaseLaneInput,
@@ -42,6 +48,63 @@ describe("autopilot contracts", () => {
     });
     expect(snapshot.availability).toBe("unavailable");
     expect(snapshot.tickets).toEqual([]);
+    // A server from before the operations sections sends none of them.
+    expect(snapshot.daily).toBeNull();
+    expect(snapshot.deploys).toEqual({ apps: [], web: null });
+    expect(snapshot.prs.pulls).toEqual([]);
+    expect(snapshot.memory.top).toEqual([]);
+    expect(snapshot.sections.doctor).toEqual(emptySection);
+  });
+
+  it("says where a pull request stands with the reviewer", () => {
+    const at = (iso: string) => DateTime.makeUnsafe(iso);
+    const pull = (overrides: Partial<AutopilotPullRequest>): AutopilotPullRequest => ({
+      number: 1,
+      title: "",
+      branch: "",
+      url: "",
+      draft: false,
+      verdict: null,
+      reviewedAt: null,
+      pushedAt: at("2026-12-15T10:00:00Z"),
+      ...overrides,
+    });
+    expect(autopilotPullRequestState(pull({}))).toBe("waiting");
+    const reviewed = { reviewedAt: at("2026-12-15T11:00:00Z") };
+    expect(autopilotPullRequestState(pull({ ...reviewed, verdict: "green" }))).toBe("ready");
+    expect(autopilotPullRequestState(pull({ ...reviewed, verdict: "yellow" }))).toBe("ready");
+    expect(autopilotPullRequestState(pull({ ...reviewed, verdict: "red" }))).toBe("needs-fixes");
+    // A push after the review waits for the next one, whatever the last verdict.
+    const pushedSince = { pushedAt: at("2026-12-15T12:00:00Z") };
+    expect(autopilotPullRequestState(pull({ ...reviewed, ...pushedSince, verdict: "red" }))).toBe(
+      "waiting",
+    );
+  });
+
+  it("says whether today's daily ran", () => {
+    const at = (iso: string) => DateTime.makeUnsafe(iso);
+    const scheduledAt = at("2026-12-15T10:30:00Z");
+    const daily = (overrides: Partial<AutopilotDaily>): AutopilotDaily => ({
+      at: at("2026-12-14T15:00:00Z"),
+      version: null,
+      head: null,
+      steps: [],
+      scheduledAt,
+      logModifiedAt: null,
+      ...overrides,
+    });
+    expect(autopilotDailyState(null, scheduledAt)).toBe("unknown");
+    expect(autopilotDailyState(daily({}), at("2026-12-15T12:00:00Z"))).toBe("due");
+    expect(autopilotDailyState(daily({}), at("2026-12-15T13:31:00Z"))).toBe("missed");
+    expect(
+      autopilotDailyState(
+        daily({ logModifiedAt: at("2026-12-15T13:25:00Z") }),
+        at("2026-12-15T13:31:00Z"),
+      ),
+    ).toBe("running");
+    expect(
+      autopilotDailyState(daily({ at: at("2026-12-15T15:09:00Z") }), at("2026-12-15T16:00:00Z")),
+    ).toBe("ran");
   });
 
   it("rejects postComment with fb <= 0 or body over 4000 chars", () => {

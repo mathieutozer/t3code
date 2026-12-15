@@ -25,6 +25,12 @@ export const AutopilotStatusSection = Schema.Literals([
   "builds",
   "checks",
   "resources",
+  "daily",
+  "deploys",
+  "nightly",
+  "prs",
+  "memory",
+  "doctor",
 ]);
 export type AutopilotStatusSection = typeof AutopilotStatusSection.Type;
 
@@ -101,12 +107,109 @@ export const AutopilotStatusResult = Schema.Struct({
       swapUsedMiB: NullableNumber,
     }),
   ),
+  daily: Schema.optional(
+    Schema.NullOr(
+      Schema.Struct({
+        at: NullableString,
+        version: NullableString,
+        head: NullableString,
+        /** Each step's status word and, for a failure, its message. */
+        steps: Schema.Array(
+          Schema.Struct({
+            id: Schema.String,
+            status: Schema.String,
+            ok: Schema.NullOr(Schema.Boolean),
+            message: NullableString,
+          }),
+        ),
+        /** ran, running, due (not yet 3 h past its 05:30 start), missed, or unknown. */
+        today: Schema.String,
+      }),
+    ),
+  ),
+  deploys: Schema.optional(
+    Schema.Struct({
+      apps: Schema.Array(
+        Schema.Struct({ name: Schema.String, status: Schema.String, deployedAt: NullableString }),
+      ),
+      web: Schema.NullOr(
+        Schema.Struct({ sha: Schema.String, at: NullableString, behind: NullableNumber }),
+      ),
+    }),
+  ),
+  nightly: Schema.optional(
+    Schema.NullOr(
+      Schema.Struct({
+        date: Schema.String,
+        sha: Schema.String,
+        green: Schema.Boolean,
+        finishedAt: NullableString,
+        failures: Schema.Array(
+          Schema.Struct({
+            id: Schema.String,
+            module: Schema.String,
+            message: Schema.String,
+            alone: Schema.String,
+          }),
+        ),
+        breaks: Schema.Array(
+          Schema.Struct({
+            failures: Schema.Array(Schema.String),
+            culprit: Schema.String,
+            subject: Schema.String,
+            pr: NullableNumber,
+          }),
+        ),
+      }),
+    ),
+  ),
+  prs: Schema.optional(
+    Schema.Struct({
+      pulls: Schema.Array(
+        Schema.Struct({
+          number: Schema.Number,
+          title: Schema.String,
+          url: Schema.String,
+          draft: Schema.Boolean,
+          verdict: NullableString,
+          /** ready, waiting (for a review of the newest push) or needs-fixes. */
+          state: Schema.String,
+        }),
+      ),
+      reviewer: Schema.Struct({
+        state: NullableString,
+        lastExitCode: NullableNumber,
+        logModifiedAt: NullableString,
+      }),
+    }),
+  ),
+  memory: Schema.optional(
+    Schema.Struct({
+      totalGiB: NullableNumber,
+      freePercent: NullableNumber,
+      compressorGiB: NullableNumber,
+      swapUsedMiB: NullableNumber,
+      top: Schema.Array(
+        Schema.Struct({ pid: Schema.Number, name: Schema.String, gib: Schema.Number }),
+      ),
+    }),
+  ),
+  doctor: Schema.optional(
+    Schema.NullOr(
+      Schema.Struct({
+        checkedAt: NullableString,
+        alerts: Schema.Array(Schema.String),
+        summary: Schema.String,
+        waitingOnYou: NullableString,
+      }),
+    ),
+  ),
 });
 export type AutopilotStatusResult = typeof AutopilotStatusResult.Type;
 
 const StatusTool = Tool.make("t3_autopilot_status", {
   description:
-    "Read StoryForge autopilot state: lanes and tickets (work), builds, checks, or resources. Defaults to all.",
+    "Read StoryForge autopilot state: lanes and tickets (work), builds, checks, resources, the daily release (daily), Fly deploys (deploys), the nightly test run (nightly), open PRs and their AI reviews (prs), Studio memory (memory), or the autopilot doctor's alerts (doctor). Defaults to all.",
   parameters: Schema.Struct({ section: Schema.optional(AutopilotStatusSection) }),
   success: AutopilotStatusResult,
   failure: AutopilotToolError,

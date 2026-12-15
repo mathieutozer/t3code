@@ -14061,5 +14061,101 @@
   "e363c3b6e61fff8b": ["Pull request ", ["number"]],
   "f9ee8be14a3ebcd7": "Autopilot",
   "01cbe965da420581": "Working",
-  "4253b6d6d828cbd2": "Launch build on Mac Studio"
+  "4253b6d6d828cbd2": "Launch build on Mac Studio",
+  "c57c64768659585d": "Less",
+  "cf7859b4163d62dd": "More",
+  "49f1515c37895448": [["open"], " open · ", ["ready"], " ready"],
+  "d705e5dca546a0d3": ["Free memory now ", ["now"], "%, lowest ", ["low"], "%"],
+  "497aeb1044e997b3": "n/a",
+  "8b55896cd9047cf2": "Free",
+  "17323c597ab7ee23": "Compressor",
+  "a66b2d03eecc4b3a": "Swap used",
+  "14dc6ce02baab473": "Deployed",
+  "178f8f1bb7495224": "Asleep",
+  "c760d9e3603738f8": "Pending",
+  "630cdae26e143a84": "Mac release",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Web",
+  "8e8f6b148c6912e3": "Published",
+  "c74f9ecaddbcbed1": "Failed",
+  "53db303f6ace991d": "Skipped",
+  "a2bf3d98756d0302": "Deployed",
+  "fdb5ccb59d17cbce": "Daily build",
+  "c77841b3bdbe5f11": "No daily build has run yet.",
+  "f88fd2d3907e907f": "Did not run today",
+  "206cdd06651444bd": "Running",
+  "cfe631b435782fc4": "Not run yet today",
+  "ff3b7abd888d508f": "Some steps failed",
+  "adaf543429ac577d": "All published",
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "The watchdog is not running",
+  "75dfc957dfa56267": "The watchdog has not written a check yet.",
+  "a46e8c8722669f88": "All clear",
+  "b1ce6149856a7fd3": "Waiting on you",
+  "1dec423f2554b056": "Ready",
+  "c1ed98b17baaac65": "Needs fixes",
+  "9c8e2e9b01eb1b89": "Waiting for review",
+  "3e68dc9ebf575f54": "Pull requests",
+  "85dd539bf0cc57a4": "Reviewer is not loaded in launchd",
+  "82560cfa89639c22": [
+    "Reviewer last exited with ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "Reviewer has no log yet",
+  "561663f1c4090273": [
+    "Reviewer log written ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " min ago"
+  ],
+  "dda90c94ea6b854d": "No open pull requests.",
+  "33ca03a509b01b67": "Draft",
+  "16f840e05def9826": "Nightly tests",
+  "efc6fd3089106de0": "No nightly run has reported yet.",
+  "b4874c5b88ef7b4f": "Green",
+  "892c7b2956050629": "Red",
+  "12bb07dc18e6c9e2": "Stale",
+  "5effc24cd8a2d6e0": "Broken by",
+  "64e0527f49d86797": "Studio memory",
+  "a4b0cbe7c6f17187": "Deploys",
+  "131aff7a651ec595": "No Fly apps to show.",
+  "a0f52f1aed8b08f2": "up to date with main",
+  "46c39df46530cda5": [
+    "main is ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "commit",
+          "other": "commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "ahead"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Held back: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b14f3ea04823081f": "just now",
+  "b724545cdb31aeef": [["value"], " min ago"],
+  "03a357535079710a": [["value"], " h ago"],
+  "64988322a5961166": [["value"], " d ago"]
 }

@@ -14295,5 +14295,101 @@
   "e363c3b6e61fff8b": ["Pull request ", ["number"]],
   "f9ee8be14a3ebcd7": "Autopilot",
   "01cbe965da420581": "Trabajando",
-  "4253b6d6d828cbd2": "Iniciar la build en el Mac Studio"
+  "4253b6d6d828cbd2": "Iniciar la build en el Mac Studio",
+  "c57c64768659585d": "Menos",
+  "cf7859b4163d62dd": "Más",
+  "49f1515c37895448": [["open"], " abiertas · ", ["ready"], " listas"],
+  "d705e5dca546a0d3": ["Memoria libre ahora ", ["now"], " %, mínimo ", ["low"], " %"],
+  "497aeb1044e997b3": "n/d",
+  "8b55896cd9047cf2": "Libre",
+  "17323c597ab7ee23": "Compresor",
+  "a66b2d03eecc4b3a": "Swap usado",
+  "14dc6ce02baab473": "Desplegado",
+  "178f8f1bb7495224": "En reposo",
+  "c760d9e3603738f8": "Pendiente",
+  "630cdae26e143a84": "Versión para Mac",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Web",
+  "8e8f6b148c6912e3": "Publicado",
+  "c74f9ecaddbcbed1": "Falló",
+  "53db303f6ace991d": "Omitido",
+  "a2bf3d98756d0302": "Desplegado",
+  "fdb5ccb59d17cbce": "Compilación diaria",
+  "c77841b3bdbe5f11": "Todavía no se ha ejecutado ninguna compilación diaria.",
+  "f88fd2d3907e907f": "No se ejecutó hoy",
+  "206cdd06651444bd": "En curso",
+  "cfe631b435782fc4": "Aún no se ha ejecutado hoy",
+  "ff3b7abd888d508f": "Algunos pasos fallaron",
+  "adaf543429ac577d": "Todo publicado",
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "El watchdog no se está ejecutando",
+  "75dfc957dfa56267": "El watchdog todavía no ha escrito ninguna comprobación.",
+  "a46e8c8722669f88": "Todo en orden",
+  "b1ce6149856a7fd3": "Esperando por ti",
+  "1dec423f2554b056": "Listo",
+  "c1ed98b17baaac65": "Necesita correcciones",
+  "9c8e2e9b01eb1b89": "Esperando revisión",
+  "3e68dc9ebf575f54": "Pull requests",
+  "85dd539bf0cc57a4": "El revisor no está cargado en launchd",
+  "82560cfa89639c22": [
+    "El revisor terminó por última vez con ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "El revisor aún no tiene registro",
+  "561663f1c4090273": [
+    "Registro del revisor escrito hace ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " min"
+  ],
+  "dda90c94ea6b854d": "No hay pull requests abiertas.",
+  "33ca03a509b01b67": "Borrador",
+  "16f840e05def9826": "Pruebas nocturnas",
+  "efc6fd3089106de0": "Ninguna ejecución nocturna ha informado todavía.",
+  "b4874c5b88ef7b4f": "Verde",
+  "892c7b2956050629": "Rojo",
+  "12bb07dc18e6c9e2": "Desactualizado",
+  "5effc24cd8a2d6e0": "Causado por",
+  "64e0527f49d86797": "Memoria del Studio",
+  "a4b0cbe7c6f17187": "Despliegues",
+  "131aff7a651ec595": "No hay apps de Fly para mostrar.",
+  "a0f52f1aed8b08f2": "al día con main",
+  "46c39df46530cda5": [
+    "main va ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "commit",
+          "other": "commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "por delante"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Retenido: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b14f3ea04823081f": "ahora mismo",
+  "b724545cdb31aeef": ["hace ", ["value"], " min"],
+  "03a357535079710a": ["hace ", ["value"], " h"],
+  "64988322a5961166": ["hace ", ["value"], " d"]
 }

@@ -440,6 +440,7 @@ import {
 } from "./providerUsageLimits.ts";
 import {
   AutopilotActionError,
+  AutopilotDailyLogs,
   AutopilotLaunchBuildInput,
   AutopilotPostCommentInput,
   AutopilotReleaseLaneInput,
@@ -693,6 +694,7 @@ export const WS_METHODS = {
   autopilotLaunchBuild: "autopilot.launchBuild",
   autopilotReleaseLease: "autopilot.releaseLease",
   autopilotReleaseLane: "autopilot.releaseLane",
+  autopilotReadDailyLogs: "autopilot.readDailyLogs",
   serverRefreshUsageRates: "server.refreshUsageRates",
 
   workflowsSubscribe: "workflows.subscribe",
@@ -2728,6 +2730,12 @@ const WsAutopilotReleaseLaneRpc = Rpc.make(WS_METHODS.autopilotReleaseLane, {
   error: Schema.Union([EnvironmentAuthorizationError, AutopilotActionError]),
 });
 
+const WsAutopilotReadDailyLogsRpc = Rpc.make(WS_METHODS.autopilotReadDailyLogs, {
+  payload: Schema.Struct({}),
+  success: AutopilotDailyLogs,
+  error: EnvironmentAuthorizationError,
+});
+
 const WsSubscribeAutopilotRpc = Rpc.make(WS_METHODS.subscribeAutopilot, {
   payload: Schema.Struct({}),
   success: AutopilotSnapshot,
@@ -3005,6 +3013,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsAutopilotLaunchBuildRpc,
   WsAutopilotReleaseLeaseRpc,
   WsAutopilotReleaseLaneRpc,
+  WsAutopilotReadDailyLogsRpc,
   WsOrchestrationV2DispatchCommandRpc,
   WsOrchestrationV2GetWorkflowScriptRpc,
   WsOrchestrationV2GetNativeChildWorkRpc,

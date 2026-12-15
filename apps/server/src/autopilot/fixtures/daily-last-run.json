@@ -1,0 +1,10 @@
+{
+  "result": "published",
+  "version": "0.2.0",
+  "head": "68f72f03d",
+  "notes": "llm",
+  "appStore": "published",
+  "testFlight": "failed",
+  "web": "failed: browser smoke (exit 1); engine tests failed: native Medium choices render pigment, preserve one-write Undo and retire old material fields, every Medium picker picture renders the original selected-layer job on white, Medium shared styles use native create/rename/reset/update/unlink, focused-layer edits and Undo with independent receipts, Medium strip Delete removes the comic's own medium style through the native reducer, smooth Medium recording follows display/zoom density and bounded view crops (+3 more)",
+  "at": "2026-12-15T15:09:23.480625+00:00"
+}
