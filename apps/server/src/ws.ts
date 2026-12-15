@@ -5022,18 +5022,19 @@ const layerWsRpc = (
                 );
               }),
             ),
-        // `snapshot` already starts with the current value.
-        [WS_METHODS.subscribeAutopilot]: () => autopilotSource.snapshot,
-        [WS_METHODS.autopilotSetPaused]: ({ paused }) =>
-          autopilotActions.setPaused(paused).pipe(Effect.as({})),
-        [WS_METHODS.autopilotPostComment]: ({ fb, body }) =>
-          autopilotActions.postComment(fb, body).pipe(Effect.as({})),
-        [WS_METHODS.autopilotLaunchBuild]: ({ buildId }) =>
-          autopilotActions.launchBuild(buildId).pipe(Effect.as({})),
-        [WS_METHODS.autopilotReleaseLease]: ({ leaseId }) =>
-          autopilotActions.releaseLease(leaseId).pipe(Effect.as({})),
-        [WS_METHODS.autopilotReleaseLane]: ({ worker }) =>
-          autopilotActions.releaseLane(worker).pipe(Effect.as({})),
+          // `snapshot` already starts with the current value.
+          [WS_METHODS.subscribeAutopilot]: () => autopilotSource.snapshot,
+          [WS_METHODS.autopilotSetPaused]: ({ paused }) =>
+            autopilotActions.setPaused(paused).pipe(Effect.as({})),
+          [WS_METHODS.autopilotPostComment]: ({ fb, body }) =>
+            autopilotActions.postComment(fb, body).pipe(Effect.as({})),
+          [WS_METHODS.autopilotLaunchBuild]: ({ buildId }) =>
+            autopilotActions.launchBuild(buildId).pipe(Effect.as({})),
+          [WS_METHODS.autopilotReleaseLease]: ({ leaseId }) =>
+            autopilotActions.releaseLease(leaseId).pipe(Effect.as({})),
+          [WS_METHODS.autopilotReleaseLane]: ({ worker }) =>
+            autopilotActions.releaseLane(worker).pipe(Effect.as({})),
+          [WS_METHODS.autopilotReadDailyLogs]: () => autopilotSource.dailyLogs,
         });
         const splitHandlers: Pick<typeof handlers, SplitWsRpc["_tag"]> = handlers;
         const otherHandlers: Pick<typeof handlers, Exclude<RemainingWsRpc, SplitWsRpc>["_tag"]> =

@@ -1,0 +1,12 @@
+  384 20-09:07:55 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd
+  452 20-09:07:54 /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer
+  458 20-09:07:54 /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow
+  753 20-09:07:26 /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder
+  812 20-09:07:25 /System/Applications/Siri AI.app/Contents/MacOS/Siri AI
+ 1055 20-09:07:16 /Users/me/.local/share/mise/installs/tuist/latest/bin/tuist
+ 4310 02-00:53:55 /Users/me/stage-tools/chatterbox/.venv/bin/python
+ 5221 11-02:49:38 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine
+10731    11:31:21 /Users/me/Library/Developer/Xcode/DerivedData/StoryForge-bdnoonaqcdaqvafphggdddsjbzwv/Build/Products/Debug/Merrimo.app/Contents/MacOS/Merrimo
+44982 01-18:35:27 /Users/me/.local/bin/mirai
+57532 19-08:01:42 /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService
+85906    17:03:55 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine

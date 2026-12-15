@@ -1,4 +1,8 @@
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import {
+  autopilotDailyState,
+  autopilotPullRequestState,
+  type AutopilotSnapshot,
+} from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
 
@@ -14,10 +18,15 @@ import {
 const iso = (value: DateTime.DateTime | null): string | null =>
   value === null ? null : DateTime.formatIso(value);
 
+/** Bytes as GiB with one decimal. */
+const gib = (bytes: number | null): number | null =>
+  bytes === null ? null : Math.round((bytes / 1024 ** 3) * 10) / 10;
+
 /** What the status tool reports for a snapshot; exported so the shape is testable without a layer. */
 function compactStatus(
   snapshot: AutopilotSnapshot,
-  section: AutopilotStatusSection = "all",
+  section: AutopilotStatusSection,
+  now: DateTime.Utc,
 ): AutopilotStatusResult {
   const wants = (name: Exclude<AutopilotStatusSection, "all">) =>
     section === "all" || section === name;
@@ -90,6 +99,106 @@ function compactStatus(
           },
         }
       : {}),
+    ...(wants("daily")
+      ? {
+          daily:
+            snapshot.daily === null
+              ? null
+              : {
+                  at: iso(snapshot.daily.at),
+                  version: snapshot.daily.version,
+                  head: snapshot.daily.head,
+                  steps: snapshot.daily.steps,
+                  today: autopilotDailyState(snapshot.daily, now),
+                },
+        }
+      : {}),
+    ...(wants("deploys")
+      ? {
+          deploys: {
+            apps: snapshot.deploys.apps.map((app) => ({
+              name: app.name,
+              status: app.status,
+              deployedAt: iso(app.deployedAt),
+            })),
+            web:
+              snapshot.deploys.web === null
+                ? null
+                : {
+                    sha: snapshot.deploys.web.sha,
+                    at: iso(snapshot.deploys.web.at),
+                    behind: snapshot.deploys.web.behind,
+                  },
+          },
+        }
+      : {}),
+    ...(wants("nightly")
+      ? {
+          nightly:
+            snapshot.nightly === null
+              ? null
+              : {
+                  date: snapshot.nightly.date,
+                  sha: snapshot.nightly.sha,
+                  green: snapshot.nightly.green,
+                  finishedAt: iso(snapshot.nightly.finishedAt),
+                  failures: snapshot.nightly.failures,
+                  breaks: snapshot.nightly.breaks.map((item) => ({
+                    failures: item.failures,
+                    culprit: item.culprit,
+                    subject: item.subject,
+                    pr: item.pr,
+                  })),
+                },
+        }
+      : {}),
+    ...(wants("prs")
+      ? {
+          prs: {
+            pulls: snapshot.prs.pulls.map((pull) => ({
+              number: pull.number,
+              title: pull.title,
+              url: pull.url,
+              draft: pull.draft,
+              verdict: pull.verdict,
+              state: autopilotPullRequestState(pull),
+            })),
+            reviewer: {
+              state: snapshot.prs.reviewer.state,
+              lastExitCode: snapshot.prs.reviewer.lastExitCode,
+              logModifiedAt: iso(snapshot.prs.reviewer.logModifiedAt),
+            },
+          },
+        }
+      : {}),
+    ...(wants("memory")
+      ? {
+          memory: {
+            totalGiB: gib(snapshot.memory.totalBytes),
+            freePercent: snapshot.memory.freePercent,
+            compressorGiB: gib(snapshot.memory.compressorBytes),
+            swapUsedMiB: snapshot.host.swapUsedMiB,
+            top: snapshot.memory.top.map((process) => ({
+              pid: process.pid,
+              name: process.name,
+              gib: gib(process.bytes) ?? 0,
+            })),
+          },
+        }
+      : {}),
+    ...(wants("doctor")
+      ? {
+          doctor:
+            snapshot.doctor === null
+              ? null
+              : {
+                  checkedAt: iso(snapshot.doctor.checkedAt),
+                  alerts: snapshot.doctor.alerts,
+                  summary: snapshot.doctor.summary,
+                  waitingOnYou: snapshot.doctor.waitingOnYou,
+                },
+        }
+      : {}),
   };
 }
 
@@ -98,7 +207,9 @@ const make = Effect.gen(function* () {
   const actions = yield* AutopilotActions.AutopilotActions;
   return {
     t3_autopilot_status: McpToolAccess.reads((input) =>
-      source.fresh.pipe(Effect.map((snapshot) => compactStatus(snapshot, input.section))),
+      Effect.all([source.fresh, DateTime.now]).pipe(
+        Effect.map(([snapshot, now]) => compactStatus(snapshot, input.section ?? "all", now)),
+      ),
     ),
     t3_autopilot_set_paused: McpToolAccess.writesOwnerWork("change autopilot", (input) =>
       actions.setPaused(input.paused).pipe(Effect.as({ paused: input.paused })),

@@ -4,6 +4,7 @@ import { AsyncResult, Atom } from "effect/reactivity";
 import {
   createAtomCommandScheduler,
   createEnvironmentRpcCommand,
+  createEnvironmentRpcQueryAtomFamily,
   createEnvironmentRpcSubscriptionAtomFamily,
 } from "./runtime.ts";
 import type { EnvironmentRegistry } from "../connection/registry.ts";
@@ -38,6 +39,14 @@ export function createAutopilotEnvironmentAtoms<R, E>(
     launchBuild: action(WS_METHODS.autopilotLaunchBuild),
     releaseLease: action(WS_METHODS.autopilotReleaseLease),
     releaseLane: action(WS_METHODS.autopilotReleaseLane),
+    /** The daily build's log tails, read while a card shows them and every 30 s meanwhile. */
+    dailyLogs: createEnvironmentRpcQueryAtomFamily(runtime, {
+      label: "environment-data:autopilot:daily-logs",
+      tag: WS_METHODS.autopilotReadDailyLogs,
+      staleTimeMs: 0,
+      idleTtlMs: 30_000,
+      refreshIntervalMs: 30_000,
+    }),
   };
 }
 

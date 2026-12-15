@@ -1,0 +1,2 @@
+The system has 549755813888 (33554432 pages with a page size of 16384).
+System-wide memory free percentage: 75%

@@ -1,11 +1,16 @@
 import * as DateTime from "effect/DateTime";
 import { toEpochMillis } from "effect/DateTime";
-import type {
-  AutopilotBuild,
-  AutopilotCheck,
-  AutopilotSnapshot,
-  AutopilotTicket,
-  PoolLease,
+import {
+  autopilotDailyState,
+  autopilotPullRequestState,
+  type AutopilotBuild,
+  type AutopilotCheck,
+  type AutopilotDailyState,
+  type AutopilotPullRequest,
+  type AutopilotPullRequestState,
+  type AutopilotSnapshot,
+  type AutopilotTicket,
+  type PoolLease,
 } from "@t3tools/contracts";
 import * as Predicate from "effect/Predicate";
 
@@ -273,17 +278,24 @@ const RESOURCE_ORDER: Record<ResourceRow["status"], number> = {
   other: 5,
 };
 
-const resourceStatus = (resource: AutopilotSnapshot["resources"][number]): ResourceRow["status"] =>
-  !resource.healthy
-    ? "unhealthy"
-    : resource.lease !== null || resource.state === "active"
-      ? "in-use"
-      : resource.state === "available"
-        ? "available"
-        : resource.state === "drained"
-          ? "drained"
-          : resource.state === "offline" || !resource.online
-            ? "offline"
+/**
+ * Drained, then offline, then in use, before health: the broker clears `healthy` when a machine's
+ * heartbeats stop, and a busy machine can fail a probe, so health alone would call an offline or
+ * leased machine unhealthy.
+ */
+export const resourceStatus = (
+  resource: AutopilotSnapshot["resources"][number],
+): ResourceRow["status"] =>
+  resource.state === "drained"
+    ? "drained"
+    : resource.state === "offline" || !resource.online
+      ? "offline"
+      : resource.lease !== null || resource.state === "active"
+        ? "in-use"
+        : !resource.healthy
+          ? "unhealthy"
+          : resource.state === "available"
+            ? "available"
             : "other";
 
 /** Resources in use first, then available, unhealthy, drained and offline; by id within each. */
@@ -474,4 +486,339 @@ export function autopilotTimeAge(
   const daysAgo = day(now) - day(at);
   if (daysAgo <= 0) return "today";
   return daysAgo < 7 ? "this-week" : "earlier";
+}
+
+// ── Operations cards: daily build, deploys, nightly tests, PR pipeline, memory, doctor ──────────
+
+const HOUR_MS = 60 * 60 * 1000;
+const MINUTE_MS = 60 * 1000;
+
+/** A message's first line, cut to `max` characters; the card shows the whole text on expand. */
+export function firstLine(text: string, max = 160): string {
+  const line =
+    text
+      .split("\n")
+      .find((part) => part.trim().length > 0)
+      ?.trim() ?? "";
+  return line.length > max ? `${line.slice(0, max - 1)}…` : line;
+}
+
+/** A daily step the UI has a label for; any other is shown by its key. */
+export type DailyStepKind = "mac" | "app-store" | "testflight" | "web" | "other";
+
+const DAILY_STEP_KIND: Record<string, DailyStepKind> = {
+  result: "mac",
+  appStore: "app-store",
+  testFlight: "testflight",
+  web: "web",
+};
+
+export interface DailyStepRow {
+  readonly id: string;
+  readonly kind: DailyStepKind;
+  readonly status: string;
+  readonly ok: boolean | null;
+  /** The message's first line, or null when there is none. */
+  readonly summary: string | null;
+  readonly message: string | null;
+}
+
+export interface DailyCard {
+  readonly state: AutopilotDailyState;
+  readonly at: DateTime.Utc | null;
+  readonly version: string | null;
+  readonly head: string | null;
+  readonly steps: ReadonlyArray<DailyStepRow>;
+  /** Whether any step failed. */
+  readonly failed: boolean;
+}
+
+/** The daily build card; null when the server has never seen a daily run. */
+export function dailyCard(snapshot: AutopilotSnapshot, now: DateTime.Utc): DailyCard | null {
+  const daily = snapshot.daily;
+  if (daily === null) return null;
+  const steps = daily.steps.map((step) => ({
+    id: step.id,
+    kind: DAILY_STEP_KIND[step.id] ?? "other",
+    status: step.status,
+    ok: step.ok,
+    summary: step.message === null ? null : firstLine(step.message),
+    message: step.message,
+  }));
+  return {
+    state: autopilotDailyState(daily, now),
+    at: daily.at,
+    version: daily.version,
+    head: daily.head,
+    steps,
+    failed: steps.some((step) => step.ok === false),
+  };
+}
+
+/** The Fly app the daily deploys Merrimo web to. */
+const MERRIMO_WEB_APP = "merrimo-app-preview";
+
+export interface DeployRow {
+  readonly name: string;
+  /**
+   * Fly's status. `suspended` means no machine is running: Fly stops an idle app's machines and
+   * starts one on the next request, so it isn't a fault (the cards call it "Asleep").
+   */
+  readonly status: string;
+  readonly deployedAt: DateTime.Utc | null;
+  /** For the Merrimo web app: the deployed commit, how far main is ahead, and any hold. */
+  readonly web: {
+    readonly sha: string;
+    readonly behind: number | null;
+    /** The first line of the last daily's web failure, which holds the deploy back. */
+    readonly heldBack: string | null;
+  } | null;
+}
+
+/** Newest deploy first. */
+export function deployRows(snapshot: AutopilotSnapshot): DeployRow[] {
+  const webStep = snapshot.daily?.steps.find((step) => step.id === "web") ?? null;
+  const heldBack =
+    webStep !== null && webStep.ok === false ? firstLine(webStep.message ?? webStep.status) : null;
+  const web = snapshot.deploys.web;
+  return snapshot.deploys.apps
+    .map((app) => ({
+      name: app.name,
+      status: app.status,
+      deployedAt: app.deployedAt,
+      web:
+        app.name === MERRIMO_WEB_APP && (web !== null || heldBack !== null)
+          ? { sha: web?.sha ?? "", behind: web?.behind ?? null, heldBack }
+          : null,
+    }))
+    .sort((a, b) => millis(b.deployedAt) - millis(a.deployedAt) || a.name.localeCompare(b.name));
+}
+
+/** How long ago `at` was, in whole minutes, hours or days; null when `at` is unknown. */
+export function timeSince(
+  at: DateTime.Utc | null,
+  now: DateTime.Utc,
+): { readonly unit: "minutes" | "hours" | "days"; readonly value: number } | null {
+  if (at === null) return null;
+  const elapsed = Math.max(0, toEpochMillis(now) - toEpochMillis(at));
+  if (elapsed < HOUR_MS) return { unit: "minutes", value: Math.floor(elapsed / MINUTE_MS) };
+  if (elapsed < 48 * HOUR_MS) return { unit: "hours", value: Math.floor(elapsed / HOUR_MS) };
+  return { unit: "days", value: Math.floor(elapsed / (24 * HOUR_MS)) };
+}
+
+/** A nightly run older than this is stale: the 03:00 run of the day after did not report. */
+const NIGHTLY_STALE_MS = 30 * HOUR_MS;
+
+/** Trippy's pull requests, which nightly breaks link to. */
+const trippyPullRequestUrl = (pr: number) => `https://github.com/mathieutozer/Trippy/pull/${pr}`;
+
+export interface NightlyCard {
+  readonly green: boolean;
+  readonly date: string;
+  readonly sha: string;
+  readonly finishedAt: DateTime.Utc | null;
+  readonly stale: boolean;
+  readonly failures: ReadonlyArray<{
+    readonly id: string;
+    readonly module: string;
+    readonly summary: string;
+    readonly message: string;
+    readonly alone: string;
+  }>;
+  readonly breaks: ReadonlyArray<{
+    readonly failures: ReadonlyArray<string>;
+    readonly subject: string;
+    readonly culprit: string;
+    readonly note: string;
+    readonly pr: number | null;
+    readonly prUrl: string | null;
+  }>;
+}
+
+export function nightlyCard(snapshot: AutopilotSnapshot, now: DateTime.Utc): NightlyCard | null {
+  const nightly = snapshot.nightly;
+  if (nightly === null) return null;
+  return {
+    green: nightly.green,
+    date: nightly.date,
+    sha: nightly.sha,
+    finishedAt: nightly.finishedAt,
+    stale:
+      nightly.finishedAt === null ||
+      toEpochMillis(now) - toEpochMillis(nightly.finishedAt) > NIGHTLY_STALE_MS,
+    failures: nightly.failures.map((failure) => ({
+      id: failure.id,
+      module: failure.module,
+      summary: firstLine(failure.message),
+      message: failure.message,
+      alone: failure.alone,
+    })),
+    breaks: nightly.breaks.map((item) => ({
+      failures: item.failures,
+      subject: item.subject,
+      culprit: item.culprit,
+      note: item.note,
+      pr: item.pr,
+      prUrl: item.pr === null ? null : trippyPullRequestUrl(item.pr),
+    })),
+  };
+}
+
+export interface PullRequestRow {
+  readonly number: number;
+  readonly title: string;
+  readonly url: string;
+  readonly draft: boolean;
+  readonly verdict: AutopilotPullRequest["verdict"];
+  readonly state: AutopilotPullRequestState;
+}
+
+const PULL_ORDER: Record<AutopilotPullRequestState, number> = {
+  ready: 0,
+  "needs-fixes": 1,
+  waiting: 2,
+};
+
+/** Ready to land first, then those needing fixes, then those waiting; newest first within each. */
+export function pullRequestRows(snapshot: AutopilotSnapshot): PullRequestRow[] {
+  return snapshot.prs.pulls
+    .map((pull) => ({
+      number: pull.number,
+      title: pull.title,
+      url: pull.url,
+      draft: pull.draft,
+      verdict: pull.verdict,
+      state: autopilotPullRequestState(pull),
+    }))
+    .sort((a, b) => PULL_ORDER[a.state] - PULL_ORDER[b.state] || b.number - a.number);
+}
+
+/** The reviewer's log going quiet this long is a warning: it writes on every 5-minute run. */
+const REVIEWER_QUIET_MS = 20 * MINUTE_MS;
+
+export interface ReviewerHealth {
+  /** alert: launchd does not have the job, or its last run failed; warning: its log is quiet. */
+  readonly level: ResourceTileLevel;
+  readonly state: string | null;
+  readonly lastExitCode: number | null;
+  /** Minutes since the log was written; null when there is no log. */
+  readonly quietMinutes: number | null;
+}
+
+export function reviewerHealth(snapshot: AutopilotSnapshot, now: DateTime.Utc): ReviewerHealth {
+  const { state, lastExitCode, logModifiedAt } = snapshot.prs.reviewer;
+  const quiet = logModifiedAt === null ? null : toEpochMillis(now) - toEpochMillis(logModifiedAt);
+  const level: ResourceTileLevel =
+    state === null || (lastExitCode !== null && lastExitCode !== 0)
+      ? "alert"
+      : quiet === null || quiet > REVIEWER_QUIET_MS
+        ? "warning"
+        : "ok";
+  return {
+    level,
+    state,
+    lastExitCode,
+    quietMinutes: quiet === null ? null : Math.max(0, Math.floor(quiet / MINUTE_MS)),
+  };
+}
+
+/** Free memory under this share is a warning, under the second an alert. */
+const MEMORY_FREE_WARNING = 20;
+const MEMORY_FREE_ALERT = 10;
+const GIB = 1024 ** 3;
+
+export interface MemorySummary {
+  readonly totalGiB: number | null;
+  readonly freePercent: number | null;
+  readonly compressorGiB: number | null;
+  readonly level: ResourceTileLevel;
+  readonly top: ReadonlyArray<{
+    readonly pid: number;
+    readonly name: string;
+    readonly gib: number;
+    /** Share of total memory, 0 to 1; null when the total is unknown. */
+    readonly share: number | null;
+  }>;
+}
+
+export function memorySummary(snapshot: AutopilotSnapshot): MemorySummary {
+  const { totalBytes, freePercent, compressorBytes, top } = snapshot.memory;
+  return {
+    totalGiB: totalBytes === null ? null : totalBytes / GIB,
+    freePercent,
+    compressorGiB: compressorBytes === null ? null : compressorBytes / GIB,
+    level:
+      freePercent === null
+        ? "ok"
+        : freePercent < MEMORY_FREE_ALERT
+          ? "alert"
+          : freePercent < MEMORY_FREE_WARNING
+            ? "warning"
+            : "ok",
+    top: top.map((process) => ({
+      pid: process.pid,
+      name: process.name,
+      gib: process.bytes / GIB,
+      share: totalBytes === null || totalBytes === 0 ? null : process.bytes / totalBytes,
+    })),
+  };
+}
+
+export interface MemoryBar {
+  readonly at: DateTime.Utc;
+  readonly freePercent: number;
+  readonly compressorGiB: number | null;
+  readonly level: ResourceTileLevel;
+}
+
+export function memoryBars(snapshot: AutopilotSnapshot): MemoryBar[] {
+  return snapshot.memory.history.map((reading) => ({
+    at: reading.at,
+    freePercent: reading.freePercent,
+    compressorGiB: reading.compressorGiB,
+    level:
+      reading.freePercent < MEMORY_FREE_ALERT
+        ? "alert"
+        : reading.freePercent < MEMORY_FREE_WARNING
+          ? "warning"
+          : "ok",
+  }));
+}
+
+/** The doctor's watchdog writes every minute; a file older than this means it is not running. */
+const DOCTOR_STALE_MS = 10 * MINUTE_MS;
+
+export interface DoctorCard {
+  /**
+   * missing: no watchdog file yet; stopped: it has not written for 10 minutes; alerts: its last
+   * check raised some; clear: it ran and found nothing.
+   */
+  readonly state: "missing" | "stopped" | "alerts" | "clear";
+  readonly checkedAt: DateTime.Utc | null;
+  readonly alerts: ReadonlyArray<string>;
+  readonly summary: string;
+  /** Markdown, or null when the handoff has no such section. */
+  readonly waitingOnYou: string | null;
+}
+
+export function doctorCard(snapshot: AutopilotSnapshot, now: DateTime.Utc): DoctorCard {
+  const doctor = snapshot.doctor;
+  const checkedAt = doctor?.checkedAt ?? null;
+  const alerts = doctor?.alerts ?? [];
+  const state: DoctorCard["state"] =
+    checkedAt === null
+      ? "missing"
+      : toEpochMillis(now) - toEpochMillis(checkedAt) > DOCTOR_STALE_MS
+        ? "stopped"
+        : alerts.length > 0
+          ? "alerts"
+          : "clear";
+  const waiting = doctor?.waitingOnYou ?? null;
+  return {
+    state,
+    checkedAt,
+    alerts,
+    summary: doctor?.summary ?? "",
+    waitingOnYou: waiting === null || waiting.trim().length === 0 ? null : waiting,
+  };
 }

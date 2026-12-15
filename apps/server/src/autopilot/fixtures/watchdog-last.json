@@ -1,0 +1,6 @@
+{
+  "at": 1797370800.512,
+  "started": 1797367200.1,
+  "alerts": ["pr-reviewer: log quiet for 24 min", "studio: only 38 GiB free"],
+  "summary": "2 leases, 0 queued\n  studio-xcode-1: storyforge-autopilot build mac · fb-1529\n  cirrus-buck-linux: buck2 test · w3"
+}

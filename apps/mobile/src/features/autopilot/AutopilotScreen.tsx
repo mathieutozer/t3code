@@ -38,6 +38,14 @@ import {
   useAutopilotTime,
 } from "./autopilotShared";
 import { BuildResourcesSection } from "./BuildResourcesSection";
+import {
+  DailySection,
+  DeploysSection,
+  DoctorSection,
+  MemorySection,
+  NightlySection,
+  PullRequestsSection,
+} from "./OperationsSections";
 
 type Segment = "work" | "builds" | "system" | "checks";
 
@@ -260,6 +268,9 @@ function WorkSegment(props: {
           ))
         )}
       </View>
+      <DailySection snapshot={props.snapshot} />
+      <DoctorSection snapshot={props.snapshot} />
+      <PullRequestsSection snapshot={props.snapshot} />
       <Lanes snapshot={props.snapshot} onOpen={openTicket} />
       <SystemSummary snapshot={props.snapshot} onOpen={props.onOpenSystem} />
       <UpNext snapshot={props.snapshot} />
@@ -348,6 +359,7 @@ function ChecksSegment(props: { readonly snapshot: AutopilotSnapshot }) {
   const checks = latestChecks(props.snapshot.checks);
   return (
     <>
+      <NightlySection snapshot={props.snapshot} />
       <StaleNotice section={props.snapshot.sections.checks} />
       <Card>
         {checks.length === 0 ? (
@@ -491,12 +503,16 @@ export function AutopilotScreen() {
               isLaunching={launchBuild.isPending}
             />
           ) : segment === "system" ? (
-            <BuildResourcesSection
-              snapshot={snapshot}
-              canAct={canAct}
-              releaseLease={(leaseId) => void releaseLease.start(leaseId, { leaseId })}
-              isReleasing={releaseLease.isPending}
-            />
+            <>
+              <BuildResourcesSection
+                snapshot={snapshot}
+                canAct={canAct}
+                releaseLease={(leaseId) => void releaseLease.start(leaseId, { leaseId })}
+                isReleasing={releaseLease.isPending}
+              />
+              <MemorySection snapshot={snapshot} />
+              <DeploysSection snapshot={snapshot} />
+            </>
           ) : (
             <ChecksSegment snapshot={snapshot} />
           )}

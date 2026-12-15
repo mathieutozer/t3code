@@ -1,0 +1,127 @@
+[
+  {
+    "commits": [
+      {
+        "authoredDate": "2026-12-15T21:07:50Z",
+        "authors": [
+          {
+            "email": "dev@example.com",
+            "id": "U_1",
+            "login": "dev",
+            "name": "Dev"
+          }
+        ],
+        "committedDate": "2026-12-15T21:28:52Z",
+        "messageBody": "",
+        "messageHeadline": "Grow weeping willows, flowering cherries and windswept pines along ed\u2026",
+        "oid": "482eee45decc5e0e6b8e4b25974deaddd345479d"
+      },
+      {
+        "authoredDate": "2026-12-15T21:25:12Z",
+        "authors": [
+          {
+            "email": "dev@example.com",
+            "id": "U_1",
+            "login": "dev",
+            "name": "Dev"
+          }
+        ],
+        "committedDate": "2026-12-15T21:28:52Z",
+        "messageBody": "",
+        "messageHeadline": "Save editable botanical examples and record rendering checks",
+        "oid": "9ae8416c1acb132784c119912e32c4a7c5f71da9"
+      }
+    ],
+    "headRefName": "feature/merrimo-botanical-trees",
+    "headRefOid": "9ae8416c1acb132784c119912e32c4a7c5f71da9",
+    "isDraft": false,
+    "number": 2578,
+    "reviews": [],
+    "title": "Merrimo: grow editable trees and foliage along vector guides",
+    "url": "https://github.com/mathieutozer/Trippy/pull/2578"
+  },
+  {
+    "commits": [
+      {
+        "authoredDate": "2026-12-15T20:49:54Z",
+        "authors": [
+          {
+            "email": "dev@example.com",
+            "id": "U_1",
+            "login": "dev",
+            "name": "Dev"
+          }
+        ],
+        "committedDate": "2026-12-15T20:49:54Z",
+        "messageBody": "",
+        "messageHeadline": "StoryForge: looks on iPhone/iPad, wearing in edit prompts, clear_ward\u2026",
+        "oid": "8687b8ec6e1b7bc4b38d709f0ec60ef137331a43"
+      }
+    ],
+    "headRefName": "sf-dw-2467-mobile-looks-prompts",
+    "headRefOid": "8687b8ec6e1b7bc4b38d709f0ec60ef137331a43",
+    "isDraft": false,
+    "number": 2573,
+    "reviews": [
+      {
+        "id": "PRR_kwDODGxHIs8AAAABexZV9w",
+        "author": {
+          "login": "trippy-reviewer"
+        },
+        "authorAssociation": "NONE",
+        "body": "# Code Review: mathieutozer/Trippy #2573\n**Title:** StoryForge: Looks on iPhone & iPad, wearing in edit prompts, clear_wardrobe appearance (DW-1143, DW-1145, DW-1147)  \n**Date:** 2026-12-15 15:57:04  \n**Agent:** Automated Reviewer  \n\n---\n\n### 1. Summary & Scope\n\nThis PR addresses three Deferred Work\n\n\u2026\n\n### 6. Verdict\n\n\ud83d\udd34 **Request Changes**\n\nIn [PanelImageEditPrompt.swift](file:///Users/me/code/Trippy/Package/StoryForgeKit/Sources/StoryAI/PanelImageEditPrompt.swift), the new `entityWearingText` fallback for zero-ref edits is placed in an `else if` branch that is only reached when `request.presentEntities == nil`, whereas [PanelsEditor+ImageEditUpdates.swift](file:///Users/me/code/Trippy/Pac",
+        "submittedAt": "2026-12-15T20:57:05Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "COMMENTED",
+        "commit": {
+          "oid": "8687b8ec6e1b7bc4b38d709f0ec60ef137331a43"
+        }
+      }
+    ],
+    "title": "StoryForge: Looks on iPhone & iPad, wearing in edit prompts, clear_wardrobe appearance (DW-1143, DW-1145, DW-1147)",
+    "url": "https://github.com/mathieutozer/Trippy/pull/2573"
+  },
+  {
+    "commits": [
+      {
+        "authoredDate": "2026-12-13T21:18:40Z",
+        "authors": [
+          {
+            "email": "dev@example.com",
+            "id": "U_1",
+            "login": "dev",
+            "name": "Dev"
+          }
+        ],
+        "committedDate": "2026-12-13T21:18:40Z",
+        "messageBody": "",
+        "messageHeadline": "device-builds: pass --registry through to pnpm; Vite+ 1.10's install \u2026",
+        "oid": "ffe179173dac78139ec1f318f5cf6a72d7b0df5c"
+      }
+    ],
+    "headRefName": "device-builds-vp-registry",
+    "headRefOid": "ffe179173dac78139ec1f318f5cf6a72d7b0df5c",
+    "isDraft": false,
+    "number": 2513,
+    "reviews": [
+      {
+        "id": "PRR_kwDODGxHIs8AAAABeNdb_Q",
+        "author": {
+          "login": "trippy-reviewer"
+        },
+        "authorAssociation": "NONE",
+        "body": "# Code Review: mathieutozer/Trippy #2513\n**Title:** device-builds: pass --registry through to pnpm (Vite+ 1.10)  \n**Date:** 2026-12-13 16:40:00  \n**Agent:** Automated Reviewer  \n\n---\n\n### 1. Summary & Scope\n\nThis PR updates `vp install` invocations and agent prompt instructions across the T3 nightly\n\n\u2026\n\n### 6. Verdict\n\n\ud83d\udfe2 **Approve**\nThe diff cleanly updates all `vp install` call sites, agent prompt commands, explanatory comments, and unit test expectations for Vite+ 1.10's `--` pass-through semantics, with no missed occurrences or regressions identified.\n\n<!-- pr-reviewer: {\"base\":\"main\",\"merge_base\":\"acd1953dc76b7c45ac8f6a0068b0167392d0a0e2\"} -->\n",
+        "submittedAt": "2026-12-13T21:40:01Z",
+        "includesCreatedEdit": false,
+        "reactionGroups": [],
+        "state": "COMMENTED",
+        "commit": {
+          "oid": "ffe179173dac78139ec1f318f5cf6a72d7b0df5c"
+        }
+      }
+    ],
+    "title": "device-builds: pass --registry through to pnpm (Vite+ 1.10)",
+    "url": "https://github.com/mathieutozer/Trippy/pull/2513"
+  }
+]

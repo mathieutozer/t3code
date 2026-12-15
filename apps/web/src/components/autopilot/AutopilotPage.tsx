@@ -18,8 +18,12 @@ import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { StaleNotice, useAutopilotCommand, useAutopilotTime } from "./autopilotShared";
 import { BuildsTab } from "./BuildsTab";
 import { ChecksTab } from "./ChecksTab";
+import { DailyBuildCard } from "./DailyBuildCard";
+import { DoctorCard } from "./DoctorCard";
 import { LanesTable } from "./LanesTable";
 import { NeedsYouCards } from "./NeedsYouCards";
+import { NightlyCard } from "./NightlyCard";
+import { PullRequestsCard } from "./PullRequestsCard";
 import { UpNextList } from "./UpNextList";
 
 export type AutopilotTab = "work" | "builds" | "checks";
@@ -206,6 +210,11 @@ This stops the lane's agent sessions and unassigns its ticket, so the autopilot 
                         isMarkingWorks: (fb) => postComment.isPending(`works:${fb}`),
                       }}
                     />
+                    <div className="grid items-start gap-6 lg:grid-cols-2">
+                      <DailyBuildCard snapshot={snapshot} environmentId={environmentId} />
+                      <DoctorCard snapshot={snapshot} />
+                    </div>
+                    <PullRequestsCard snapshot={snapshot} />
                     <LanesTable
                       snapshot={snapshot}
                       actions={{
@@ -224,7 +233,10 @@ This stops the lane's agent sessions and unassigns its ticket, so the autopilot 
                     isLaunching={isLaunching}
                   />
                 ) : (
-                  <ChecksTab snapshot={snapshot} />
+                  <>
+                    <NightlyCard snapshot={snapshot} />
+                    <ChecksTab snapshot={snapshot} />
+                  </>
                 )}
               </WorkspacePageContainer>
             </div>

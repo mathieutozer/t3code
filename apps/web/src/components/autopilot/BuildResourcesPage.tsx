@@ -1,4 +1,4 @@
-import { diskBars } from "@t3tools/client-runtime/autopilot/viewModel";
+import { diskBars, memoryBars } from "@t3tools/client-runtime/autopilot/viewModel";
 import type { AutopilotSnapshot } from "@t3tools/contracts";
 import { T, useGT, Var } from "gt-react";
 
@@ -11,7 +11,9 @@ import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "../WorkspaceBreadc
 import { WorkspacePageContainer } from "../WorkspacePageContainer";
 import { WorkspacePageHeader } from "../WorkspacePageHeader";
 import { StaleNotice, useAutopilotCommand, useAutopilotTime } from "./autopilotShared";
+import { DeploysCard } from "./DeploysCard";
 import { DiskHistoryChart } from "./DiskHistoryChart";
+import { MemoryCard, MemoryHistoryChart } from "./MemoryCard";
 import { ResourcesTable } from "./ResourcesTable";
 import { ResourceTiles } from "./ResourceTiles";
 
@@ -60,7 +62,14 @@ export function BuildResourcesPage() {
               <StaleNotice section={snapshot.sections.pool} />
               <StaleNotice section={snapshot.sections.host} />
               <ResourceTiles snapshot={snapshot} />
-              <DiskHistoryChart bars={diskBars(snapshot)} />
+              <div className="grid items-start gap-5 xl:grid-cols-2">
+                <DiskHistoryChart bars={diskBars(snapshot)} />
+                <MemoryHistoryChart bars={memoryBars(snapshot)} />
+              </div>
+              <div className="grid items-start gap-5 xl:grid-cols-2">
+                <MemoryCard snapshot={snapshot} />
+                <DeploysCard snapshot={snapshot} />
+              </div>
               <ResourcesTable
                 snapshot={snapshot}
                 canAct={canAct}

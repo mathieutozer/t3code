@@ -55,13 +55,31 @@ const resource = (
   } | null = null,
 ) => ({ id, node, state, online, healthy, detail, lease });
 
+const GIB = 1024 ** 3;
+
+const pull = (
+  number: number,
+  verdict: "green" | "yellow" | "red" | null,
+  reviewedAt: string | null,
+  pushedAt: string,
+) => ({
+  number,
+  title: `PR ${number}`,
+  branch: `branch-${number}`,
+  url: `https://github.com/mathieutozer/Trippy/pull/${number}`,
+  draft: false,
+  verdict,
+  reviewedAt,
+  pushedAt,
+});
+
 const DOCKER_READY = "94 GiB free; docker ready";
 const NATIVE_READY = "94 GiB free; native ready";
 const PROBE_FAILED = "CalledProcessError: health probe failed";
 
 /** The disk-watch log is written in local time, and the server reads it so. */
 const reading = (day: number, hour: number, minute: number, freeGiB: number, alert: boolean) => ({
-  // @effect-diagnostics-next-line globalDate:off
+  // oxlint-disable-next-line effecttsgo/global-date -- the disk-watch log is local time
   at: new Date(2026, 11, day, hour, minute).toISOString(),
   freeGiB,
   alert,
@@ -221,11 +239,103 @@ export const makeAutopilotFixture = (
         reading(9, 14, 38, 105, false),
       ],
     },
+    // The daily of 2026-12-09 (05:30 NZDT = 16:30 UTC the day before), whose web step failed.
+    daily: {
+      at: "2026-12-09T02:09:23.000Z",
+      version: "0.2.0",
+      head: "68f72f03d",
+      steps: [
+        { id: "result", status: "published", ok: true, message: null },
+        { id: "appStore", status: "published", ok: true, message: null },
+        { id: "testFlight", status: "failed", ok: false, message: null },
+        {
+          id: "web",
+          status: "failed",
+          ok: false,
+          message:
+            // oxlint-disable-next-line t3code/no-untranslated-copy -- server-authored text in a test fixture
+            "browser smoke (exit 1); engine tests failed: native Medium choices\nsecond line",
+        },
+      ],
+      scheduledAt: "2026-12-08T16:30:00.000Z",
+      logModifiedAt: "2026-12-09T02:11:09.000Z",
+    },
+    deploys: {
+      apps: [
+        { name: "tozer-trips-web", status: "suspended", deployedAt: "2026-10-15T12:14:33.000Z" },
+        { name: "merrimo-app-preview", status: "deployed", deployedAt: "2026-12-07T14:53:42.000Z" },
+        { name: "merrimo-web", status: "deployed", deployedAt: "2026-12-08T21:38:57.000Z" },
+      ],
+      web: {
+        sha: "dafd3ea06cb8e2b1950ca97b1e76f79404d25b9e",
+        at: "2026-12-07T14:53:56.000Z",
+        behind: 12,
+      },
+    },
+    nightly: {
+      date: "2026-12-09",
+      sha: "274e6184434e7ad97a07f609736ba4de9dee79ef",
+      green: false,
+      finishedAt: "2026-12-08T15:20:00.000Z",
+      failures: [
+        {
+          id: "web",
+          module: "App/StoryForgeWasm",
+          // oxlint-disable-next-line t3code/no-untranslated-copy -- server-authored text in a test fixture
+          message: "`storyforge-autopilot build web-test --full` failed (exit 1)\nat TestContext",
+          alone: "fails",
+        },
+      ],
+      breaks: [
+        { failures: ["web"], culprit: "abc1234", subject: "Medium picker", pr: 2573, note: "" },
+      ],
+    },
+    prs: {
+      pulls: [
+        pull(2578, null, null, "2026-12-09T21:28:52.000Z"),
+        pull(2573, "red", "2026-12-09T20:57:05.000Z", "2026-12-09T20:49:54.000Z"),
+        pull(2513, "green", "2026-12-09T21:40:01.000Z", "2026-12-09T21:18:40.000Z"),
+        pull(2510, "yellow", "2026-12-09T19:00:00.000Z", "2026-12-09T20:00:00.000Z"),
+      ],
+      reviewer: {
+        state: "not running",
+        lastExitCode: 0,
+        logModifiedAt: "2026-12-09T21:20:00.000Z",
+      },
+    },
+    memory: {
+      totalBytes: 512 * GIB,
+      freePercent: 74,
+      compressorBytes: 110 * GIB,
+      top: [
+        { pid: 85906, name: "Docker VM", bytes: 123 * GIB },
+        { pid: 5221, name: "Tart VM ci-macos27-b", bytes: 48 * GIB },
+      ],
+      history: [
+        { at: "2026-12-09T20:00:00.000Z", freePercent: 67, compressorGiB: 134.3 },
+        { at: "2026-12-09T20:10:00.000Z", freePercent: 15, compressorGiB: 140 },
+        { at: "2026-12-09T20:20:00.000Z", freePercent: 5, compressorGiB: null },
+      ],
+    },
+    doctor: {
+      checkedAt: "2026-12-09T21:27:00.000Z",
+      startedAt: "2026-12-09T20:30:00.000Z",
+      alerts: ["pr-reviewer: log quiet for 24 min"],
+      // oxlint-disable-next-line t3code/no-untranslated-copy -- server-authored text in a test fixture
+      summary: "2 leases, 0 queued",
+      waitingOnYou: "- **FB-1192**: the user's answer",
+    },
     sections: {
       autopilot: section(overrides.autopilotStale),
       pool: section(overrides.poolStale),
       builds: section(),
       checks: section(),
       host: section(),
+      daily: section(),
+      deploys: section(),
+      nightly: section(),
+      prs: section(),
+      memory: section(),
+      doctor: section(),
     },
   });

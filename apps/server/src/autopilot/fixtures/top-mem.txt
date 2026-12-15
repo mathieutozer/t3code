@@ -1,0 +1,24 @@
+Processes: 2060 total, 14 running, 1 stuck, 2045 sleeping, 9150 threads 
+2026/12/15 16:43:14
+Load Avg: 36.67, 39.52, 37.30 
+CPU usage: 53.10% user, 18.65% sys, 28.23% idle 
+SharedLibs: 1257M resident, 213M data, 281M linkedit.
+MemRegions: 677878 total, 45G resident, 1183M private, 151G shared.
+PhysMem: 502G used (15G wired, 108G compressor), 9201M unused.
+VM: 927T vsize, 57G framework vsize, 679353(0) swapins, 1563533(0) swapouts.
+Networks: packets: 2189171892/3514G in, 1988329545/3672G out.
+Disks: 1897074309/45T read, 3926101894/81T written.
+
+PID    MEM   COMMAND         
+85906  123G  com.apple.Virtua
+384    92G   fseventsd       
+5221   48G   com.apple.Virtua
+44982  17G   mirai           
+4310   5427M python3.11      
+753    4181M Finder          
+1055   2859M tuist           
+458    1848M loginwindow     
+452    1821M WindowServer    
+57532  968M  VTDecoderXPCServ
+10731  890M  Merrimo         
+812    788M  Siri AI         
