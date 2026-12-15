@@ -14335,5 +14335,101 @@
   "e363c3b6e61fff8b": ["Pull Request ", ["number"]],
   "f9ee8be14a3ebcd7": "Autopilot",
   "01cbe965da420581": "Arbeitet",
-  "4253b6d6d828cbd2": "Build auf dem Mac Studio starten"
+  "4253b6d6d828cbd2": "Build auf dem Mac Studio starten",
+  "c57c64768659585d": "Weniger",
+  "cf7859b4163d62dd": "Mehr",
+  "49f1515c37895448": [["open"], " offen · ", ["ready"], " bereit"],
+  "d705e5dca546a0d3": ["Freier Speicher jetzt ", ["now"], " %, Minimum ", ["low"], " %"],
+  "497aeb1044e997b3": "k. A.",
+  "8b55896cd9047cf2": "Frei",
+  "17323c597ab7ee23": "Kompressor",
+  "a66b2d03eecc4b3a": "Swap belegt",
+  "14dc6ce02baab473": "Bereitgestellt",
+  "331799424c13b8d8": "Pausiert",
+  "c760d9e3603738f8": "Ausstehend",
+  "630cdae26e143a84": "Mac-Release",
+  "03db4f4e48c1f571": "App Store",
+  "900776a21da6b621": "TestFlight",
+  "7f7028690b6cf531": "Web",
+  "8e8f6b148c6912e3": "Veröffentlicht",
+  "c74f9ecaddbcbed1": "Fehlgeschlagen",
+  "53db303f6ace991d": "Übersprungen",
+  "a2bf3d98756d0302": "Bereitgestellt",
+  "fdb5ccb59d17cbce": "Täglicher Build",
+  "c77841b3bdbe5f11": "Es ist noch kein täglicher Build gelaufen.",
+  "f88fd2d3907e907f": "Heute nicht gelaufen",
+  "206cdd06651444bd": "Läuft",
+  "cfe631b435782fc4": "Heute noch nicht gelaufen",
+  "ff3b7abd888d508f": "Einige Schritte fehlgeschlagen",
+  "adaf543429ac577d": "Alles veröffentlicht",
+  "81c211118b788887": "Doctor",
+  "33b20cfcb269a8b9": "Der Watchdog läuft nicht",
+  "75dfc957dfa56267": "Der Watchdog hat noch keine Prüfung geschrieben.",
+  "a46e8c8722669f88": "Alles in Ordnung",
+  "b1ce6149856a7fd3": "Wartet auf dich",
+  "1dec423f2554b056": "Bereit",
+  "c1ed98b17baaac65": "Braucht Korrekturen",
+  "9c8e2e9b01eb1b89": "Wartet auf Review",
+  "3e68dc9ebf575f54": "Pull Requests",
+  "85dd539bf0cc57a4": "Der Reviewer ist nicht in launchd geladen",
+  "82560cfa89639c22": [
+    "Reviewer zuletzt beendet mit ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "27b7edec8c609f49": "Der Reviewer hat noch kein Log",
+  "561663f1c4090273": [
+    "Reviewer-Log vor ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " Min. geschrieben"
+  ],
+  "dda90c94ea6b854d": "Keine offenen Pull Requests.",
+  "33ca03a509b01b67": "Entwurf",
+  "16f840e05def9826": "Nächtliche Tests",
+  "efc6fd3089106de0": "Noch kein nächtlicher Lauf hat berichtet.",
+  "b4874c5b88ef7b4f": "Grün",
+  "892c7b2956050629": "Rot",
+  "12bb07dc18e6c9e2": "Veraltet",
+  "5effc24cd8a2d6e0": "Verursacht durch",
+  "64e0527f49d86797": "Studio-Speicher",
+  "a4b0cbe7c6f17187": "Deployments",
+  "131aff7a651ec595": "Keine Fly-Apps zum Anzeigen.",
+  "a0f52f1aed8b08f2": "auf dem Stand von main",
+  "46c39df46530cda5": [
+    "main ist ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " ",
+    {
+      "t": "Plural",
+      "i": 2,
+      "d": {
+        "b": {
+          "one": "Commit",
+          "other": "Commits"
+        },
+        "t": "p"
+      }
+    },
+    " ",
+    "voraus"
+  ],
+  "ab8944ea1cf1aaf4": [
+    "Zurückgehalten: ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "b14f3ea04823081f": "gerade eben",
+  "b724545cdb31aeef": ["vor ", ["value"], " Min."],
+  "03a357535079710a": ["vor ", ["value"], " Std."],
+  "64988322a5961166": ["vor ", ["value"], " T."]
 }
