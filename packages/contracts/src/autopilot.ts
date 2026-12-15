@@ -1,3 +1,5 @@
+import * as DateTime from "effect/DateTime";
+import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 
 import {
@@ -123,6 +125,183 @@ export const HostHealth = Schema.Struct({
 });
 export type HostHealth = typeof HostHealth.Type;
 
+/** One step of the daily release, such as the Mac release, App Store, TestFlight or web. */
+export const AutopilotDailyStep = Schema.Struct({
+  /** The key in `last-run.json`: `result` (the Mac release), `appStore`, `testFlight`, `web`, … */
+  id: Schema.String,
+  /** The status word the run wrote, such as `published`, `failed` or `skipped`. */
+  status: Schema.String,
+  /** True when it went through, false when it failed, null when it did neither (skipped). */
+  ok: Schema.NullOr(Schema.Boolean),
+  /** What the run wrote after the status word, such as a failure's reason. */
+  message: Schema.NullOr(Schema.String),
+});
+export type AutopilotDailyStep = typeof AutopilotDailyStep.Type;
+
+/** The last daily build, from `~/.storyforge-daily/last-run.json`. */
+export const AutopilotDaily = Schema.Struct({
+  at: OptionalDateTime,
+  version: Schema.NullOr(Schema.String),
+  head: Schema.NullOr(Schema.String),
+  steps: Schema.Array(AutopilotDailyStep),
+  /** When the daily last should have started: 05:30 on the server's clock, today or yesterday. */
+  scheduledAt: OptionalDateTime,
+  /** When its output log was last written; recent while a run is going. */
+  logModifiedAt: OptionalDateTime,
+});
+export type AutopilotDaily = typeof AutopilotDaily.Type;
+
+/** The tail of the daily build's logs, read when asked for rather than sent with every snapshot. */
+export const AutopilotDailyLogs = Schema.Struct({
+  stdout: Schema.Array(Schema.String),
+  stderr: Schema.Array(Schema.String),
+});
+export type AutopilotDailyLogs = typeof AutopilotDailyLogs.Type;
+
+/** A Fly app, from `fly apps list --json`. */
+export const AutopilotFlyApp = Schema.Struct({
+  name: Schema.String,
+  /** Open string: `deployed`, `suspended`, `pending`, … */
+  status: Schema.String,
+  deployedAt: OptionalDateTime,
+});
+export type AutopilotFlyApp = typeof AutopilotFlyApp.Type;
+
+/** The Merrimo web deploy, from `~/.storyforge-daily/web-deploy.json`. */
+export const AutopilotWebDeploy = Schema.Struct({
+  sha: Schema.String,
+  at: OptionalDateTime,
+  /** Commits on Trippy's `origin/main` since the deployed one; null when git could not tell. */
+  behind: Schema.NullOr(NonNegativeInt),
+});
+export type AutopilotWebDeploy = typeof AutopilotWebDeploy.Type;
+
+export const AutopilotDeploys = Schema.Struct({
+  apps: Schema.Array(AutopilotFlyApp),
+  web: Schema.NullOr(AutopilotWebDeploy),
+});
+export type AutopilotDeploys = typeof AutopilotDeploys.Type;
+
+export const AutopilotNightlyFailure = Schema.Struct({
+  id: Schema.String,
+  module: Schema.String,
+  message: Schema.String,
+  /** Whether it fails when run alone: `fails`, `passes`, or empty when not tried. */
+  alone: Schema.String,
+});
+export type AutopilotNightlyFailure = typeof AutopilotNightlyFailure.Type;
+
+export const AutopilotNightlyBreak = Schema.Struct({
+  failures: Schema.Array(Schema.String),
+  culprit: Schema.String,
+  subject: Schema.String,
+  pr: Schema.NullOr(PositiveInt),
+  note: Schema.String,
+});
+export type AutopilotNightlyBreak = typeof AutopilotNightlyBreak.Type;
+
+/** The newest nightly full-suite run, from `~/.storyforge-autopilot/nightly/<date>/report.json`. */
+export const AutopilotNightly = Schema.Struct({
+  date: Schema.String,
+  sha: Schema.String,
+  green: Schema.Boolean,
+  /** When the report was written. */
+  finishedAt: OptionalDateTime,
+  failures: Schema.Array(AutopilotNightlyFailure),
+  breaks: Schema.Array(AutopilotNightlyBreak),
+});
+export type AutopilotNightly = typeof AutopilotNightly.Type;
+
+/** An open Trippy pull request and its AI review. */
+export const AutopilotPullRequest = Schema.Struct({
+  number: PositiveInt,
+  title: Schema.String,
+  branch: Schema.String,
+  url: Schema.String,
+  draft: Schema.Boolean,
+  /** The newest review's verdict, from the first 🟢, 🟡 or 🔴 in it; null before any. */
+  verdict: Schema.NullOr(Schema.Literals(["green", "yellow", "red"])),
+  reviewedAt: OptionalDateTime,
+  /** When the newest commit was committed. */
+  pushedAt: OptionalDateTime,
+});
+export type AutopilotPullRequest = typeof AutopilotPullRequest.Type;
+
+/** The AI reviewer's launchd job and log. */
+export const AutopilotReviewer = Schema.Struct({
+  /** launchd's state for the job (`running`, `not running`), or null when it is not loaded. */
+  state: Schema.NullOr(Schema.String),
+  lastExitCode: Schema.NullOr(Schema.Number),
+  logModifiedAt: OptionalDateTime,
+});
+export type AutopilotReviewer = typeof AutopilotReviewer.Type;
+
+export const AutopilotPullRequests = Schema.Struct({
+  pulls: Schema.Array(AutopilotPullRequest),
+  reviewer: AutopilotReviewer,
+});
+export type AutopilotPullRequests = typeof AutopilotPullRequests.Type;
+
+export const HostMemoryProcess = Schema.Struct({
+  pid: Schema.Number,
+  /** The process name, or what a virtual machine runs (`Docker VM`, `Tart VM <name>`). */
+  name: Schema.String,
+  bytes: Schema.Number,
+});
+export type HostMemoryProcess = typeof HostMemoryProcess.Type;
+
+export const HostMemoryReading = Schema.Struct({
+  at: Schema.DateTimeUtcFromString,
+  freePercent: Schema.Number,
+  compressorGiB: Schema.NullOr(Schema.Number),
+});
+export type HostMemoryReading = typeof HostMemoryReading.Type;
+
+export const HostMemory = Schema.Struct({
+  totalBytes: Schema.NullOr(Schema.Number),
+  freePercent: Schema.NullOr(Schema.Number),
+  compressorBytes: Schema.NullOr(Schema.Number),
+  top: Schema.Array(HostMemoryProcess),
+  /** The memory sampler's readings over the last 24 h, at most one per 10 minutes. */
+  history: Schema.Array(HostMemoryReading),
+});
+export type HostMemory = typeof HostMemory.Type;
+
+/** The autopilot doctor's watchdog, and what its handoff says is waiting on the user. */
+export const AutopilotDoctor = Schema.Struct({
+  checkedAt: OptionalDateTime,
+  startedAt: OptionalDateTime,
+  alerts: Schema.Array(Schema.String),
+  summary: Schema.String,
+  /** Markdown: the bullets under `## Waiting on the user` in the doctor's `HANDOFF.md`. */
+  waitingOnYou: Schema.NullOr(Schema.String),
+});
+export type AutopilotDoctor = typeof AutopilotDoctor.Type;
+
+const emptySectionStatus = () => ({
+  updatedAt: null,
+  stale: false,
+  error: null,
+});
+
+// Sections added after the first release decode as empty from a server that does not send them.
+const withDefault = <S extends Schema.Top>(schema: S, value: () => S["Encoded"]) =>
+  schema.pipe(Schema.withDecodingDefault(Effect.sync(value)));
+const sectionStatusWithDefault = withDefault(AutopilotSectionStatus, emptySectionStatus);
+
+const emptyHostMemory = () => ({
+  totalBytes: null,
+  freePercent: null,
+  compressorBytes: null,
+  top: [],
+  history: [],
+});
+
+const emptyPullRequests = () => ({
+  pulls: [],
+  reviewer: { state: null, lastExitCode: null, logModifiedAt: null },
+});
+
 export const AutopilotSnapshot = Schema.Struct({
   availability: Schema.Literals(["available", "unavailable"]),
   paused: Schema.Boolean,
@@ -136,12 +315,24 @@ export const AutopilotSnapshot = Schema.Struct({
   resources: Schema.Array(PoolResource),
   queueLength: NonNegativeInt,
   host: HostHealth,
+  daily: withDefault(Schema.NullOr(AutopilotDaily), () => null),
+  deploys: withDefault(AutopilotDeploys, () => ({ apps: [], web: null })),
+  nightly: withDefault(Schema.NullOr(AutopilotNightly), () => null),
+  prs: withDefault(AutopilotPullRequests, emptyPullRequests),
+  memory: withDefault(HostMemory, emptyHostMemory),
+  doctor: withDefault(Schema.NullOr(AutopilotDoctor), () => null),
   sections: Schema.Struct({
     autopilot: AutopilotSectionStatus,
     pool: AutopilotSectionStatus,
     builds: AutopilotSectionStatus,
     checks: AutopilotSectionStatus,
     host: AutopilotSectionStatus,
+    daily: sectionStatusWithDefault,
+    deploys: sectionStatusWithDefault,
+    nightly: sectionStatusWithDefault,
+    prs: sectionStatusWithDefault,
+    memory: sectionStatusWithDefault,
+    doctor: sectionStatusWithDefault,
   }),
 });
 export type AutopilotSnapshot = typeof AutopilotSnapshot.Type;
@@ -240,4 +431,47 @@ export class SessionAdoptFailure extends Schema.TaggedError<SessionAdoptFailure>
   override get message(): string {
     return `${this.code}: ${this.detail}`;
   }
+}
+
+/**
+ * Where a pull request stands with the AI reviewer: `ready` when the newest review came after the
+ * last push and is 🟢 or 🟡, `needs-fixes` when it came after the last push and is 🔴, and
+ * `waiting` otherwise (no review yet, or a push since the last one).
+ */
+export type AutopilotPullRequestState = "ready" | "waiting" | "needs-fixes";
+
+export function autopilotPullRequestState(pull: AutopilotPullRequest): AutopilotPullRequestState {
+  const reviewed = pull.reviewedAt;
+  if (pull.verdict === null || reviewed === null) return "waiting";
+  const afterPush =
+    pull.pushedAt === null ||
+    DateTime.toEpochMillis(reviewed) >= DateTime.toEpochMillis(pull.pushedAt);
+  if (!afterPush) return "waiting";
+  return pull.verdict === "red" ? "needs-fixes" : "ready";
+}
+
+/** How long after its 05:30 start the daily may take before a missing run counts as missed. */
+const AUTOPILOT_DAILY_GRACE_MS = 3 * 60 * 60 * 1000;
+/** A daily log written to this recently means the daily is running now. */
+const AUTOPILOT_DAILY_ACTIVE_MS = 15 * 60 * 1000;
+
+/**
+ * Where today's daily stands: `ran` (the last run is from after today's start), `running` (no
+ * result yet, but its log was written in the last 15 minutes), `due` (not yet 3 hours past the
+ * start), or `missed`. `unknown` when the server has no daily or did not say when it starts.
+ */
+export type AutopilotDailyState = "ran" | "running" | "due" | "missed" | "unknown";
+
+export function autopilotDailyState(
+  daily: AutopilotDaily | null,
+  now: DateTime.Utc,
+): AutopilotDailyState {
+  const scheduled = daily?.scheduledAt ?? null;
+  if (daily === null || scheduled === null) return "unknown";
+  const start = DateTime.toEpochMillis(scheduled);
+  const nowMs = DateTime.toEpochMillis(now);
+  if (daily.at !== null && DateTime.toEpochMillis(daily.at) >= start) return "ran";
+  const log = daily.logModifiedAt === null ? null : DateTime.toEpochMillis(daily.logModifiedAt);
+  if (log !== null && log >= start && nowMs - log <= AUTOPILOT_DAILY_ACTIVE_MS) return "running";
+  return nowMs < start + AUTOPILOT_DAILY_GRACE_MS ? "due" : "missed";
 }

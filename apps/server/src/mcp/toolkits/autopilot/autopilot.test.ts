@@ -71,23 +71,72 @@ const snapshot: AutopilotSnapshot = {
   resources: [],
   queueLength: 2,
   host: { diskFreeGiB: 50, swapUsedMiB: 0, swapTotalMiB: 0, diskHistory: [] },
-  sections: { autopilot: status, pool: status, builds: status, checks: status, host: status },
+  daily: null,
+  deploys: { apps: [{ name: "merrimo-web", status: "deployed", deployedAt: at }], web: null },
+  nightly: null,
+  prs: {
+    pulls: [
+      {
+        number: 2573,
+        title: "Looks on iPhone",
+        branch: "fb-1529",
+        url: "https://github.com/mathieutozer/Trippy/pull/2573",
+        draft: false,
+        verdict: "red",
+        reviewedAt: DateTime.makeUnsafe("2026-12-10T11:00:00.000Z"),
+        pushedAt: at,
+      },
+    ],
+    reviewer: { state: "running", lastExitCode: 0, logModifiedAt: at },
+  },
+  memory: {
+    totalBytes: 512 * 1024 ** 3,
+    freePercent: 74,
+    compressorBytes: 110 * 1024 ** 3,
+    top: [{ pid: 5221, name: "Tart VM ci-macos27-b", bytes: 49 * 1024 ** 3 }],
+    history: [],
+  },
+  doctor: null,
+  sections: {
+    autopilot: status,
+    pool: status,
+    builds: status,
+    checks: status,
+    host: status,
+    daily: status,
+    deploys: status,
+    nightly: status,
+    prs: status,
+    memory: status,
+    doctor: status,
+  },
 };
 
 const makeHarness = Effect.fn("makeAutopilotHarness")(function* () {
   const calls = yield* Ref.make<ReadonlyArray<string>>([]);
   const record = (call: string) => Ref.update(calls, (all) => [...all, call]);
   const layerDependencies = Layer.mergeAll(
-    Layer.mock(AutopilotSource.AutopilotSource)({
-      snapshot: Stream.make(snapshot),
-      // The status tool reads through `fresh`, which refreshes the snapshot when it is out of date.
-      current: Effect.die("the status tool must read fresh"),
-      fresh: Effect.succeed(snapshot),
-    }),
-    Layer.mock(AutopilotActions.AutopilotActions)({
-      setPaused: (paused) => record(`setPaused:${paused}`),
-      releaseLane: (worker) => record(`releaseLane:${worker}`),
-    }),
+    Layer.succeed(
+      AutopilotSource.AutopilotSource,
+      AutopilotSource.AutopilotSource.of({
+        snapshot: Stream.make(snapshot),
+        // The status tool reads through `fresh`, which refreshes the snapshot when it is out of date.
+        current: Effect.die("the status tool must read fresh"),
+        fresh: Effect.succeed(snapshot),
+        refresh: () => Effect.void,
+        dailyLogs: Effect.succeed({ stdout: [], stderr: [] }),
+      }),
+    ),
+    Layer.succeed(
+      AutopilotActions.AutopilotActions,
+      AutopilotActions.AutopilotActions.of({
+        setPaused: (paused) => record(`setPaused:${paused}`),
+        releaseLane: (worker) => record(`releaseLane:${worker}`),
+        postComment: () => Effect.die("no tool posts a comment"),
+        launchBuild: () => Effect.die("no tool launches a build"),
+        releaseLease: () => Effect.die("no tool releases a lease"),
+      }),
+    ),
     McpToolAccessTestkit.liveThreadsLayer,
   );
   const toolkit = yield* AutopilotToolkit.pipe(
@@ -127,6 +176,25 @@ describe("autopilot toolkit", () => {
       const builds = yield* call("t3_autopilot_status", { section: "builds" });
       expect(builds.work).toBeUndefined();
       expect(builds.builds).toEqual([]);
+    }),
+  );
+
+  it.effect("status tool reads the operations sections", () =>
+    Effect.gen(function* () {
+      const { call } = yield* makeHarness();
+      const prs = yield* call("t3_autopilot_status", { section: "prs" });
+      expect(prs.work).toBeUndefined();
+      // Reviewed after the push and red: the PR needs fixes.
+      expect(prs.prs?.pulls.map((pull) => [pull.number, pull.state])).toEqual([
+        [2573, "needs-fixes"],
+      ]);
+      const memory = yield* call("t3_autopilot_status", { section: "memory" });
+      expect(memory.memory).toMatchObject({ totalGiB: 512, freePercent: 74, compressorGiB: 110 });
+      expect(memory.memory?.top).toEqual([{ pid: 5221, name: "Tart VM ci-macos27-b", gib: 49 }]);
+      const all = yield* call("t3_autopilot_status", {});
+      expect(Object.keys(all)).toEqual(
+        expect.arrayContaining(["daily", "deploys", "nightly", "prs", "memory", "doctor"]),
+      );
     }),
   );
 

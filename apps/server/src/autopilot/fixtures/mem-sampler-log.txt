@@ -1,0 +1,51 @@
+2026-12-13 23:53:17 free=67% wired=31.3G compressor=134.3G gpu_in_use=5.5G
+2026-12-13 23:54:17 free=67% wired=31.3G compressor=134.3G gpu_in_use=5.6G
+2026-12-13 23:55:17 free=67% wired=31.4G compressor=134.2G gpu_in_use=5.5G
+2026-12-13 23:56:18 free=67% wired=31.4G compressor=134.2G gpu_in_use=5.5G
+2026-12-13 23:57:18 free=67% wired=31.4G compressor=134.1G gpu_in_use=5.5G
+2026-12-13 23:58:18 free=67% wired=31.3G compressor=134.1G gpu_in_use=5.5G
+2026-12-13 23:59:18 free=67% wired=31.4G compressor=134.0G gpu_in_use=5.5G
+2026-12-14 00:00:19 free=67% wired=31.4G compressor=133.9G gpu_in_use=5.5G
+2026-12-14 00:01:19 free=67% wired=31.5G compressor=133.9G gpu_in_use=5.6G
+2026-12-14 00:02:26 free=67% wired=31.9G compressor=133.9G gpu_in_use=5.9G
+2026-12-14 00:03:32 free=67% wired=31.5G compressor=133.9G gpu_in_use=5.5G
+2026-12-14 00:04:37 free=67% wired=31.5G compressor=133.9G gpu_in_use=5.5G
+2026-12-14 00:05:39 free=67% wired=31.5G compressor=133.9G gpu_in_use=5.5G
+2026-12-14 00:06:40 free=67% wired=31.5G compressor=133.8G gpu_in_use=5.5G
+2026-12-14 00:07:40 free=67% wired=31.6G compressor=133.8G gpu_in_use=5.6G
+2026-12-14 00:08:40 free=67% wired=31.5G compressor=133.8G gpu_in_use=5.5G
+2026-12-14 00:09:41 free=67% wired=31.5G compressor=133.8G gpu_in_use=5.5G
+2026-12-14 00:10:41 free=67% wired=31.5G compressor=133.7G gpu_in_use=5.5G
+2026-12-14 00:11:41 free=67% wired=31.5G compressor=133.7G gpu_in_use=5.5G
+2026-12-14 00:12:41 free=66% wired=41.8G compressor=130.7G gpu_in_use=14.9G
+2026-12-14 00:13:42 free=68% wired=31.5G compressor=130.7G gpu_in_use=5.5G
+2026-12-14 00:14:43 free=68% wired=32.3G compressor=130.7G gpu_in_use=6.2G
+2026-12-14 00:15:44 free=68% wired=32.3G compressor=130.6G gpu_in_use=6.2G
+2026-12-14 00:16:44 free=65% wired=44.0G compressor=130.6G gpu_in_use=16.8G
+2026-12-14 00:17:44 free=68% wired=32.4G compressor=130.6G gpu_in_use=6.2G
+2026-12-14 00:18:45 free=68% wired=32.7G compressor=130.6G gpu_in_use=6.0G
+2026-12-14 00:19:45 free=68% wired=32.2G compressor=130.6G gpu_in_use=5.5G
+2026-12-14 00:20:45 free=67% wired=32.3G compressor=134.7G gpu_in_use=5.5G
+2026-12-14 00:23:38 free=-1% wired=55.4G compressor=134.1G gpu_in_use=30.6G
+  LOW MEMORY: biggest by name
+     225.1G x5   com.apple.Virtua
+      63.0G x1   fseventsd
+      52.1G x4   python3.12
+      17.0G x1   mirai
+      15.3G x3   python3.11
+       6.8G x32  SimMetalHost
+       4.1G x2   com.docker.backe
+       4.1G x1   Finder
+       2.3G x1   tuist
+       2.2G x10  SimRenderServer
+       1.8G x43  com.apple.gpusw.
+       1.6G x3   Merrimo
+       1.5G x1   loginwindow
+       1.1G x1   WindowServer
+       1.0G x9   SpringBoard
+  biggest processes
+     128.0G pid 68056 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.V  [cwd /]
+      63.0G pid 384 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd  [cwd ]
+      52.0G pid 11683 /Users/me/Library/Application Support/StoryForge/runtime/v0.37.0/.venv/bin/python main.py --listen 0.0.0.0 --port 8188 --base-directory /Users/me/Library/  [cwd /Users/me/Library/Application Support/StoryForge/comfyui-v0.37.0]
+      49.0G pid 1140 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.V  [cwd /]
+      48.0G pid 5221 /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.V  [cwd /]

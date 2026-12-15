@@ -1,0 +1,478 @@
+[
+  {
+    "ID": "merrimo-app-preview",
+    "InternalNumericID": 0,
+    "Name": "merrimo-app-preview",
+    "State": "",
+    "Status": "suspended",
+    "Deployed": true,
+    "Hostname": "",
+    "AppURL": "",
+    "Version": 0,
+    "NetworkID": 0,
+    "Network": "",
+    "Release": null,
+    "Organization": {
+      "ID": "",
+      "InternalNumericID": "",
+      "Name": "Mathieu Tozer",
+      "RemoteBuilderImage": "",
+      "RemoteBuilderApp": null,
+      "Slug": "personal",
+      "RawSlug": "",
+      "Type": "",
+      "PaidPlan": false,
+      "Billable": false,
+      "Settings": null,
+      "AllowedReplaySourceOrgSlugs": null,
+      "AllowAllCrossNetworkReplays": false,
+      "WireGuardPeer": null,
+      "WireGuardPeers": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "DelegatedWireGuardTokens": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "LoggedCertificates": null
+    },
+    "Secrets": null,
+    "CurrentRelease": {
+      "ID": "",
+      "Version": 0,
+      "Stable": false,
+      "InProgress": false,
+      "Reason": "",
+      "Description": "",
+      "Status": "",
+      "DeploymentStrategy": "",
+      "Metadata": null,
+      "User": {
+        "ID": "",
+        "Name": "",
+        "Email": "",
+        "EnablePaidHobby": false
+      },
+      "EvaluationID": "",
+      "CreatedAt": "2026-12-13T14:53:42.354Z",
+      "ImageRef": ""
+    },
+    "Releases": {
+      "Nodes": null
+    },
+    "IPAddresses": {
+      "Nodes": null
+    },
+    "EgressIpAddresses": {
+      "Nodes": null
+    },
+    "SharedIPAddress": "",
+    "CNAMETarget": "",
+    "IPAddress": null,
+    "Certificates": {
+      "Nodes": null
+    },
+    "Certificate": {
+      "ID": "",
+      "AcmeDNSConfigured": false,
+      "AcmeALPNConfigured": false,
+      "Configured": false,
+      "CertificateAuthority": "",
+      "CreatedAt": "0001-01-01T00:00:00Z",
+      "DNSProvider": "",
+      "DNSValidationInstructions": "",
+      "DNSValidationHostname": "",
+      "DNSValidationTarget": "",
+      "Hostname": "",
+      "Source": "",
+      "ClientStatus": "",
+      "IsApex": false,
+      "IsWildcard": false,
+      "ValidationErrors": null,
+      "Issued": {
+        "Nodes": null
+      }
+    },
+    "PostgresAppRole": null,
+    "Image": null,
+    "ImageUpgradeAvailable": false,
+    "ImageVersionTrackingEnabled": false,
+    "ImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "LatestImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "PlatformVersion": "",
+    "Machines": {
+      "Nodes": null
+    },
+    "CurrentLock": null
+  },
+  {
+    "ID": "merrimo-web",
+    "InternalNumericID": 0,
+    "Name": "merrimo-web",
+    "State": "",
+    "Status": "deployed",
+    "Deployed": true,
+    "Hostname": "",
+    "AppURL": "",
+    "Version": 0,
+    "NetworkID": 0,
+    "Network": "",
+    "Release": null,
+    "Organization": {
+      "ID": "",
+      "InternalNumericID": "",
+      "Name": "Mathieu Tozer",
+      "RemoteBuilderImage": "",
+      "RemoteBuilderApp": null,
+      "Slug": "personal",
+      "RawSlug": "",
+      "Type": "",
+      "PaidPlan": false,
+      "Billable": false,
+      "Settings": null,
+      "AllowedReplaySourceOrgSlugs": null,
+      "AllowAllCrossNetworkReplays": false,
+      "WireGuardPeer": null,
+      "WireGuardPeers": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "DelegatedWireGuardTokens": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "LoggedCertificates": null
+    },
+    "Secrets": null,
+    "CurrentRelease": {
+      "ID": "",
+      "Version": 0,
+      "Stable": false,
+      "InProgress": false,
+      "Reason": "",
+      "Description": "",
+      "Status": "",
+      "DeploymentStrategy": "",
+      "Metadata": null,
+      "User": {
+        "ID": "",
+        "Name": "",
+        "Email": "",
+        "EnablePaidHobby": false
+      },
+      "EvaluationID": "",
+      "CreatedAt": "2026-12-10T21:38:57.896Z",
+      "ImageRef": ""
+    },
+    "Releases": {
+      "Nodes": null
+    },
+    "IPAddresses": {
+      "Nodes": null
+    },
+    "EgressIpAddresses": {
+      "Nodes": null
+    },
+    "SharedIPAddress": "",
+    "CNAMETarget": "",
+    "IPAddress": null,
+    "Certificates": {
+      "Nodes": null
+    },
+    "Certificate": {
+      "ID": "",
+      "AcmeDNSConfigured": false,
+      "AcmeALPNConfigured": false,
+      "Configured": false,
+      "CertificateAuthority": "",
+      "CreatedAt": "0001-01-01T00:00:00Z",
+      "DNSProvider": "",
+      "DNSValidationInstructions": "",
+      "DNSValidationHostname": "",
+      "DNSValidationTarget": "",
+      "Hostname": "",
+      "Source": "",
+      "ClientStatus": "",
+      "IsApex": false,
+      "IsWildcard": false,
+      "ValidationErrors": null,
+      "Issued": {
+        "Nodes": null
+      }
+    },
+    "PostgresAppRole": null,
+    "Image": null,
+    "ImageUpgradeAvailable": false,
+    "ImageVersionTrackingEnabled": false,
+    "ImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "LatestImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "PlatformVersion": "",
+    "Machines": {
+      "Nodes": null
+    },
+    "CurrentLock": null
+  },
+  {
+    "ID": "tozer-storyforge",
+    "InternalNumericID": 0,
+    "Name": "tozer-storyforge",
+    "State": "",
+    "Status": "deployed",
+    "Deployed": true,
+    "Hostname": "",
+    "AppURL": "",
+    "Version": 0,
+    "NetworkID": 0,
+    "Network": "",
+    "Release": null,
+    "Organization": {
+      "ID": "",
+      "InternalNumericID": "",
+      "Name": "Mathieu Tozer",
+      "RemoteBuilderImage": "",
+      "RemoteBuilderApp": null,
+      "Slug": "personal",
+      "RawSlug": "",
+      "Type": "",
+      "PaidPlan": false,
+      "Billable": false,
+      "Settings": null,
+      "AllowedReplaySourceOrgSlugs": null,
+      "AllowAllCrossNetworkReplays": false,
+      "WireGuardPeer": null,
+      "WireGuardPeers": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "DelegatedWireGuardTokens": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "LoggedCertificates": null
+    },
+    "Secrets": null,
+    "CurrentRelease": {
+      "ID": "",
+      "Version": 0,
+      "Stable": false,
+      "InProgress": false,
+      "Reason": "",
+      "Description": "",
+      "Status": "",
+      "DeploymentStrategy": "",
+      "Metadata": null,
+      "User": {
+        "ID": "",
+        "Name": "",
+        "Email": "",
+        "EnablePaidHobby": false
+      },
+      "EvaluationID": "",
+      "CreatedAt": "2026-12-15T21:32:01.61Z",
+      "ImageRef": ""
+    },
+    "Releases": {
+      "Nodes": null
+    },
+    "IPAddresses": {
+      "Nodes": null
+    },
+    "EgressIpAddresses": {
+      "Nodes": null
+    },
+    "SharedIPAddress": "",
+    "CNAMETarget": "",
+    "IPAddress": null,
+    "Certificates": {
+      "Nodes": null
+    },
+    "Certificate": {
+      "ID": "",
+      "AcmeDNSConfigured": false,
+      "AcmeALPNConfigured": false,
+      "Configured": false,
+      "CertificateAuthority": "",
+      "CreatedAt": "0001-01-01T00:00:00Z",
+      "DNSProvider": "",
+      "DNSValidationInstructions": "",
+      "DNSValidationHostname": "",
+      "DNSValidationTarget": "",
+      "Hostname": "",
+      "Source": "",
+      "ClientStatus": "",
+      "IsApex": false,
+      "IsWildcard": false,
+      "ValidationErrors": null,
+      "Issued": {
+        "Nodes": null
+      }
+    },
+    "PostgresAppRole": null,
+    "Image": null,
+    "ImageUpgradeAvailable": false,
+    "ImageVersionTrackingEnabled": false,
+    "ImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "LatestImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "PlatformVersion": "",
+    "Machines": {
+      "Nodes": null
+    },
+    "CurrentLock": null
+  },
+  {
+    "ID": "tozer-trips-web",
+    "InternalNumericID": 0,
+    "Name": "tozer-trips-web",
+    "State": "",
+    "Status": "suspended",
+    "Deployed": true,
+    "Hostname": "",
+    "AppURL": "",
+    "Version": 0,
+    "NetworkID": 0,
+    "Network": "",
+    "Release": null,
+    "Organization": {
+      "ID": "",
+      "InternalNumericID": "",
+      "Name": "Mathieu Tozer",
+      "RemoteBuilderImage": "",
+      "RemoteBuilderApp": null,
+      "Slug": "personal",
+      "RawSlug": "",
+      "Type": "",
+      "PaidPlan": false,
+      "Billable": false,
+      "Settings": null,
+      "AllowedReplaySourceOrgSlugs": null,
+      "AllowAllCrossNetworkReplays": false,
+      "WireGuardPeer": null,
+      "WireGuardPeers": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "DelegatedWireGuardTokens": {
+        "Nodes": null,
+        "Edges": null
+      },
+      "LoggedCertificates": null
+    },
+    "Secrets": null,
+    "CurrentRelease": {
+      "ID": "",
+      "Version": 0,
+      "Stable": false,
+      "InProgress": false,
+      "Reason": "",
+      "Description": "",
+      "Status": "",
+      "DeploymentStrategy": "",
+      "Metadata": null,
+      "User": {
+        "ID": "",
+        "Name": "",
+        "Email": "",
+        "EnablePaidHobby": false
+      },
+      "EvaluationID": "",
+      "CreatedAt": "2026-10-15T12:14:33.501Z",
+      "ImageRef": ""
+    },
+    "Releases": {
+      "Nodes": null
+    },
+    "IPAddresses": {
+      "Nodes": null
+    },
+    "EgressIpAddresses": {
+      "Nodes": null
+    },
+    "SharedIPAddress": "",
+    "CNAMETarget": "",
+    "IPAddress": null,
+    "Certificates": {
+      "Nodes": null
+    },
+    "Certificate": {
+      "ID": "",
+      "AcmeDNSConfigured": false,
+      "AcmeALPNConfigured": false,
+      "Configured": false,
+      "CertificateAuthority": "",
+      "CreatedAt": "0001-01-01T00:00:00Z",
+      "DNSProvider": "",
+      "DNSValidationInstructions": "",
+      "DNSValidationHostname": "",
+      "DNSValidationTarget": "",
+      "Hostname": "",
+      "Source": "",
+      "ClientStatus": "",
+      "IsApex": false,
+      "IsWildcard": false,
+      "ValidationErrors": null,
+      "Issued": {
+        "Nodes": null
+      }
+    },
+    "PostgresAppRole": null,
+    "Image": null,
+    "ImageUpgradeAvailable": false,
+    "ImageVersionTrackingEnabled": false,
+    "ImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "LatestImageDetails": {
+      "Registry": "",
+      "Repository": "",
+      "Tag": "",
+      "Version": "",
+      "Digest": ""
+    },
+    "PlatformVersion": "",
+    "Machines": {
+      "Nodes": null
+    },
+    "CurrentLock": null
+  }
+]

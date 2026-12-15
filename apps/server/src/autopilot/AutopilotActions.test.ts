@@ -69,6 +69,7 @@ const makeHarness = Effect.fn(function* (options: {
     current: Effect.die("unused") as never,
     fresh: Effect.die("unused") as never,
     refresh: (section) => Ref.update(refreshes, (all) => [...all, section]),
+    dailyLogs: Effect.die("unused") as never,
   });
   const availability = options.availability ?? "available";
   const layer = AutopilotActions.layer.pipe(

@@ -1,4 +1,8 @@
-import type { AutopilotSectionStatus, AutopilotSnapshot } from "@t3tools/contracts";
+import type {
+  AutopilotDailyLogs,
+  AutopilotSectionStatus,
+  AutopilotSnapshot,
+} from "@t3tools/contracts";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveCommandPath } from "@t3tools/shared/shell";
 import * as Cause from "effect/Cause";
@@ -34,6 +38,27 @@ import {
   parsePoolStatus,
   parseSwapUsage,
 } from "./parse.ts";
+import {
+  dailyScheduledAt,
+  logTail,
+  nameMemoryProcesses,
+  nightlyFolders,
+  parseCount,
+  parseDailyLastRun,
+  parseDoctorLast,
+  parseFlyApps,
+  parseLaunchctlPrint,
+  parseMemoryPressureFree,
+  parseMemSamplerLog,
+  parseMemsize,
+  parseNightlyReport,
+  parsePs,
+  parsePullRequests,
+  parseTopMemory,
+  parseVmStatCompressor,
+  parseWebDeploy,
+  waitingOnUser,
+} from "./opsParse.ts";
 import { autopilotPaths } from "./paths.ts";
 
 export type AutopilotSectionName = keyof AutopilotSnapshot["sections"];
@@ -57,6 +82,8 @@ export class AutopilotSource extends Context.Service<
      * last run. The other sections finish before this returns.
      */
     readonly refresh: (section: AutopilotRefreshTarget) => Effect.Effect<void>;
+    /** The last lines of the daily build's logs, read on demand; empty where a log is missing. */
+    readonly dailyLogs: Effect.Effect<AutopilotDailyLogs>;
   }
 >()("t3/autopilot/AutopilotSource") {}
 
@@ -86,6 +113,41 @@ const ERROR_MAX_LENGTH = 300;
 const READ_CONCURRENCY = 8;
 const DF = "/bin/df";
 const SYSCTL = "/usr/sbin/sysctl";
+const TAIL = "/usr/bin/tail";
+const TOP = "/usr/bin/top";
+const PS = "/bin/ps";
+const VM_STAT = "/usr/bin/vm_stat";
+const MEMORY_PRESSURE = "/usr/bin/memory_pressure";
+const LAUNCHCTL = "/bin/launchctl";
+// `fly` and `gh` go over the network; they get the longer limit actions get.
+const NETWORK_TIMEOUT = Duration.seconds(30);
+const TRIPPY_REPO = "mathieutozer/Trippy";
+// GitHub refuses a query that could reach 500,000 nodes, and each pull request's commits and
+// their authors count 100 × 100: 40 pull requests stay under it. gh lists the newest first.
+const PR_LIMIT = 40;
+const REVIEWER_JOB = "com.user.pr-reviewer";
+const DAILY_LOG_LINES = 40;
+// The sampler writes a line a minute; this covers a day plus the process lists low samples add.
+const MEM_SAMPLER_LINES = 4000;
+const TOP_PROCESSES = 8;
+const NIGHTLY_FOLDERS_TRIED = 3;
+
+/** How often each of the operations sections is read: while a client watches, and otherwise. */
+const POLL = {
+  daily: { live: Duration.minutes(1), idle: Duration.minutes(10) },
+  deploys: {
+    live: Duration.minutes(10),
+    idle: Duration.minutes(30),
+    backoffMax: Duration.hours(1),
+  },
+  nightly: { live: Duration.minutes(2), idle: Duration.minutes(15) },
+  prs: { live: Duration.minutes(3), idle: Duration.minutes(15), backoffMax: Duration.minutes(30) },
+  memory: { live: Duration.minutes(1), idle: Duration.minutes(5) },
+  doctor: { live: Duration.seconds(30), idle: Duration.minutes(5) },
+} satisfies Record<
+  string,
+  { live: Duration.Duration; idle: Duration.Duration; backoffMax?: Duration.Duration }
+>;
 
 const emptySection: AutopilotSectionStatus = { updatedAt: null, stale: false, error: null };
 
@@ -102,12 +164,24 @@ const emptySnapshot = (availability: AutopilotSnapshot["availability"]): Autopil
   resources: [],
   queueLength: 0,
   host: { diskFreeGiB: null, swapUsedMiB: null, swapTotalMiB: null, diskHistory: [] },
+  daily: null,
+  deploys: { apps: [], web: null },
+  nightly: null,
+  prs: { pulls: [], reviewer: { state: null, lastExitCode: null, logModifiedAt: null } },
+  memory: { totalBytes: null, freePercent: null, compressorBytes: null, top: [], history: [] },
+  doctor: null,
   sections: {
     autopilot: emptySection,
     pool: emptySection,
     builds: emptySection,
     checks: emptySection,
     host: emptySection,
+    daily: emptySection,
+    deploys: emptySection,
+    nightly: emptySection,
+    prs: emptySection,
+    memory: emptySection,
+    doctor: emptySection,
   },
 });
 
@@ -119,6 +193,8 @@ const decodeJson = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Unkno
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+
+const toUtc = (millis: number) => DateTime.makeUnsafe(millis);
 
 const newestFirst = (a: DateTime.Utc | null, b: DateTime.Utc | null) =>
   (b === null ? -Infinity : DateTime.toEpochMillis(b)) -
@@ -141,9 +217,14 @@ const make = Effect.gen(function* () {
       current,
       fresh: current,
       refresh: Effect.fn("AutopilotSource.refresh")(() => Effect.void),
+      dailyLogs: Effect.succeed({ stdout: [], stderr: [] }),
     });
   }
   const poolCli = yield* resolveCommandPath("resource-pool");
+  const flyCli = (yield* resolveCommandPath("fly")) ?? (yield* resolveCommandPath("flyctl"));
+  const ghCli = yield* resolveCommandPath("gh");
+  const gitCli = yield* resolveCommandPath("git");
+  const userId = yield* HostProcess.UserId;
   yield* SubscriptionRef.set(snapshotRef, emptySnapshot("available"));
 
   const writeLock = yield* Semaphore.make(1);
@@ -193,6 +274,7 @@ const make = Effect.gen(function* () {
         }
       }),
     );
+    return outcome._tag === "Success";
   });
 
   const runCommand = (command: string, args: ReadonlyArray<string>, timeout: Duration.Duration) => {
@@ -278,7 +360,7 @@ const make = Effect.gen(function* () {
           // The log is in local time; a Date from the Effect clock keeps the 24 h window testable.
           diskHistory: parseDiskWatchLog(
             Option.getOrElse(log, () => ""),
-            // @effect-diagnostics-next-line globalDateInEffect:off
+            // oxlint-disable-next-line effecttsgo/global-date-in-effect -- the log is local time
             new Date(at),
           ),
         },
@@ -341,6 +423,247 @@ const make = Effect.gen(function* () {
           .toSorted((a, b) => newestFirst(a.finishedAt, b.finishedAt)),
       };
     }).pipe(Effect.mapError((error) => error.message)),
+  );
+
+  // ── Operations sections: the daily release, deploys, the nightly run, PRs, memory, the doctor ──
+
+  const parseJson = (label: string) => (text: string) =>
+    Effect.fromOption(decodeJson(text)).pipe(Effect.mapError(() => `${label} is not valid JSON`));
+
+  const fileTime = (file: string) =>
+    fs.stat(file).pipe(
+      Effect.map((info) =>
+        Option.match(info.mtime, { onNone: () => null, onSome: (date) => toUtc(date.getTime()) }),
+      ),
+      Effect.orElseSucceed(() => null),
+    );
+
+  /** The last `lines` lines of a file, or "" when it does not exist. */
+  const tailFile = (file: string, lines: number) =>
+    fs.exists(file).pipe(
+      Effect.mapError((error) => error.message),
+      Effect.flatMap((exists) =>
+        exists
+          ? runCommand(TAIL, ["-n", String(lines), file], COMMAND_TIMEOUT)
+          : Effect.succeed(""),
+      ),
+    );
+
+  // Log times and the daily's schedule are local; a Date from the Effect clock keeps them testable.
+  // oxlint-disable-next-line effecttsgo/global-date -- local calendar time, from the Effect clock
+  const localNow = Effect.map(Clock.currentTimeMillis, (millis) => new Date(millis));
+
+  const refreshDaily = applySection(
+    "daily",
+    Effect.gen(function* () {
+      const [text, logModifiedAt] = yield* Effect.all(
+        [
+          readOptionalFile(paths.dailyLastRun).pipe(Effect.mapError((error) => error.message)),
+          fileTime(paths.dailyStdoutLog),
+        ],
+        { concurrency: "unbounded" },
+      );
+      const scheduledAt = toUtc(dailyScheduledAt(yield* localNow).getTime());
+      if (Option.isNone(text)) return { daily: null };
+      const json = yield* parseJson("last-run.json")(text.value);
+      return { daily: parseDailyLastRun(json, scheduledAt, logModifiedAt) };
+    }),
+  );
+
+  const dailyLogs = Effect.forEach(
+    [paths.dailyStdoutLog, paths.dailyStderrLog],
+    (file) =>
+      tailFile(file, DAILY_LOG_LINES).pipe(
+        Effect.map((text) => logTail(text, DAILY_LOG_LINES)),
+        Effect.orElseSucceed(() => [] as string[]),
+      ),
+    { concurrency: "unbounded" },
+  ).pipe(Effect.map(([stdout = [], stderr = []]) => ({ stdout, stderr })));
+
+  const refreshDeploys = applySection(
+    "deploys",
+    Effect.gen(function* () {
+      if (flyCli === null) return yield* Effect.fail("fly was not found on PATH");
+      const [flyText, webText] = yield* Effect.all(
+        [
+          runCommand(flyCli, ["apps", "list", "--json"], NETWORK_TIMEOUT),
+          readOptionalFile(paths.dailyWebDeploy).pipe(Effect.orElseSucceed(() => Option.none())),
+        ],
+        { concurrency: "unbounded" },
+      );
+      const flyJson = yield* parseJson("fly apps list --json")(flyText);
+      if (!Array.isArray(flyJson)) {
+        return yield* Effect.fail("fly apps list --json printed JSON that is not a list");
+      }
+      const web = Option.isSome(webText)
+        ? Option.match(decodeJson(webText.value), {
+            onNone: () => null,
+            onSome: parseWebDeploy,
+          })
+        : null;
+      // Read only: no fetch, so this counts against what the checkout last fetched.
+      const behind =
+        web === null || gitCli === null
+          ? null
+          : yield* runCommand(
+              gitCli,
+              [
+                "--no-optional-locks",
+                "-C",
+                paths.trippyCheckout,
+                "rev-list",
+                "--count",
+                `${web.sha}..origin/main`,
+              ],
+              COMMAND_TIMEOUT,
+            ).pipe(
+              Effect.map(parseCount),
+              Effect.orElseSucceed(() => null),
+            );
+      return {
+        deploys: { apps: parseFlyApps(flyJson), web: web === null ? null : { ...web, behind } },
+      };
+    }),
+  );
+
+  const readNightlyFolder = (folder: string) => {
+    const file = path.join(paths.nightlyDir, folder, "report.json");
+    return readJsonEntry(file).pipe(
+      Effect.flatMap((json) =>
+        Option.isNone(json)
+          ? Effect.succeed(null)
+          : fileTime(file).pipe(
+              Effect.map((finishedAt) => parseNightlyReport(json.value, folder, finishedAt)),
+            ),
+      ),
+    );
+  };
+
+  const refreshNightly = applySection(
+    "nightly",
+    Effect.gen(function* () {
+      // The newest folder has no report while that night's run is still going; use the one before.
+      const folders = nightlyFolders(yield* listDirectory(paths.nightlyDir)).slice(
+        0,
+        NIGHTLY_FOLDERS_TRIED,
+      );
+      for (const folder of folders) {
+        const report = yield* readNightlyFolder(folder);
+        if (report !== null) return { nightly: report };
+      }
+      return { nightly: null };
+    }).pipe(Effect.mapError((error) => error.message)),
+  );
+
+  const readReviewer = Effect.all(
+    [
+      userId === undefined
+        ? Effect.succeed("")
+        : runCommand(LAUNCHCTL, ["print", `gui/${userId}/${REVIEWER_JOB}`], COMMAND_TIMEOUT).pipe(
+            // A job that is not loaded makes launchctl exit non-zero.
+            Effect.orElseSucceed(() => ""),
+          ),
+      fileTime(paths.reviewerLog),
+    ],
+    { concurrency: "unbounded" },
+  ).pipe(
+    Effect.map(([launchctl, logModifiedAt]) => ({
+      ...parseLaunchctlPrint(launchctl),
+      logModifiedAt,
+    })),
+  );
+
+  const refreshPrs = applySection(
+    "prs",
+    Effect.gen(function* () {
+      if (ghCli === null) return yield* Effect.fail("gh was not found on PATH");
+      const [text, reviewer] = yield* Effect.all(
+        [
+          runCommand(
+            ghCli,
+            [
+              "pr",
+              "list",
+              "-R",
+              TRIPPY_REPO,
+              "--state",
+              "open",
+              "--limit",
+              String(PR_LIMIT),
+              "--json",
+              "number,title,headRefName,headRefOid,isDraft,url,commits,reviews",
+            ],
+            NETWORK_TIMEOUT,
+          ),
+          readReviewer,
+        ],
+        { concurrency: "unbounded" },
+      );
+      const json = yield* parseJson("gh pr list")(text);
+      if (!Array.isArray(json))
+        return yield* Effect.fail("gh pr list printed JSON that is not a list");
+      return { prs: { pulls: parsePullRequests(json), reviewer } };
+    }),
+  );
+
+  const refreshMemory = applySection(
+    "memory",
+    Effect.gen(function* () {
+      const optional = (effect: Effect.Effect<string, string>) =>
+        effect.pipe(Effect.orElseSucceed(() => ""));
+      const [memsize, vmStat, pressure, top, names, commands, log, now] = yield* Effect.all(
+        [
+          runCommand(SYSCTL, ["-n", "hw.memsize"], COMMAND_TIMEOUT),
+          runCommand(VM_STAT, [], COMMAND_TIMEOUT),
+          optional(runCommand(MEMORY_PRESSURE, ["-Q"], COMMAND_TIMEOUT)),
+          optional(
+            runCommand(
+              TOP,
+              ["-l", "1", "-o", "mem", "-n", "12", "-stats", "pid,mem,command"],
+              COMMAND_TIMEOUT,
+            ),
+          ),
+          optional(runCommand(PS, ["-axww", "-o", "pid=,etime=,comm="], COMMAND_TIMEOUT)),
+          optional(runCommand(PS, ["-axww", "-o", "pid=,etime=,args="], COMMAND_TIMEOUT)),
+          optional(tailFile(paths.memSamplerLog, MEM_SAMPLER_LINES)),
+          localNow,
+        ],
+        { concurrency: "unbounded" },
+      );
+      const topRows = parseTopMemory(top);
+      return {
+        memory: {
+          totalBytes: parseMemsize(memsize),
+          freePercent: parseMemoryPressureFree(pressure),
+          compressorBytes: parseVmStatCompressor(vmStat),
+          top: nameMemoryProcesses(topRows, parsePs(names), parsePs(commands), TOP_PROCESSES),
+          history: parseMemSamplerLog(log, now),
+        },
+      };
+    }),
+  );
+
+  const refreshDoctor = applySection(
+    "doctor",
+    Effect.gen(function* () {
+      const [last, handoff] = yield* Effect.all(
+        [readOptionalFile(paths.doctorLast), readOptionalFile(paths.doctorHandoff)],
+        { concurrency: "unbounded" },
+      ).pipe(Effect.mapError((error) => error.message));
+      if (Option.isNone(last) && Option.isNone(handoff)) return { doctor: null };
+      const watchdog = Option.isSome(last)
+        ? parseDoctorLast(yield* parseJson("watchdog-last.json")(last.value))
+        : null;
+      return {
+        doctor: {
+          checkedAt: watchdog?.checkedAt ?? null,
+          startedAt: watchdog?.startedAt ?? null,
+          alerts: watchdog?.alerts ?? [],
+          summary: watchdog?.summary ?? "",
+          waitingOnYou: Option.isSome(handoff) ? waitingOnUser(handoff.value) : null,
+        },
+      };
+    }),
   );
 
   // The cheap half of the header: whether `PAUSE` exists and when the last tick ran, read straight
@@ -476,6 +799,49 @@ const make = Effect.gen(function* () {
     }),
   );
 
+  // Each operations section polls on its own clock: its live interval while someone watches the
+  // snapshot, its idle one otherwise. A first viewer wakes them, and a section whose live interval
+  // has passed reads at once. Failures of a network-bound read (`fly`, `gh`) back off, doubling up
+  // to `backoffMax`, so a rate limit or an outage is not hammered.
+  const pollWakes: Array<Queue.Queue<void>> = [];
+  const poll = Effect.fn("AutopilotSource.poll")(function* (
+    read: Effect.Effect<boolean>,
+    spec: { live: Duration.Duration; idle: Duration.Duration; backoffMax?: Duration.Duration },
+  ) {
+    const wake = yield* Queue.sliding<void>(1);
+    pollWakes.push(wake);
+    yield* forkParked(
+      Effect.gen(function* () {
+        let failures = 0;
+        while (true) {
+          yield* Queue.clear(wake);
+          failures = (yield* read) ? 0 : failures + 1;
+          const ranAt = yield* Clock.currentTimeMillis;
+          while (true) {
+            const subscribed = (yield* Ref.get(subscribers)) > 0;
+            const base = Duration.toMillis(subscribed ? spec.live : spec.idle);
+            const interval =
+              spec.backoffMax === undefined || failures === 0
+                ? base
+                : Math.max(
+                    base,
+                    Math.min(base * 2 ** failures, Duration.toMillis(spec.backoffMax)),
+                  );
+            const wait = ranAt + interval - (yield* Clock.currentTimeMillis);
+            if (wait <= 0) break;
+            yield* Queue.take(wake).pipe(Effect.timeoutOption(Duration.millis(wait)));
+          }
+        }
+      }),
+    );
+  });
+  yield* poll(refreshDaily, POLL.daily);
+  yield* poll(refreshDeploys, POLL.deploys);
+  yield* poll(refreshNightly, POLL.nightly);
+  yield* poll(refreshPrs, POLL.prs);
+  yield* poll(refreshMemory, POLL.memory);
+  yield* poll(refreshDoctor, POLL.doctor);
+
   const markWatchDown = (section: AutopilotSectionName, directory: string, reason: string) =>
     Semaphore.withPermits(
       writeLock,
@@ -549,6 +915,7 @@ const make = Effect.gen(function* () {
     });
     return forkParked(
       session.pipe(
+        // oxlint-disable-next-line t3code/no-unbounded-retry -- a folder watch lasts as long as the server; the backoff is capped at a minute and the fiber ends with the server's scope
         Effect.retry(
           Schedule.exponential(WATCH_RETRY_BASE).pipe(
             Schedule.modifyDelay(({ duration }) =>
@@ -580,7 +947,11 @@ const make = Effect.gen(function* () {
         // `status --json` loop starts running again, still no sooner than 30 s after its last run.
         Effect.tap((previous) =>
           previous === 0
-            ? Effect.all([Queue.offer(liveWake, undefined), Queue.offer(statusWake, undefined)])
+            ? Effect.all([
+                Queue.offer(liveWake, undefined),
+                Queue.offer(statusWake, undefined),
+                ...pollWakes.map((wake) => Queue.offer(wake, undefined)),
+              ])
             : Effect.void,
         ),
       ),
@@ -605,22 +976,46 @@ const make = Effect.gen(function* () {
       case "autopilot":
         return requestStatus;
       case "pool":
-        return refreshPool;
+        return Effect.asVoid(refreshPool);
       case "host":
-        return refreshHost;
+        return Effect.asVoid(refreshHost);
       case "builds":
-        return refreshBuilds;
+        return Effect.asVoid(refreshBuilds);
       case "checks":
-        return refreshChecks;
+        return Effect.asVoid(refreshChecks);
+      case "daily":
+        return Effect.asVoid(refreshDaily);
+      case "deploys":
+        return Effect.asVoid(refreshDeploys);
+      case "nightly":
+        return Effect.asVoid(refreshNightly);
+      case "prs":
+        return Effect.asVoid(refreshPrs);
+      case "memory":
+        return Effect.asVoid(refreshMemory);
+      case "doctor":
+        return Effect.asVoid(refreshDoctor);
       case "all":
-        return Effect.all([requestStatus, refreshPool, refreshHost, refreshBuilds, refreshChecks], {
-          concurrency: "unbounded",
-          discard: true,
-        });
+        return Effect.all(
+          [
+            requestStatus,
+            refreshPool,
+            refreshHost,
+            refreshBuilds,
+            refreshChecks,
+            refreshDaily,
+            refreshDeploys,
+            refreshNightly,
+            refreshPrs,
+            refreshMemory,
+            refreshDoctor,
+          ],
+          { concurrency: "unbounded", discard: true },
+        );
     }
   };
 
-  return AutopilotSource.of({ snapshot, current, fresh, refresh });
+  return AutopilotSource.of({ snapshot, current, fresh, refresh, dailyLogs });
 });
 
 export const layer = Layer.effect(AutopilotSource, make);

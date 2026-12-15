@@ -1,6 +1,6 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as HostProcess from "@t3tools/shared/HostProcess";
-import { assert, describe, it } from "@effect/vitest";
+import { assert, describe, expect, it } from "@effect/vitest";
 import type { AutopilotSnapshot } from "@t3tools/contracts";
 import * as Cause from "effect/Cause";
 import * as DateTime from "effect/DateTime";
@@ -57,7 +57,7 @@ const makeHarness = Effect.fn(function* (options: {
   const bin = path.join(home, "bin");
   yield* fs.makeDirectory(bin, { recursive: true });
   if (options.cliPresent) {
-    for (const name of ["storyforge-autopilot", "resource-pool"]) {
+    for (const name of ["storyforge-autopilot", "resource-pool", "fly", "gh", "git"]) {
       yield* fs.writeFileString(path.join(bin, name), "#!/bin/sh\nexit 0\n");
       yield* fs.chmod(path.join(bin, name), 0o755);
     }
@@ -81,15 +81,48 @@ const makeHarness = Effect.fn(function* (options: {
   yield* fs.writeFileString(paths.lastTickFile, lastTickJson(LAST_TICK_AT));
   yield* fs.makeDirectory(path.dirname(paths.diskWatchLog), { recursive: true });
   yield* fs.writeFileString(paths.diskWatchLog, yield* fixture("disk-watch-log.txt"));
+  yield* fs.makeDirectory(path.dirname(paths.dailyLastRun), { recursive: true });
+  yield* fs.writeFileString(paths.dailyLastRun, yield* fixture("daily-last-run.json"));
+  yield* fs.writeFileString(paths.dailyWebDeploy, yield* fixture("web-deploy.json"));
+  yield* fs.writeFileString(paths.dailyStdoutLog, "build started\nbuild finished\n");
+  yield* fs.makeDirectory(path.join(paths.nightlyDir, "2026-12-15"), { recursive: true });
+  yield* fs.writeFileString(
+    path.join(paths.nightlyDir, "2026-12-15", "report.json"),
+    yield* fixture("nightly-report.json"),
+  );
+  yield* fs.makeDirectory(path.dirname(paths.doctorLast), { recursive: true });
+  yield* fs.writeFileString(paths.doctorLast, yield* fixture("watchdog-last.json"));
+  yield* fs.writeFileString(paths.doctorHandoff, yield* fixture("handoff.md"));
 
   const statusJson = yield* fixture("status.json");
   const poolJson = yield* fixture("pool.json");
   const swap = yield* fixture("swapusage.txt");
+  const flyApps = yield* fixture("fly-apps.json");
+  const prs = yield* fixture("gh-prs.json");
+  const launchctl = yield* fixture("launchctl-print.txt");
+  const top = yield* fixture("top-mem.txt");
+  const psComm = yield* fixture("ps-comm.txt");
+  const psArgs = yield* fixture("ps-args.txt");
+  const vmStat = yield* fixture("vm-stat.txt");
+  const pressure = yield* fixture("memory-pressure.txt");
+  const memLog = yield* fixture("mem-sampler-log.txt");
   const defaults: Record<string, Handler> = {
     "storyforge-autopilot": () => ({ stdout: statusJson }),
     "resource-pool": () => ({ stdout: poolJson }),
     df: () => ({ stdout: DF_OUTPUT }),
-    sysctl: () => ({ stdout: swap }),
+    sysctl: (input) => ({ stdout: input.args.includes("hw.memsize") ? "549755813888\n" : swap }),
+    fly: () => ({ stdout: flyApps }),
+    gh: () => ({ stdout: prs }),
+    git: () => ({ stdout: "12\n" }),
+    launchctl: () => ({ stdout: launchctl }),
+    top: () => ({ stdout: top }),
+    ps: (input) => ({ stdout: input.args.some((arg) => arg.includes("args=")) ? psArgs : psComm }),
+    vm_stat: () => ({ stdout: vmStat }),
+    memory_pressure: () => ({ stdout: pressure }),
+    tail: (input) => ({
+      stdout:
+        input.args.at(-1) === paths.memSamplerLog ? memLog : "build started\nbuild finished\n",
+    }),
   };
   const handlers = yield* Ref.make<Record<string, Handler>>({
     ...defaults,
@@ -166,6 +199,7 @@ const makeHarness = Effect.fn(function* (options: {
     Layer.provide(Layer.succeed(AutopilotSource.WatchDirectory, watchDirectory)),
     Layer.provide(Layer.succeed(HostProcess.HomeDirectory, home)),
     Layer.provide(Layer.succeed(HostProcess.Environment, { PATH: bin })),
+    Layer.provide(Layer.succeed(HostProcess.UserId, 501)),
   );
   return {
     layer,
@@ -218,7 +252,7 @@ const allSectionsRead = (snapshot: AutopilotSnapshot) =>
   Object.values(snapshot.sections).every((section) => section.updatedAt !== null || section.stale);
 
 // Local noon on the fixture log's last day, so its readings fall inside the 24 h window.
-// @effect-diagnostics-next-line globalDate:off
+// oxlint-disable-next-line effecttsgo/global-date -- the fixture log is local time
 const fixtureNoon = new Date(2026, 11, 9, 12, 0, 0).getTime();
 
 describe("AutopilotSource", () => {
@@ -273,6 +307,84 @@ describe("AutopilotSource", () => {
           "df -k /",
           "sysctl vm.swapusage",
         ]);
+      }).pipe(Effect.provide(harness.layer));
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+  );
+
+  it.effect("operations sections read their files and commands", () =>
+    Effect.gen(function* () {
+      yield* TestClock.setTime(fixtureNoon);
+      const harness = yield* makeHarness({ cliPresent: true });
+      yield* Effect.gen(function* () {
+        const source = yield* AutopilotSource.AutopilotSource;
+        const snapshot = yield* firstSnapshot(allSectionsRead);
+        expect(snapshot.daily?.version).toBe("0.2.0");
+        expect(snapshot.daily?.steps.map((step) => step.id)).toEqual([
+          "result",
+          "appStore",
+          "testFlight",
+          "web",
+        ]);
+        expect(snapshot.deploys.apps.map((app) => app.name)).toContain("merrimo-app-preview");
+        expect(snapshot.deploys.web).toMatchObject({
+          sha: "dafd3ea06cb8e2b1950ca97b1e76f79404d25b9e",
+          behind: 12,
+        });
+        expect(snapshot.nightly?.date).toBe("2026-12-15");
+        expect(snapshot.prs.pulls.map((pull) => pull.number)).toEqual([2578, 2573, 2513]);
+        expect(snapshot.prs.reviewer.state).toBe("not running");
+        expect(snapshot.memory.totalBytes).toBe(549755813888);
+        expect(snapshot.memory.freePercent).toBe(75);
+        expect(snapshot.memory.top[0]?.name).toBe("Docker VM");
+        expect(snapshot.doctor?.alerts).toHaveLength(2);
+        expect(snapshot.doctor?.waitingOnYou).toMatch(/^- \*\*FB-1192\*\*/);
+        // Read only: rev-list is the one git command, against what was last fetched.
+        const calls = yield* Ref.get(harness.calls);
+        expect(calls.filter((call) => call.startsWith("git "))).toEqual([
+          `git --no-optional-locks -C ${harness.paths.trippyCheckout} rev-list --count dafd3ea06cb8e2b1950ca97b1e76f79404d25b9e..origin/main`,
+        ]);
+        expect(calls).toContain("launchctl print gui/501/com.user.pr-reviewer");
+        // 40 pull requests keep the query under GitHub's 500,000-node limit; 100 went over it.
+        expect(calls).toContain(
+          "gh pr list -R mathieutozer/Trippy --state open --limit 40 --json number,title,headRefName,headRefOid,isDraft,url,commits,reviews",
+        );
+        // The logs are read only when asked for.
+        expect(calls.some((call) => call.startsWith(`tail -n 40`))).toBe(false);
+        expect(yield* source.dailyLogs).toEqual({
+          stdout: ["build started", "build finished"],
+          stderr: [],
+        });
+      }).pipe(Effect.provide(harness.layer));
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
+  );
+
+  it.effect("a failing gh keeps its pull requests and backs off", () =>
+    Effect.gen(function* () {
+      const harness = yield* makeHarness({ cliPresent: true });
+      yield* Effect.gen(function* () {
+        const source = yield* AutopilotSource.AutopilotSource;
+        yield* firstSnapshot((snapshot) => snapshot.prs.pulls.length === 3);
+        yield* Ref.update(harness.handlers, (all) => ({
+          ...all,
+          gh: () => ({ code: ChildProcessSpawner.ExitCode(1), stderr: "API rate limit exceeded" }),
+        }));
+        const ghCalls = Effect.map(
+          Ref.get(harness.calls),
+          (calls) => calls.filter((call) => call.startsWith("gh ")).length,
+        );
+        const viewer = yield* subscribe;
+        // Live, gh runs every 3 minutes; each failure doubles the wait. Fails at 3 and 9 minutes.
+        yield* TestClock.adjust("15 minutes");
+        const stale = yield* source.current;
+        expect(stale.sections.prs).toMatchObject({ stale: true, error: "API rate limit exceeded" });
+        expect(stale.prs.pulls).toHaveLength(3);
+        const afterFailure = yield* ghCalls;
+        // After the second failure the next read waits 12 minutes, until 21.
+        yield* TestClock.adjust("4 minutes");
+        expect(yield* ghCalls).toBe(afterFailure);
+        yield* TestClock.adjust("3 minutes");
+        expect(yield* ghCalls).toBe(afterFailure + 1);
+        yield* Fiber.interrupt(viewer);
       }).pipe(Effect.provide(harness.layer));
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer)),
   );

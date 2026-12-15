@@ -3,6 +3,7 @@ import {
   autopilotTimeAge,
   leaseHeldFor,
   leaseTimeLeft,
+  timeSince,
 } from "@t3tools/client-runtime/autopilot/viewModel";
 import {
   type AtomCommand,
@@ -12,10 +13,11 @@ import {
 import type { AutopilotSectionStatus, EnvironmentId, PoolLease } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, Var } from "gt-react";
-import { TriangleAlertIcon } from "lucide-react";
-import { type ReactNode, useRef, useState } from "react";
+import { ChevronDownIcon, TriangleAlertIcon } from "lucide-react";
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { useClientSettings } from "../../hooks/useSettings";
+import { cn } from "../../lib/utils";
 import { getActiveLocale, m } from "../../i18n/messages";
 import { formatShortTimestamp } from "../../timestampFormat";
 import { useAtomCommand } from "../../state/use-atom-command";
@@ -164,3 +166,88 @@ export function SectionHeading({
 }
 
 export const CARD_CLASS = "rounded-xl border border-border/60 bg-card/40 shadow-xs/5";
+
+const NOW_TICK_MS = 30_000;
+
+/** The current time, updated every 30 s, for ages and "has not run" checks. */
+export function useAutopilotNow(): DateTime.Utc {
+  const [now, setNow] = useState(() => DateTime.nowUnsafe());
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- a timer keeps the clock current while mounted
+  useEffect(() => {
+    const timer = setInterval(() => setNow(DateTime.nowUnsafe()), NOW_TICK_MS);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+/** How long ago something happened: "just now", "5 min ago", "3 h ago" or "2 d ago". */
+export function useTimeAgo(): (at: DateTime.Utc | null, now: DateTime.Utc) => string | null {
+  const gt = useGT();
+  return (at, now) => {
+    const since = timeSince(at, now);
+    if (since === null) return null;
+    const { value } = since;
+    switch (since.unit) {
+      case "minutes":
+        return value === 0 ? gt`just now` : gt`${{ value }} min ago`;
+      case "hours":
+        return gt`${{ value }} h ago`;
+      case "days":
+        return gt`${{ value }} d ago`;
+    }
+  };
+}
+
+/**
+ * A line of server text cut to its first line, with a toggle that shows the whole of it. Without
+ * more than the summary to show, there is no toggle.
+ */
+export function ExpandableText({
+  summary,
+  full,
+  className,
+}: {
+  readonly summary: string;
+  readonly full: string | null;
+  readonly className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const expandable = full !== null && full.trim() !== summary.trim();
+  return (
+    <div className={cn("flex min-w-0 flex-col gap-1.5", className)}>
+      <div className="flex min-w-0 items-start gap-1.5">
+        <span className="min-w-0 flex-1 break-words font-mono text-muted-foreground">
+          {summary}
+        </span>
+        {expandable ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen((value) => !value)}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-0.5 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+          >
+            {open ? (
+              <T context="collapses a message">Less</T>
+            ) : (
+              <T context="expands a message">More</T>
+            )}
+            <ChevronDownIcon
+              aria-hidden
+              className={cn("size-3.5 transition-transform", open && "rotate-180")}
+            />
+          </button>
+        ) : null}
+      </div>
+      {expandable && open ? (
+        <pre
+          id={panelId}
+          className="max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-md bg-muted/40 px-2.5 py-2 font-mono text-2xs leading-relaxed text-foreground/90"
+        >
+          {full}
+        </pre>
+      ) : null}
+    </div>
+  );
+}
