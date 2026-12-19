@@ -260,6 +260,7 @@ it.effect(
           AgentSessionImporter.AgentSessionImporter,
           AgentSessionImporter.AgentSessionImporter.of({
             importRecentAgentThreads: () => Effect.die("unused"),
+            importSession: () => Effect.succeed("skipped" as const),
             importNativeHistory: ({ threadId, workspaceRoot }) =>
               Effect.sync(() => repaired.push({ threadId, workspaceRoot })).pipe(Effect.as(1)),
           }),
