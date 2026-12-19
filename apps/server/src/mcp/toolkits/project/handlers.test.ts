@@ -253,9 +253,14 @@ const clientLaunchHarness = (input: {
     layerWrappedProjects,
     layerWrappedManagedFolders,
     layerWrappedImport,
-    Layer.mock(SessionAdopt.SessionAdopt)(
-      input.adoptSession === undefined ? {} : { adopt: input.adoptSession },
-    ),
+    Layer.succeed(SessionAdopt.SessionAdopt, {
+      adopt:
+        input.adoptSession ??
+        (() =>
+          Effect.fail(
+            new SessionAdoptFailure({ code: "session_not_found", detail: "No session." }),
+          )),
+    }),
     Layer.succeed(McpInvocationContext.McpInvocationContext, {
       environmentId,
       requestNamespace: "client:session-1",
@@ -1177,42 +1182,35 @@ it.effect("t3_session_adopt is offered to outside clients and not to agents in t
 
 it.effect("a t3_session_adopt retry with the same clientRequestId queues its message once", () =>
   Effect.gen(function* () {
-    const harness = clientLaunchHarness({ runtimeModeCeiling: "full-access", launched: [] });
     // The send's receipt store: a command id it has seen replays its run and queues nothing.
     const receipts = new Map<string, RunId>();
     const queued: Array<string> = [];
-    const dependencies = Layer.merge(
-      harness.dependencies,
-      Layer.mock(SessionAdopt.SessionAdopt)({
-        adopt: (request) =>
-          Effect.sync(() => {
-            const message = request.message;
-            let run: RunId | undefined;
-            if (message !== undefined) {
-              run = receipts.get(message.commandId);
-              if (run === undefined) {
-                run = RunId.make(`run:${receipts.size + 1}`);
-                receipts.set(message.commandId, run);
-                queued.push(`${message.commandId}/${message.messageId}`);
-              }
+    const harness = yield* clientLaunchHarness({
+      runtimeModeCeiling: "full-access",
+      launched: [],
+      adoptSession: (request) =>
+        Effect.sync(() => {
+          const message = request.message;
+          let run: RunId | undefined;
+          if (message !== undefined) {
+            run = receipts.get(message.commandId);
+            if (run === undefined) {
+              run = RunId.make(`run:${receipts.size + 1}`);
+              receipts.set(message.commandId, run);
+              queued.push(`${message.commandId}/${message.messageId}`);
             }
-            return {
-              threadId: ThreadId.make(`import:${request.instanceId}:${request.providerSessionId}`),
-              title: request.title,
-              created: false,
-              run: run === undefined ? null : { id: run, status: "queued" as const },
-            };
-          }),
-      }),
-    );
-    const toolkit = yield* ProjectToolkit.pipe(
-      Effect.provide(
-        McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(Layer.provide(dependencies)),
-      ),
-    );
+          }
+          return {
+            threadId: ThreadId.make(`import:${request.instanceId}:${request.providerSessionId}`),
+            title: request.title,
+            created: false,
+            run: run === undefined ? null : { id: run, status: "queued" as const },
+          };
+        }),
+    });
     const adopt = (clientRequestId?: string) =>
-      toolkit
-        .handle("t3_session_adopt", {
+      harness
+        .call("t3_session_adopt", {
           projectId: harness.projectId,
           instanceId: ProviderInstanceId.make("autopilot"),
           providerSessionId: "8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11",
@@ -1221,12 +1219,7 @@ it.effect("a t3_session_adopt retry with the same clientRequestId queues its mes
           message: "Implement the fix.",
           ...(clientRequestId === undefined ? {} : { clientRequestId }),
         })
-        .pipe(
-          Stream.unwrap,
-          Stream.runCollect,
-          Effect.map((result) => result.at(-1)?.result),
-          Effect.provide(dependencies),
-        );
+        .pipe(Effect.map((result) => result.at(-1)?.result));
 
     const first = yield* adopt("fb-12:adopt");
     // The reply was lost, so the autopilot asks again with the same key.
@@ -1245,31 +1238,24 @@ it.effect("a t3_session_adopt retry with the same clientRequestId queues its mes
 
 it.effect("t3_session_adopt passes the model on, with a switch id a retry repeats", () =>
   Effect.gen(function* () {
-    const harness = clientLaunchHarness({ runtimeModeCeiling: "full-access", launched: [] });
     const requests: Array<SessionAdopt.SessionAdoptRequest> = [];
-    const dependencies = Layer.merge(
-      harness.dependencies,
-      Layer.mock(SessionAdopt.SessionAdopt)({
-        adopt: (request) =>
-          Effect.sync(() => {
-            requests.push(request);
-            return {
-              threadId: ThreadId.make(`import:${request.instanceId}:${request.providerSessionId}`),
-              title: request.title,
-              created: false,
-              run: null,
-            };
-          }),
-      }),
-    );
-    const toolkit = yield* ProjectToolkit.pipe(
-      Effect.provide(
-        McpToolAccess.HandlersLayer.layer(ProjectHandlers.layer).pipe(Layer.provide(dependencies)),
-      ),
-    );
+    const harness = yield* clientLaunchHarness({
+      runtimeModeCeiling: "full-access",
+      launched: [],
+      adoptSession: (request) =>
+        Effect.sync(() => {
+          requests.push(request);
+          return {
+            threadId: ThreadId.make(`import:${request.instanceId}:${request.providerSessionId}`),
+            title: request.title,
+            created: false,
+            run: null,
+          };
+        }),
+    });
     const adopt = (model?: string) =>
-      toolkit
-        .handle("t3_session_adopt", {
+      harness
+        .call("t3_session_adopt", {
           projectId: harness.projectId,
           instanceId: ProviderInstanceId.make("autopilot"),
           providerSessionId: "8f14e45f-ceea-467a-9d2b-3c1a5f0e2b11",
@@ -1278,12 +1264,7 @@ it.effect("t3_session_adopt passes the model on, with a switch id a retry repeat
           clientRequestId: "fb-12:adopt",
           ...(model === undefined ? {} : { model }),
         })
-        .pipe(
-          Stream.unwrap,
-          Stream.runCollect,
-          Effect.map((result) => result.at(-1)?.result),
-          Effect.provide(dependencies),
-        );
+        .pipe(Effect.map((result) => result.at(-1)?.result));
 
     yield* adopt("opus");
     yield* adopt("opus");

@@ -12,13 +12,12 @@ import {
 } from "@t3tools/client-runtime/state/runtime";
 import type { AutopilotSectionStatus, EnvironmentId, PoolLease } from "@t3tools/contracts";
 import * as DateTime from "effect/DateTime";
-import { msg, T, useGT, Var } from "gt-react";
+import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { ChevronDownIcon, TriangleAlertIcon } from "lucide-react";
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { useClientSettings } from "../../hooks/useSettings";
 import { cn } from "../../lib/utils";
-import { getActiveLocale, m } from "../../i18n/messages";
 import { formatShortTimestamp } from "../../timestampFormat";
 import { useAtomCommand } from "../../state/use-atom-command";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
@@ -41,11 +40,12 @@ export function useAutopilotTime(): (value: DateTime.Utc | null) => string | nul
 export function useAutopilotDateTime(): (value: DateTime.Utc | null) => string | null {
   const timestampFormat = useClientSettings((settings) => settings.timestampFormat);
   const formatTime = useAutopilotTime();
+  const locale = useLocale();
   return (value) => {
     if (value === null) return null;
     const age = autopilotTimeAge(value, DateTime.nowUnsafe());
     if (age === "today") return formatTime(value);
-    return new Intl.DateTimeFormat(getActiveLocale(), {
+    return new Intl.DateTimeFormat(locale, {
       ...(age === "this-week" ? { weekday: "short" } : { month: "short", day: "numeric" }),
       hour: "numeric",
       minute: "2-digit",
@@ -92,6 +92,7 @@ export function useAutopilotCommand<I>(
   environmentId: EnvironmentId | null,
 ) {
   const run = useAtomCommand(command, { reportFailure: false });
+  const m = useMessages();
   const inFlight = useRef(new Set<string>());
   const [pending, setPending] = useState<ReadonlySet<string>>(() => new Set());
   const update = () => setPending(new Set(inFlight.current));

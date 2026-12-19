@@ -6,6 +6,7 @@ import {
   ProviderInstanceId,
   ProviderThreadId,
   ProviderTurnId,
+  SessionAdoptFailure,
   type ExecutionEnvironmentDescriptor,
   type OrchestrationV2ProviderCapabilities,
 } from "@t3tools/contracts";
@@ -22,6 +23,7 @@ import * as Stream from "effect/Stream";
 
 import * as PendingUploadOwners from "../src/assets/PendingUploadOwners.ts";
 import * as ServerSecretStore from "../src/auth/ServerSecretStore.ts";
+import * as SessionAdopt from "../src/autopilot/SessionAdopt.ts";
 import * as CheckpointStore from "../src/checkpointing/CheckpointStore.ts";
 import * as ServerConfig from "../src/config.ts";
 import * as ServerEnvironment from "../src/environment/ServerEnvironment.ts";
@@ -112,6 +114,11 @@ const layerFoundation = Layer.mergeAll(
   ThreadImportService.layer,
   SecretResolver.layer,
   Scheduler.layer,
+  // Adopting reads Claude session files from disk; tests that adopt provide their own.
+  Layer.succeed(SessionAdopt.SessionAdopt, {
+    adopt: () =>
+      Effect.fail(new SessionAdoptFailure({ code: "session_not_found", detail: "No session." })),
+  }),
 );
 
 const layerVcsBase = Layer.mergeAll(GitVcsDriver.layer, VcsDriverRegistry.layer).pipe(
