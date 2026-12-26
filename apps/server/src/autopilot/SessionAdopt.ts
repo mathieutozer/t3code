@@ -4,19 +4,20 @@
  * ticket's lane worktree. The thread resumes that same session, never a fork of it: the caller
  * stops the old process first, and one session only ever maps to one thread.
  */
+import { SessionAdoptFailure } from "@t3tools/contracts/autopilot";
 import {
   type CommandId,
-  isRuntimeModeAbove,
   type MessageId,
-  type OrchestrationV2ThreadShell,
-  type OrchestrationV2RunStatus,
   type ProjectId,
-  type ProviderInstanceId,
   type RunId,
-  type RuntimeMode,
-  SessionAdoptFailure,
   ThreadId,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/baseSchemas";
+import type {
+  OrchestrationV2ThreadShell,
+  OrchestrationV2RunStatus,
+} from "@t3tools/contracts/orchestrationV2";
+import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import { isRuntimeModeAbove, type RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";

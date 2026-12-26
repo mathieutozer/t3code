@@ -1,5 +1,5 @@
 import { upNext } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { T } from "gt-react";
 
 import { cn } from "../../lib/utils";

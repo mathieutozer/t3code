@@ -1,5 +1,5 @@
 import { latestMacBuild } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot, AutopilotTicket } from "@t3tools/contracts";
+import type { AutopilotSnapshot, AutopilotTicket } from "@t3tools/contracts/autopilot";
 import { useNavigation, type StaticScreenProps } from "@react-navigation/native";
 import { T, useGT, Var } from "gt-react-native";
 import { type ReactNode, useState } from "react";

@@ -1,4 +1,5 @@
-import type { AutopilotSnapshot, EnvironmentId } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { AsyncResult } from "effect/reactivity";
 
 /**

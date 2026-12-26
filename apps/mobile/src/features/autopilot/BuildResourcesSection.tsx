@@ -10,7 +10,7 @@ import {
   type ResourceTile,
   type ResourceTileLevel,
 } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot, PoolLease } from "@t3tools/contracts";
+import type { AutopilotSnapshot, PoolLease } from "@t3tools/contracts/autopilot";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useLocale, Var } from "gt-react-native";
 import { View } from "react-native";

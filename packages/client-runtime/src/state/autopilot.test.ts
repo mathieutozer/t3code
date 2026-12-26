@@ -1,10 +1,7 @@
-import {
-  AuthOrchestrationOperateScope,
-  EnvironmentId,
-  WS_METHODS,
-  type AuthSessionState,
-  type AutopilotSnapshot,
-} from "@t3tools/contracts";
+import { AuthOrchestrationOperateScope, type AuthSessionState } from "@t3tools/contracts/auth";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";

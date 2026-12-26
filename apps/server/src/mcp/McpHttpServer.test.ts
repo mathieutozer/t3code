@@ -1306,7 +1306,7 @@ it.effect("accepts a local MCP token from the loopback socket and refuses it via
         ),
         Layer.provideMerge(Sqlite.layerMemory),
         Layer.provide(ServerSecretStore.layer),
-        Layer.provide(ManagedPolicy.layerTest()),
+        Layer.provideMerge(ManagedPolicy.layerTest()),
         Layer.provideMerge(ServerEnvironment.layerIdentity),
         Layer.provide(
           ServerConfig.layerTest(process.cwd(), { prefix: "t3-mcp-local-token-test-" }),

@@ -1,9 +1,6 @@
-import {
-  EnvironmentId,
-  ProviderInstanceId,
-  ThreadId,
-  type AutopilotSnapshot,
-} from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { describe, expect, it } from "@effect/vitest";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";

@@ -1,16 +1,10 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { expect, it } from "@effect/vitest";
-import {
-  CommandId,
-  MessageId,
-  type OrchestrationV2ServerCommand,
-  ProjectId,
-  ProviderInstanceId,
-  RunId,
-  ThreadId,
-  type RuntimeMode,
-} from "@t3tools/contracts";
+import { CommandId, MessageId, ProjectId, RunId, ThreadId } from "@t3tools/contracts/baseSchemas";
+import type { OrchestrationV2ServerCommand } from "@t3tools/contracts/orchestrationV2";
+import { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
+import type { RuntimeMode } from "@t3tools/contracts/providerPolicy";
 import * as IdAllocator from "@t3tools/provider-core/server/IdAllocator";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
@@ -277,11 +271,13 @@ it.effect("adopts a session into the given worktree with a resume cursor", () =>
       "It is a layout bug.",
     ]);
     expect(records.providerThreads[0]?.nativeThreadRef?.nativeId).toBe(sessionId);
-    expect(Option.getOrThrow(yield* runtimes.getByThreadId({ threadId }))).toMatchObject({
-      providerInstanceId: instanceId,
-      resumeCursor: { threadId, resume: sessionId },
-      runtimePayload: { cwd: lane },
-    });
+    expect((yield* runtimes.list()).find((runtime) => runtime.threadId === threadId)).toMatchObject(
+      {
+        providerInstanceId: instanceId,
+        resumeCursor: { threadId, resume: sessionId },
+        runtimePayload: { cwd: lane },
+      },
+    );
   }).pipe(Effect.scoped, Effect.provide(persistence)),
 );
 

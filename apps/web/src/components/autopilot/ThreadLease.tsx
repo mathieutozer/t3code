@@ -4,7 +4,8 @@ import {
   leasesForThread,
   type ThreadLease,
 } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { EnvironmentId, ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { Link, useNavigate } from "@tanstack/react-router";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, Var } from "gt-react";

@@ -3,11 +3,9 @@ import {
   createAutopilotEnvironmentAtoms,
   createAutopilotEnvironmentIdAtom,
 } from "@t3tools/client-runtime/state/autopilot";
-import {
-  AuthDiagnosticsReadScope,
-  type AutopilotSnapshot,
-  type EnvironmentId,
-} from "@t3tools/contracts";
+import { AuthDiagnosticsReadScope } from "@t3tools/contracts/auth";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 
 import { Atom } from "effect/reactivity";
 

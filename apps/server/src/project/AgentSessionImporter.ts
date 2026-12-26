@@ -170,13 +170,8 @@ const make = Effect.gen(function* () {
   const maintenance = yield* ProjectionMaintenance.ProjectionMaintenanceV2;
   const settingsService = yield* ServerSettings.ServerSettingsService;
   const ceiling = settingsService.managedPolicy?.limits?.maxRuntimeMode;
-  /**
-   * Imports one native session as a thread, or brings the thread an earlier import made up to
-   * date. "imported" made the thread; "current" brought it up to date with the transcript;
-   * "existing" found it holding the transcript among turns run here, or left the session to the
-   * thread that owns it; "thread-diverged" found the thread moved on from the transcript;
-   * "thread-deleting" found it still being deleted.
-   */
+  // "current" brought an earlier import's thread up to date; "existing" found the transcript
+  // among turns run here, or left the session to the thread that owns it natively.
   const importSession = Effect.fn("importAgentSessionV2")(function* (input: {
     readonly projectId: ProjectId;
     readonly workspaceRoot: string;
@@ -203,8 +198,7 @@ const make = Effect.gen(function* () {
     }
     const driver = ProviderDriverKind.make(thread.source);
     // Pi resumes by session file path; its session UUID only names the thread.
-    const nativeThreadId =
-      thread.source === "pi" ? source.filePath : thread.providerSessionId;
+    const nativeThreadId = thread.source === "pi" ? source.filePath : thread.providerSessionId;
     const persistRuntime = runtimes.upsert({
       threadId,
       providerName: driver,
@@ -392,9 +386,7 @@ const make = Effect.gen(function* () {
             }),
           ]
         : []),
-      ...thread.messages.flatMap((message, index) =>
-        messageEvents({ threadId, index, message }),
-      ),
+      ...thread.messages.flatMap((message, index) => messageEvents({ threadId, index, message })),
       {
         id: EventId.make(`${IMPORT_EVENT_PREFIX}:provider-thread:${providerThreadId}`),
         type: "provider-thread.updated",

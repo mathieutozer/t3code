@@ -1,4 +1,4 @@
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { T, useGT, Var } from "gt-react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 import type { KeyboardEvent } from "react";

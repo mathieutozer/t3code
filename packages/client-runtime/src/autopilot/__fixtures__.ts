@@ -1,4 +1,4 @@
-import { AutopilotSnapshot } from "@t3tools/contracts";
+import { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import * as Schema from "effect/Schema";
 
 /** Server-authored error text, which the UI shows as is. */

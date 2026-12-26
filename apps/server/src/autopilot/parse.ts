@@ -15,7 +15,7 @@ import type {
   AutopilotTicket,
   HostHealth,
   PoolResource,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/autopilot";
 
 type Utc = DateTime.Utc;
 

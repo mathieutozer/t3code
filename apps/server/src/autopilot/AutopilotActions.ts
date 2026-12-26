@@ -1,4 +1,4 @@
-import { AutopilotActionError } from "@t3tools/contracts";
+import { AutopilotActionError } from "@t3tools/contracts/autopilot";
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveCommandPath } from "@t3tools/shared/shell";
 import * as Clock from "effect/Clock";

@@ -1,5 +1,6 @@
 import { dailyCard, type DailyStepRow } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotDailyState, AutopilotSnapshot, EnvironmentId } from "@t3tools/contracts";
+import type { AutopilotDailyState, AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { T, Var } from "gt-react";
 import { ChevronDownIcon, TriangleAlertIcon } from "lucide-react";
 import { useId, useState } from "react";

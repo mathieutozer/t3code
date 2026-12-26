@@ -1,4 +1,4 @@
-import { AutopilotActionError, type AutopilotSnapshot } from "@t3tools/contracts";
+import { AutopilotActionError, type AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import * as Cause from "effect/Cause";
 import { describe, expect, it, vi } from "vite-plus/test";
 import { page, userEvent } from "vite-plus/test/browser";

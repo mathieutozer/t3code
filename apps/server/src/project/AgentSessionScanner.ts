@@ -2939,7 +2939,7 @@ export const make = Effect.gen(function* () {
     // Claude keeps a session under the folder it started in; take the newest if it is in several.
     let newest: { readonly filePath: string; readonly stats: FileSystem.File.Info } | undefined;
     let newestMtimeMs = -1;
-    for (const directory of yield* listDirectory(projectsDir)) {
+    for (const directory of yield* listDirectory(projectsDir, "folders")) {
       const filePath = path.join(projectsDir, directory, `${providerSessionId}.jsonl`);
       const stats = yield* statOption(filePath);
       if (Option.isNone(stats) || stats.value.type !== "File") continue;
@@ -2956,7 +2956,9 @@ export const make = Effect.gen(function* () {
     const snapshot = yield* readTranscript(newest.filePath, identity, "claudeAgent", {
       bytesRemaining: MAX_IMPORT_BYTES,
     }).pipe(importReadLock.withPermits(1));
-    if (snapshot === null) return { _tag: "Unreadable" } satisfies AgentSessionClaudeSession;
+    if (snapshot === null || snapshot === "limit") {
+      return { _tag: "Unreadable" } satisfies AgentSessionClaudeSession;
+    }
     const parsed = parseAgentSessionRecords(
       {
         source: "claudeAgent",

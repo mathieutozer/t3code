@@ -1,4 +1,6 @@
-import { type AutopilotSnapshot, type EnvironmentId, WS_METHODS } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import { WS_METHODS } from "@t3tools/contracts/rpc";
 import { AsyncResult, Atom } from "effect/reactivity";
 
 import {

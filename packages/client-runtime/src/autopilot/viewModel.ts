@@ -11,7 +11,7 @@ import {
   type AutopilotSnapshot,
   type AutopilotTicket,
   type PoolLease,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/autopilot";
 import * as Predicate from "effect/Predicate";
 
 /** Pure view model over `AutopilotSnapshot`, shared by web and mobile. */

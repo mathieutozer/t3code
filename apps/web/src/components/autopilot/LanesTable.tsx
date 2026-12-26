@@ -1,5 +1,5 @@
 import { laneRows, type LaneRow } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { T, useGT, Var } from "gt-react";
 
 import { useMediaQuery } from "../../hooks/useMediaQuery";

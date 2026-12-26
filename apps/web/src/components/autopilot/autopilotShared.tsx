@@ -10,7 +10,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type { AutopilotSectionStatus, EnvironmentId, PoolLease } from "@t3tools/contracts";
+import type { AutopilotSectionStatus, PoolLease } from "@t3tools/contracts/autopilot";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { msg, T, useGT, useLocale, useMessages, Var } from "gt-react";
 import { ChevronDownIcon, TriangleAlertIcon } from "lucide-react";

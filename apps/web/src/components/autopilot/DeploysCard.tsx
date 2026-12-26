@@ -1,5 +1,5 @@
 import { deployRows, type DeployRow } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { Plural, T, Var } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 

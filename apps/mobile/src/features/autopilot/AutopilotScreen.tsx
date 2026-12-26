@@ -8,7 +8,7 @@ import {
   type LaneRow,
   type NeedsYouItem,
 } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react-native";
 import { use, useState } from "react";

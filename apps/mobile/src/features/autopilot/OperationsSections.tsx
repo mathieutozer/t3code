@@ -12,7 +12,7 @@ import {
   type PullRequestRow,
   type ResourceTileLevel,
 } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import * as DateTime from "effect/DateTime";
 import { Plural, T, useGT, useLocale, Var } from "gt-react-native";
 import { useState } from "react";

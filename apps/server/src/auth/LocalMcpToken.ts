@@ -3,7 +3,8 @@
  * Only HTTP proxies are caught, by their forwarding headers: TCP-level forwards (`ssh -L`,
  * `tailscale serve --tcp`) arrive from loopback without such headers and are accepted.
  */
-import type { AuthMcpClientAccess, AuthSessionId } from "@t3tools/contracts";
+import type { AuthMcpClientAccess } from "@t3tools/contracts/auth";
+import type { AuthSessionId } from "@t3tools/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
 import type * as Effect from "effect/Effect";

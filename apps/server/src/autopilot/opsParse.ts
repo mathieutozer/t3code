@@ -19,7 +19,7 @@ import type {
   AutopilotWebDeploy,
   HostMemoryProcess,
   HostMemoryReading,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/autopilot";
 
 type Utc = DateTime.Utc;
 

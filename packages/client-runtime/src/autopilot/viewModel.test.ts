@@ -1,5 +1,5 @@
 import * as DateTime from "effect/DateTime";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { describe, expect, it } from "vite-plus/test";
 
 import { makeAutopilotFixture } from "./__fixtures__.ts";

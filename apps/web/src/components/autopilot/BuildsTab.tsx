@@ -1,5 +1,5 @@
 import { buildsNewestFirst } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotBuild, AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotBuild, AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { T, useGT } from "gt-react";
 import { GlobeIcon, MonitorIcon } from "lucide-react";
 

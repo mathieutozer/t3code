@@ -9,7 +9,8 @@ import {
   isAtomCommandInterrupted,
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
-import type { AutopilotSectionStatus, EnvironmentId } from "@t3tools/contracts";
+import type { AutopilotSectionStatus } from "@t3tools/contracts/autopilot";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import * as DateTime from "effect/DateTime";
 import { T, useGT, useLocale, Var } from "gt-react-native";
 import { type ReactNode, useEffect, useRef, useState } from "react";

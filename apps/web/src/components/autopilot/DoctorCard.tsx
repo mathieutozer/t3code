@@ -1,5 +1,5 @@
 import { doctorCard } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { T, Var } from "gt-react";
 import { CircleCheckIcon, TriangleAlertIcon } from "lucide-react";
 

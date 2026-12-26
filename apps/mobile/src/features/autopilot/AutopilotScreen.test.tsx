@@ -1,5 +1,6 @@
 import { makeAutopilotFixture } from "@t3tools/client-runtime/autopilot/testing";
-import { EnvironmentId, type AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
+import { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { AsyncResult } from "effect/reactivity";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";

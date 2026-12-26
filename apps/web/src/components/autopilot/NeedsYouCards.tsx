@@ -1,5 +1,5 @@
 import { needsYou, type NeedsYouItem } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot, AutopilotTicket } from "@t3tools/contracts";
+import type { AutopilotSnapshot, AutopilotTicket } from "@t3tools/contracts/autopilot";
 import { T, useGT, Var } from "gt-react";
 import { ExternalLinkIcon, MonitorPlayIcon } from "lucide-react";
 

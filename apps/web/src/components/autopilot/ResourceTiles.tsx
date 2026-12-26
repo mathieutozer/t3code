@@ -3,7 +3,7 @@ import {
   type ResourceTile,
   type ResourceTileLevel,
 } from "@t3tools/client-runtime/autopilot/viewModel";
-import type { AutopilotSnapshot } from "@t3tools/contracts";
+import type { AutopilotSnapshot } from "@t3tools/contracts/autopilot";
 import { Plural, T, useGT, useLocale, Var } from "gt-react";
 import { TriangleAlertIcon } from "lucide-react";
 import { type ReactNode, useId } from "react";
